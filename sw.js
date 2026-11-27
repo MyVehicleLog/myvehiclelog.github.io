@@ -1,10 +1,12 @@
-const CACHE = 'vehiclelog-v2026.11.06';
+const CACHE = 'vehiclelog-v2026.11.28';
 const OFFLINE_PAGE = './';
 // Core files kept ready for offline use. The page itself is required; the rest are best-effort,
 // so a missing file (for example the optional Excel library) can never stop the app from installing.
 const EXTRA_PRECACHE = [
-  './manifest.json', './icon-192.png', './icon-512.png', './logo.png',
-  './privacy.html', './xlsx.full.min.js'
+  './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png',
+  './apple-touch-icon.png', './logo.png', './sscr.png', './privacy.html', './xlsx.full.min.js',
+  './fonts/outfit-latin-600-normal.woff2', './fonts/inter-latin-400-normal.woff2',
+  './fonts/inter-latin-500-normal.woff2', './fonts/great-vibes-latin-400-normal.woff2'
 ];
 
 // Google login and the Google Drive API must always go straight to the network.
