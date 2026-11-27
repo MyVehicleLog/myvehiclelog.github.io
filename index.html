@@ -19,7 +19,7 @@
   --bg:#cdd9f3; --page-bg:linear-gradient(180deg,#cdd9f3 0%,#d9d3f0 55%,#e6e4f2 100%);
   --surface:#FFFFFF; --sheet:#FFFFFF; --surface-2:#dfe6f6; --ink:#12212b; --ink-2:#56637d; --line:#bfcbe6;
   --shadow:0 2px 10px rgba(29,46,107,.18); --head:#1d2e6b; --head-ink:#ffffff;
-  --company:#1352b0; --self:#B05200; --pa1:#2B7A4B; --pa2:#7A3FB0; --pa3:#00796B; --pa4:#B0306A; --pa5:#6B7A00; --pa6:#5D4037; --ok:#2B7A4B; --soon:#8A6200; --soon-fill:#E0A800; --late:#c62828;
+  --company:#1352b0; --self:#C2185B; --rental:#B05200; --pa1:#2B7A4B; --pa2:#7A3FB0; --pa3:#00796B; --pa4:#B0306A; --pa5:#6B7A00; --pa6:#5D4037; --ok:#2B7A4B; --soon:#8A6200; --soon-fill:#E0A800; --late:#c62828;
   --btn:#1f63d8; --btn-ink:#FFFFFF; --focus:#1f63d8; --housing:#1d2e6b; --bar-track:#d5def3;
   --font-body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --font-display:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
@@ -33,7 +33,7 @@
     --bg:#05020a; --page-bg:radial-gradient(circle at 50% 30%,#1d2e6b 0%,#120d2b 50%,#05020a 100%);
     --surface:rgba(255,255,255,.06); --sheet:#171742; --surface-2:rgba(255,255,255,.07); --ink:#e9eeff; --ink-2:#a6b1d3; --line:rgba(255,255,255,.14);
     --shadow:none; --head:rgba(6,4,22,.62); --head-ink:#e9eeff;
-    --company:#8dbbff; --self:#FFA24D; --pa1:#63C48E; --pa2:#C79BFF; --pa3:#4DD0C4; --pa4:#FF8FB8; --pa5:#C8D94A; --pa6:#C9A79B; --ok:#63C48E; --soon:#F0C24B; --soon-fill:#F0C24B; --late:#ff7b7b;
+    --company:#8dbbff; --self:#FF6B9A; --rental:#FFA24D; --pa1:#63C48E; --pa2:#C79BFF; --pa3:#4DD0C4; --pa4:#FF8FB8; --pa5:#C8D94A; --pa6:#C9A79B; --ok:#63C48E; --soon:#F0C24B; --soon-fill:#F0C24B; --late:#ff7b7b;
     --btn:#4f9bff; --btn-ink:#071a3a; --focus:#4f9bff; --housing:#171742; --bar-track:rgba(255,255,255,.12);
   }
 }
@@ -43,7 +43,7 @@
   --bg:#05020a; --page-bg:radial-gradient(circle at 50% 30%,#1d2e6b 0%,#120d2b 50%,#05020a 100%);
   --surface:rgba(255,255,255,.06); --sheet:#171742; --surface-2:rgba(255,255,255,.07); --ink:#e9eeff; --ink-2:#a6b1d3; --line:rgba(255,255,255,.14);
   --shadow:none; --head:rgba(6,4,22,.62); --head-ink:#e9eeff;
-  --company:#8dbbff; --self:#FFA24D; --pa1:#63C48E; --pa2:#C79BFF; --pa3:#4DD0C4; --pa4:#FF8FB8; --pa5:#C8D94A; --pa6:#C9A79B; --ok:#63C48E; --soon:#F0C24B; --soon-fill:#F0C24B; --late:#ff7b7b;
+  --company:#8dbbff; --self:#FF6B9A; --rental:#FFA24D; --pa1:#63C48E; --pa2:#C79BFF; --pa3:#4DD0C4; --pa4:#FF8FB8; --pa5:#C8D94A; --pa6:#C9A79B; --ok:#63C48E; --soon:#F0C24B; --soon-fill:#F0C24B; --late:#ff7b7b;
   --btn:#4f9bff; --btn-ink:#071a3a; --focus:#4f9bff; --housing:#171742; --bar-track:rgba(255,255,255,.12);
 }
 select option,select optgroup{background-color:var(--sheet);color:var(--ink)}
@@ -177,6 +177,7 @@ details.hist summary{cursor:pointer;font-size:13.5px;color:var(--ink-2);min-heig
 .chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600}
 .chip.co{color:var(--company);background:color-mix(in srgb,var(--company) 14%,var(--surface))}
 .chip.se{color:var(--self);background:color-mix(in srgb,var(--self) 14%,var(--surface))}
+.chip.rt{color:var(--rental);background:color-mix(in srgb,var(--rental) 16%,var(--surface))}
 .chartbox{padding:12px 12px 8px}
 .chartbox svg{display:block;width:100%;height:auto}
 .chartbox text{font:11px var(--font-body);fill:var(--ink-2)}
@@ -2380,7 +2381,7 @@ function fillRow(r) {
     const rt = r.rental ? '' : (r.avg != null ? (isEV(C.car) ? r.avg.toFixed(2) + ' km/kWh' : ecoTxt(r.avg)) : '&ndash;');
   return `
     <button class="row" data-act="edit-fill" data-id="${esc(r.i)}">
-      <span class="r1"><b>${fmtDate(r.d, true)}</b>${chip}<span class="amt">${fmt2(r.a)}</span></span>
+      <span class="r1"><b>${fmtDate(r.d, true)}</b>${chip}${r.rental ? '<span class="chip rt">Rental</span>' : ''}<span class="amt">${fmt2(r.a)}</span></span>
       <span class="r2"><span>${l2}</span><span>${rt}</span></span>
     </button>
   `;
@@ -3824,11 +3825,13 @@ document.addEventListener('input', e => {
 });
 
 /* ---------- WHAT'S NEW (written for every update; shown once after an update) ---------- */
-const VERSION = 'v2026.11.28.2';          // build id: the footer shows only the date part
+const VERSION = 'v2026.11.28.3';          // build id: the footer shows only the date part
 const WN_HAD_DATA = !!localStorage.getItem('carlog.v2.cars');
 const WN_KEY = 'carlog.seen';
 const RELEASES = [
   { v: VERSION, date: '28 Nov 2026', items: [
+    ['New', 'Rental fill-ups now show an orange "Rental" tag on the Fuel page, so you can tell them apart at a glance'],
+    ['Better', 'The colour for "Self" is now rose red (orange is used for Rental)'],
     ['New', 'New look that matches MEPtools: same colours, header bar, background and fonts, in Light and Dark'],
     ['New', 'Your logo and signature now show at the top of every page (tap it to go Home)'],
     ['New', 'This What’s New box after every update (also in Settings)'],
