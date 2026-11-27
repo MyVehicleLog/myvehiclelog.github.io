@@ -265,12 +265,40 @@ dialog.crop-ov::backdrop{background:#05080c}
 .car-card-body .badge-active,.badge-active{color:#fff !important;-webkit-text-fill-color:#fff;font-size:11px;display:inline-block;padding:2px 8px;border-radius:6px;background:#2C52C4;color:#fff;font-size:11px;font-weight:700;letter-spacing:.3px}
 .info-box{background:var(--surface-2);border-left:4px solid var(--company);padding:10px 12px;border-radius:8px;font-size:13px;color:var(--ink-2);margin-bottom:12px}
 
+/* Brand strip (logo + signature) - same look as MEPtools */
+.brand{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 12px;cursor:pointer}
+.brand-logo{width:44px;height:44px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 14px rgba(0,191,255,.55)}
+.brand-sign{font-family:'Great Vibes',cursive;font-size:1.95rem;line-height:1.1;color:var(--head);display:inline-block;white-space:nowrap;transform:rotate(-4deg)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .brand-sign{color:#e0e0e0}}
+:root[data-theme="dark"] .brand-sign{color:#e0e0e0}
+
+/* "Syncing with Google" cover shown while the Google sign-in window is open */
+#sync-cover{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(5,2,10,.55)}
+#sync-cover.on{display:flex}
+#sync-cover .sc-box{display:flex;align-items:center;gap:12px;padding:16px 22px;border-radius:14px;background:var(--sheet);color:var(--ink);border:1px solid var(--line);font-weight:600;font-size:15px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+#sync-cover .sc-spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--focus);animation:scSpin .8s linear infinite}
+@keyframes scSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){#sync-cover .sc-spin{animation-duration:2s}}
+
+/* What's New */
+.wn-ver{margin:0 0 6px;color:var(--ink-2);font-size:13px}
+.wn-list{list-style:none;padding:0;margin:6px 0 4px}
+.wn-list li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.35}
+.wn-list li:last-child{border-bottom:0}
+.wn-tag{flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;border-radius:999px;padding:3px 8px;margin-top:1px;background:var(--surface-2);color:var(--ink)}
+.wn-tag.new{background:var(--btn);color:var(--btn-ink)}
+.wn-tag.better,.wn-tag.fixed{background:color-mix(in srgb,var(--focus) 16%,var(--surface));color:var(--company)}
+.wn-old{margin-top:8px;font-size:14px}.wn-old summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+.wn-old h3{font-size:13px;margin:12px 0 0;color:var(--ink-2)}
+.wn-ok{width:100%;margin-top:12px}
+
 /* Print/PDF Report Styles */
 #print-report{display:none}
 @media print{
   body{background:#fff!important;color:#000!important;font-size:12px!important}
   body::before{display:none!important}
   body > *:not(#print-report){display:none!important}
+  #sync-cover{display:none!important}
   dialog{display:none!important}
   #print-report{display:block!important;padding:24px}
   .p-head{border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end}
@@ -388,7 +416,7 @@ dialog.crop-ov::backdrop{background:#05080c}
     var dots = Array.prototype.slice.call(sp.querySelectorAll('.sp-dots span')), i = 0, done = false;
     function tick() { dots.forEach(function (d) { d.classList.remove('on'); }); if (dots[i]) dots[i].classList.add('on'); i = (i + 1) % dots.length; }
     tick(); var iv = setInterval(tick, 200);
-    function close() { if (done) return; done = true; clearInterval(iv); sp.classList.add('sp-out'); setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 500); }
+    function close() { if (done) return; done = true; clearInterval(iv); sp.classList.add('sp-out'); setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); document.dispatchEvent(new Event('vlog-splash-done')); }, 500); }
     sp.addEventListener('click', close);
     setTimeout(close, reduce ? 1500 : 3000);
   } catch (e) { var el = document.getElementById('splash'); if (el && el.parentNode) el.parentNode.removeChild(el); }
@@ -404,8 +432,13 @@ dialog.crop-ov::backdrop{background:#05080c}
       <span id="active-car-plate" class="small muted" style="opacity:.85"></span>
     </button>
   </header>
+  <div class="brand" id="brand" role="button" tabindex="0" aria-label="Go to Home" data-act="tab" data-tab="home">
+    <img class="brand-logo" src="./sscr.png" alt="Kadir-ekhasti">
+    <span class="brand-sign">Kadir-ekhasti</span>
+  </div>
   <main id="view" aria-live="polite"></main>
 </div>
+<div id="sync-cover" role="status" aria-live="polite"><div class="sc-box"><span class="sc-spin" aria-hidden="true"></span><span>Syncing with Google…</span></div></div>
 
 <button class="fab" id="fab" data-act="add-fill" hidden><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add fill-up</button>
 <nav class="tabs" aria-label="Sections"><div>
@@ -615,7 +648,13 @@ const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
 function parseNum(v) {
   if (v == null || v === '' || v === '-') return null;
   if (typeof v === 'number') return isFinite(v) ? v : null;
-  const s = String(v).replace(/[^0-9.\-]/g, '').trim();
+  let t = String(v)
+    .replace(/[\u0660-\u0669]/g, c => String(c.charCodeAt(0) - 0x0660))     // Arabic-Indic digits
+    .replace(/[\u06F0-\u06F9]/g, c => String(c.charCodeAt(0) - 0x06F0))     // Persian digits
+    .replace(/\u066B/g, '.').replace(/\u066C/g, ',');                       // Arabic decimal / thousands marks
+  // "2,5" or "10,50" (one comma, 1-2 digits after it, no dot) is a decimal comma; "150,000" and "1,234,567" are thousands.
+  if (/^\s*-?\d+,\d{1,2}\s*$/.test(t)) t = t.replace(',', '.');
+  const s = t.replace(/[^0-9.\-]/g, '').trim();
   if (s === '' || s === '-') return null;
   const n = parseFloat(s);
   return isFinite(n) ? n : null;
@@ -1193,7 +1232,7 @@ function importFromExcel(e) {
 
       persistAll();
       render();
-      toast(`Import successful: ${importedFills} fuel fills, ${importedPays} payments, and ${importedSvc} service reminders updated!`);
+      toast(`Import successful: ${importedFills} fuel fills, ${importedPays} payments, and ${importedSvc ? (car.service || []).length : 0} service reminders updated!`);
     } catch (err) {
       toast('Failed to parse Excel file. Please check file format.');
     }
@@ -1212,10 +1251,43 @@ function downloadJsonBackup() {
   const a = document.createElement('a');
   a.href = url;
   a.download = `VehicleLog_Backup_${ymd(new Date())}.json`;
+  a.style.display = 'none';
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(url);
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 5000);   // not at once: some phones need the link for a moment
   render();
   toast('Local JSON backup downloaded successfully!');
+}
+
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+// Checks a backup file before it may replace anything. Returns an error text, or '' when the file is usable.
+// Missing lists (payments, service) are filled in with empty ones.
+function checkBackup(data) {
+  if (!data || typeof data !== 'object') return 'This is not a Vehicle Log backup.';
+  if (data.cars !== undefined) {
+    if (!Array.isArray(data.cars) || !data.cars.length) return 'This backup has no vehicles, so nothing was changed.';
+    const seen = {};
+    for (const c of data.cars) {
+      if (!c || typeof c !== 'object' || typeof c.id !== 'string' || !c.id || seen[c.id]) return 'This backup file is damaged (vehicle records), so nothing was changed.';
+      seen[c.id] = 1;
+      if (typeof c.name !== 'string' || !c.name.trim()) return 'This backup file is damaged (a vehicle has no name), so nothing was changed.';
+      if (c.fills !== undefined && !Array.isArray(c.fills)) return 'This backup file is damaged (fuel records), so nothing was changed.';
+      if (c.payments !== undefined && !Array.isArray(c.payments)) return 'This backup file is damaged (payments), so nothing was changed.';
+      if (c.service !== undefined && !Array.isArray(c.service)) return 'This backup file is damaged (service records), so nothing was changed.';
+      if ((c.fills || []).some(f => !f || typeof f.d !== 'string' || !ISO_DAY.test(f.d) || !isFinite(f.a))) return 'This backup file is damaged (a fill-up has no date or amount), so nothing was changed.';
+      if ((c.payments || []).some(x => !x || typeof x.d !== 'string' || !ISO_DAY.test(x.d) || !isFinite(x.a))) return 'This backup file is damaged (a payment has no date or amount), so nothing was changed.';
+      if ((c.service || []).some(x => !x || typeof x.n !== 'string' || !Array.isArray(x.h))) return 'This backup file is damaged (a service has no history list), so nothing was changed.';
+    }
+    data.cars.forEach(c => { c.fills = c.fills || []; c.payments = c.payments || []; c.service = c.service || []; });
+    if (!data.cars.some(c => c.id === data.activeCarId)) data.activeCarId = data.cars[0].id;
+    return '';
+  }
+  if (Array.isArray(data.fills)) {
+    if (!getActiveCar()) return 'Add a vehicle first, then restore this old-style backup.';
+    if (data.fills.some(f => !f || typeof f.d !== 'string' || !ISO_DAY.test(f.d) || !isFinite(f.a))) return 'This backup file is damaged (a fill-up has no date or amount), so nothing was changed.';
+    return '';
+  }
+  return 'Invalid backup file format.';
 }
 
 function restoreFromJson(e) {
@@ -1225,12 +1297,14 @@ function restoreFromJson(e) {
   reader.onload = function(evt) {
     try {
       const data = JSON.parse(evt.target.result);
-      if (data && (data.cars || data.fills)) {
+      const bad = checkBackup(data);
+      if (bad) { toast(bad); }
+      else if (data && (data.cars || data.fills)) {
         if (confirm('Do you want to restore and replace all vehicle data from this backup file?')) {
           if (data.cars) {
             S.cars = data.cars;
             if (data.activeCarId) S.activeCarId = data.activeCarId;
-          } else if (Array.isArray(data.fills)) {
+          } else if (Array.isArray(data.fills) && getActiveCar()) {
             const car = getActiveCar();
             car.fills = sortFills(data.fills);
             if (data.payments) car.payments = data.payments;
@@ -1283,6 +1357,13 @@ function countsOf(p) {
   const cars = (p && p.cars) || []; let f = 0, last = '';
   cars.forEach(c => (c.fills || []).forEach(x => { f++; if (x.d > last) last = x.d; }));
   return cars.length + ' vehicle(s), ' + f + ' fill-up(s)' + (last ? ', last fill ' + last : '');
+}
+let syncCoverTimer = null;
+function syncCover(on) {
+  const el = document.getElementById('sync-cover'); if (!el) return;
+  clearTimeout(syncCoverTimer);
+  el.classList.toggle('on', !!on);
+  if (on) syncCoverTimer = setTimeout(() => el.classList.remove('on'), 60000);   // safety: never stay stuck
 }
 function syncRerender() { if (!sheet.open && (tab === 'data' || !getActiveCar())) render(); }
 function syncMsg(m) { Sync.msg = m; syncRerender(); }
@@ -1367,6 +1448,7 @@ function applyRemotePayload(p) {
 async function syncNow(interactive) {
   if (!syncClientId() || Sync.busy) return;
   Sync.busy = true; syncMsg('Syncing…');
+  if (interactive === true && !tokenValid()) syncCover(true);
   try {
     const tok = await getToken(interactive === true, false);
     const st = syncState();
@@ -1418,7 +1500,7 @@ async function syncNow(interactive) {
     else if (/popup|access_denied|closed/i.test(m)) syncMsg('Google sign-in was not completed.');
     else if (m === 'drive_403') syncMsg('Google Drive API is not enabled or permission was not granted (check setup).');
     else syncMsg('Sync fail: ' + m);
-  } finally { Sync.busy = false; syncRerender(); }
+  } finally { Sync.busy = false; syncCover(false); syncRerender(); }
 }
 
 function syncSoon() {
@@ -2267,6 +2349,7 @@ function viewData() {
   h += payersSection();
   h += unitsSection();
   h += themeSection();
+  h += `<section class="sec"><div class="panel pad"><button type="button" class="btn ghost" data-act="open-whatsnew" style="width:100%">What\u2019s New</button></div></section>`;
   h += backupSection();
   h += `<p class="foot-note">Active Vehicle: <b>${esc(C.car.name)}</b> &middot; Saved securely in browser storage.</p>`;
   return h;
@@ -3502,6 +3585,7 @@ const H = {
     });
   },
   close: () => closeSheet(),
+  'open-whatsnew': () => openWhatsNew(),
 
   // Car Management
   'open-car-modal': () => {
@@ -3717,6 +3801,9 @@ sheet.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target && e.target.id === 'f-payer-name') { e.preventDefault(); H['payer-new-save'](); }
 });
 
+document.getElementById('sync-cover').addEventListener('click', () => syncCover(false));
+document.getElementById('brand').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } });
+
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && syncEnabled() && tokenValid()) syncNow(false);
 });
@@ -3736,7 +3823,55 @@ document.addEventListener('input', e => {
   }
 });
 
+/* ---------- WHAT'S NEW (written for every update; shown once after an update) ---------- */
+const VERSION = 'v2026.11.28.2';          // build id: the footer shows only the date part
+const WN_HAD_DATA = !!localStorage.getItem('carlog.v2.cars');
+const WN_KEY = 'carlog.seen';
+const RELEASES = [
+  { v: VERSION, date: '28 Nov 2026', items: [
+    ['New', 'New look that matches MEPtools: same colours, header bar, background and fonts, in Light and Dark'],
+    ['New', 'Your logo and signature now show at the top of every page (tap it to go Home)'],
+    ['New', 'This What’s New box after every update (also in Settings)'],
+    ['Better', 'A "Syncing with Google…" message now shows while the Google sign-in window opens'],
+    ['Better', 'The app opens faster on a weak network, and fonts are bundled so nothing is loaded from the internet'],
+    ['Fixed', 'Restoring a wrong or damaged backup file no longer wipes your data; it is refused with a clear message'],
+    ['Fixed', 'The JSON backup download is more reliable on phones'],
+    ['Fixed', 'Typing numbers with Arabic digits or a decimal comma (2,5) is now read correctly'],
+    ['Fixed', 'The Excel import message now shows the right number of service reminders']
+  ] },
+  { v: 'v2026.11.06', date: '6 Nov 2026', items: [
+    ['New', 'Privacy Policy link in Settings; the Excel library is saved in the app for offline use'],
+    ['Better', 'The app asks the browser to keep your data safe (persistent storage)']
+  ] },
+  { v: 'v2026.11.04', date: '4 Nov 2026', items: [
+    ['Better', 'PDF report can now cover up to 12 months'],
+    ['Better', 'New transparent app icons']
+  ] }
+];
+const wnDay = v => v.split('.').slice(0, 3).join('.');        // several updates on one day show as one date version
+(function () { const f = document.querySelector('.app-footer span:last-child'); if (f) f.textContent = 'Version: ' + wnDay(VERSION); })();
+let WN_SEEN = null; try { WN_SEEN = localStorage.getItem(WN_KEY); } catch (e) {}
+if (WN_SEEN === null && !WN_HAD_DATA) { try { localStorage.setItem(WN_KEY, VERSION); WN_SEEN = VERSION; } catch (e) {} }   // brand new install: nothing is "new" yet
+const WN_PENDING = WN_SEEN !== VERSION;
+const wnItems = r => r.items.map(it => '<li><span class="wn-tag ' + esc(it[0].toLowerCase()) + '">' + esc(it[0]) + '</span><span>' + esc(it[1]) + '</span></li>').join('');
+function openWhatsNew() {
+  const r = RELEASES[0], groups = [];
+  RELEASES.slice(1).forEach(o => { const g = groups.find(x => x.v === wnDay(o.v)); if (g) g.items = g.items.concat(o.items); else groups.push({ v: wnDay(o.v), date: o.date, items: o.items.slice() }); });
+  openSheet('whatsnew', '', 'What’s New',
+    '<p class="wn-ver">' + esc(wnDay(r.v)) + ' &middot; ' + esc(r.date) + '</p><ul class="wn-list">' + wnItems(r) + '</ul>' +
+    (groups.length ? '<details class="wn-old"><summary>Earlier updates</summary>' + groups.map(o => '<h3>' + esc(o.v) + ' &middot; ' + esc(o.date) + '</h3><ul class="wn-list">' + wnItems(o) + '</ul>').join('') + '</details>' : '') +
+    '<button type="button" class="btn wn-ok" data-act="close">Got it</button>');
+}
+sheet.addEventListener('close', () => {            // closed in any way (button, outside tap, back) = seen
+  if (sheet.dataset.kind === 'whatsnew') { try { localStorage.setItem(WN_KEY, VERSION); } catch (e) {} }
+});
+let wnShown = false;
+function maybeShowWhatsNew() { if (!WN_PENDING || wnShown || sheet.open) return; wnShown = true; openWhatsNew(); }
+document.addEventListener('vlog-splash-done', () => setTimeout(maybeShowWhatsNew, 350));
+
 initApp();
+if (!document.getElementById('splash')) setTimeout(maybeShowWhatsNew, 350);
+
 })();
 </script>
 

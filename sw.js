@@ -1,5 +1,6 @@
-const CACHE = 'vehiclelog-v2026.11.28';
+const CACHE = 'vehiclelog-v2026.11.28.2';
 const OFFLINE_PAGE = './';
+const NETWORK_WAIT_MS = 3500;   // longest we wait for the network when a saved copy exists
 // Core files kept ready for offline use. The page itself is required; the rest are best-effort,
 // so a missing file (for example the optional Excel library) can never stop the app from installing.
 const EXTRA_PRECACHE = [
@@ -42,17 +43,22 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   if (isGoogleApi(new URL(request.url))) return;
 
+  // Network first so updates arrive quickly. On a weak connection we do not wait for ever:
+  // after a few seconds the saved copy is shown, while the network request carries on and refreshes the saved copy.
+  const net = fetch(request).then(response => {
+    if (response && (response.ok || response.type === 'opaque')) {
+      const copy = response.clone();
+      caches.open(CACHE).then(cache => cache.put(request, copy)).catch(() => {});
+    }
+    return response;
+  });
+  event.waitUntil(net.catch(() => {}));
+
   event.respondWith(
-    fetch(request).then(response => {
-      if (response && (response.ok || response.type === 'opaque')) {
-        const copy = response.clone();
-        caches.open(CACHE).then(cache => cache.put(request, copy)).catch(() => {});
-      }
-      return response;
-    }).catch(() => caches.match(request).then(cached => {
-      if (cached) return cached;
-      // The offline page is only a fallback for opening the app, never for other requests.
-      return request.mode === 'navigate' ? caches.match(OFFLINE_PAGE) : Response.error();
-    }))
+    caches.match(request).then(cached => {
+      if (!cached) return net.catch(() => request.mode === 'navigate' ? caches.match(OFFLINE_PAGE) : Response.error());
+      const slow = new Promise(resolve => setTimeout(() => resolve(cached), NETWORK_WAIT_MS));
+      return Promise.race([net.catch(() => cached), slow]);
+    })
   );
 });
