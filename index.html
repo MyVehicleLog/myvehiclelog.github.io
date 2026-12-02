@@ -268,6 +268,7 @@ dialog.crop-ov::backdrop{background:#05080c}
 
 /* Brand strip (logo + signature) - same look as MEPtools */
 .brand{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 12px;cursor:pointer}
+.brand.wait .brand-logo,.brand.wait .brand-sign{visibility:hidden}
 .brand-logo{width:44px;height:44px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 14px rgba(0,191,255,.55)}
 .brand-sign{font-family:'Great Vibes',cursive;font-size:1.95rem;line-height:1.1;color:var(--head);display:inline-block;white-space:nowrap;transform:rotate(-4deg)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .brand-sign{color:#e0e0e0}}
@@ -322,7 +323,7 @@ dialog.crop-ov::backdrop{background:#05080c}
 @font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(./fonts/inter-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Great Vibes';font-style:normal;font-weight:400;font-display:swap;src:url(./fonts/great-vibes-latin-400-normal.woff2) format('woff2')}
 #splash{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;overflow:hidden;color:#fff;
-  font-family:'Outfit',system-ui,sans-serif;opacity:1;transition:opacity .45s ease;
+  font-family:'Outfit',system-ui,sans-serif;opacity:1;transition:opacity .6s ease;
   background:radial-gradient(circle at 50% 30%,#1d2e6b 0%,#120d2b 50%,#05020a 100%);
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #splash.sp-out{opacity:0;pointer-events:none}
@@ -417,10 +418,39 @@ dialog.crop-ov::backdrop{background:#05080c}
     var dots = Array.prototype.slice.call(sp.querySelectorAll('.sp-dots span')), i = 0, done = false;
     function tick() { dots.forEach(function (d) { d.classList.remove('on'); }); if (dots[i]) dots[i].classList.add('on'); i = (i + 1) % dots.length; }
     tick(); var iv = setInterval(tick, 200);
-    function close() { if (done) return; done = true; clearInterval(iv); sp.classList.add('sp-out'); setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); document.dispatchEvent(new Event('vlog-splash-done')); }, 500); }
-    sp.addEventListener('click', close);
-    setTimeout(close, reduce ? 1500 : 3000);
-  } catch (e) { var el = document.getElementById('splash'); if (el && el.parentNode) el.parentNode.removeChild(el); }
+    function drop(el) { if (el && el.parentNode) el.parentNode.removeChild(el); }
+    function fly(dur) {
+      var brand = document.getElementById('brand'), bl = document.getElementById('brand-logo'), bs = document.getElementById('brand-sign');
+      var sl = sp.querySelector('.sp-logo'), ss = sp.querySelector('.sp-sign');
+      if (reduce || !brand || brand.hidden || !bl || !bs || !sl || !ss || !sl.animate) return false;
+      var rl = sl.getBoundingClientRect(), tl = bl.getBoundingClientRect(), rs = ss.getBoundingClientRect(), ts = bs.getBoundingClientRect();
+      if (!rl.width || !tl.width || !ts.width || !ss.offsetWidth || !bs.offsetWidth) return false;
+      var cs = getComputedStyle(ss), tc = getComputedStyle(bs), ease = 'cubic-bezier(.22,.8,.24,1)';
+      var lcx = rl.left + rl.width / 2, lcy = rl.top + rl.height / 2, scx = rs.left + rs.width / 2, scy = rs.top + rs.height / 2;
+      var sow = ss.offsetWidth, soh = ss.offsetHeight;
+      var logo = document.createElement('img'); logo.src = sl.currentSrc || sl.src; logo.alt = '';
+      logo.style.cssText = 'position:fixed;z-index:1100;margin:0;border-radius:50%;object-fit:cover;pointer-events:none;box-shadow:0 0 30px rgba(0,191,255,.6);left:' + rl.left + 'px;top:' + rl.top + 'px;width:' + rl.width + 'px;height:' + rl.height + 'px';
+      var sign = document.createElement('div');
+      sign.style.cssText = 'position:fixed;z-index:1100;margin:0;pointer-events:none;white-space:nowrap;text-align:center;left:' + (scx - sow / 2) + 'px;top:' + (scy - soh / 2) + 'px;width:' + sow + 'px;height:' + soh + 'px;font-family:' + cs.fontFamily + ';font-size:' + cs.fontSize + ';line-height:' + cs.lineHeight + ';color:' + cs.color;
+      var inner = document.createElement('div'); inner.textContent = ss.textContent; inner.style.cssText = 'transform:rotate(-4deg);width:100%;height:100%'; sign.appendChild(inner);
+      var a1 = [{ transform: 'translate(0px,0px) scale(1)' }, { transform: 'translate(' + (tl.left + tl.width / 2 - lcx) + 'px,' + (tl.top + tl.height / 2 - lcy) + 'px) scale(' + (tl.width / rl.width) + ')' }];
+      var a2 = [{ transform: 'translate(0px,0px) scale(1)', color: cs.color }, { transform: 'translate(' + (ts.left + ts.width / 2 - scx) + 'px,' + (ts.top + ts.height / 2 - scy) + 'px) scale(' + (bs.offsetWidth / sow) + ')', color: tc.color }];
+      // everything is measured; from here on the page is changed
+      document.body.appendChild(logo); document.body.appendChild(sign);
+      sl.style.visibility = 'hidden'; ss.style.visibility = 'hidden'; brand.classList.add('wait');
+      logo.animate(a1, { duration: dur, easing: ease, fill: 'forwards' });
+      sign.animate(a2, { duration: dur, easing: ease, fill: 'forwards' });
+      setTimeout(function () { drop(logo); drop(sign); brand.classList.remove('wait'); }, dur + 60);
+      return true;
+    }
+    function close(quick) {
+      if (done) return; done = true; clearInterval(iv);
+      try { fly(quick === true ? 420 : 900); } catch (e) { var br = document.getElementById('brand'); if (br) br.classList.remove('wait'); }
+      sp.classList.add('sp-out'); setTimeout(function () { drop(sp); try { document.dispatchEvent(new Event('vlog-splash-done')); } catch (e) {} }, 650);
+    }
+    sp.addEventListener('click', function () { close(true); });
+    setTimeout(function () { close(false); }, reduce ? 1500 : 3000);
+  } catch (e) { var el = document.getElementById('splash'); if (el && el.parentNode) el.parentNode.removeChild(el); try { document.dispatchEvent(new Event('vlog-splash-done')); } catch (e2) {} }
 })();
 </script>
 
@@ -434,8 +464,8 @@ dialog.crop-ov::backdrop{background:#05080c}
     </button>
   </header>
   <div class="brand" id="brand" role="button" tabindex="0" aria-label="Go to Home" data-act="tab" data-tab="home">
-    <img class="brand-logo" src="./sscr.png" alt="Kadir-ekhasti">
-    <span class="brand-sign">Kadir-ekhasti</span>
+    <img class="brand-logo" id="brand-logo" src="./sscr.png" alt="Kadir-ekhasti">
+    <span class="brand-sign" id="brand-sign">Kadir-ekhasti</span>
   </div>
   <main id="view" aria-live="polite"></main>
 </div>
@@ -448,7 +478,7 @@ dialog.crop-ov::backdrop{background:#05080c}
   <button data-act="tab" data-tab="money"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M14.6 9.3c-.6-.8-1.5-1.3-2.7-1.3-1.5 0-2.6.8-2.6 2 0 2.9 5.4 1.3 5.4 4.2 0 1.2-1.1 2-2.7 2-1.2 0-2.2-.5-2.8-1.4"/><path d="M12 6.4V8m0 8v1.6"/></svg>Money</button>
   <button data-act="tab" data-tab="service"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L4 16.7 7.3 20l5.3-5.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Service</button>
   <button data-act="tab" data-tab="data"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
-</div><div class="app-footer"><span>Created By: Kadir-ekhasti</span><span>Version: v2026.11.28</span></div></nav>
+</div><div class="app-footer"><span>Created By: Kadir-ekhasti</span><span>Version: v2026.12.02</span></div></nav>
 
 <dialog id="sheet" aria-label="Modal"></dialog>
 <div id="print-report"></div>
@@ -3825,11 +3855,14 @@ document.addEventListener('input', e => {
 });
 
 /* ---------- WHAT'S NEW (written for every update; shown once after an update) ---------- */
-const VERSION = 'v2026.11.28.3';          // build id: the footer shows only the date part
+const VERSION = 'v2026.12.02';          // build id: the footer shows only the date part
 const WN_HAD_DATA = !!localStorage.getItem('carlog.v2.cars');
 const WN_KEY = 'carlog.seen';
 const RELEASES = [
-  { v: VERSION, date: '28 Nov 2026', items: [
+  { v: VERSION, date: '2 Dec 2026', items: [
+    ['New', 'The logo and signature now fly from the splash screen to the top of the Home page'],
+  ] },
+  { v: 'v2026.11.28', date: '28 Nov 2026', items: [
     ['New', 'Rental fill-ups now show an orange "Rental" tag on the Fuel page, so you can tell them apart at a glance'],
     ['Better', 'The colour for "Self" is now rose red (orange is used for Rental)'],
     ['New', 'New look that matches MEPtools: same colours, header bar, background and fonts, in Light and Dark'],
