@@ -22,28 +22,36 @@
 <main>
   <div class="card">
     <h1>Vehicle Log Privacy Policy</h1>
-    <p class="muted">Last updated: 28 November 2026 &middot; App: <a href="https://myvehiclelog.github.io/">https://myvehiclelog.github.io/</a></p>
+    <p class="muted">Last updated: 31 December 2026 &middot; App: <a href="https://myvehiclelog.github.io/">https://myvehiclelog.github.io/</a></p>
 
     <p>Vehicle Log is a free, personal vehicle log. It keeps track of fuel fill-ups, payments, and service reminders for your own vehicles. This page explains what information the app handles and where it goes.</p>
 
     <h2>Information you enter</h2>
-    <p>Vehicles, fill-ups, payments, payers, and service records that you type into Vehicle Log are stored on your own device, in your browser's local storage. The developer does not run a server for Vehicle Log and cannot see this data.</p>
+    <p>Vehicles, fill-ups, payments, payers, and service records that you type into Vehicle Log are stored on your own device, in your browser's local storage. The developer cannot see this data.</p>
 
     <h2>Sign in with Google and Google Drive sync (optional)</h2>
-    <p>If you choose "Sign in with Google", Vehicle Log asks for one permission only: access to its own hidden application-data folder in <strong>your</strong> Google Drive (the <code>drive.appdata</code> scope). Vehicle Log saves a single backup file there (<code>carlog-backup.json</code>) so that you can restore your data or open it on another device with the same Google account.</p>
+    <p>If you choose "Sign in with Google", Vehicle Log asks for access to its own hidden application-data folder in <strong>your</strong> Google Drive (the <code>drive.appdata</code> scope). Vehicle Log saves a single backup file there (<code>carlog-backup.json</code>) so that you can restore your data or open it on another device with the same Google account.</p>
     <ul>
       <li>Vehicle Log cannot see or change any other file in your Drive.</li>
       <li>Your email address is shown inside the app only so that you can see which account is connected.</li>
-      <li>Your data goes directly between your device and your own Google Drive. It is not sent to the developer or to any other server.</li>
+      <li>Your data goes directly between your device and your own Google Drive. It is not sent to the developer or to any other server. The only exception is the optional live location described below.</li>
     </ul>
 
+    <h2>CarDashAKT car screen (optional)</h2>
+    <p>If you also use the CarDashAKT app on the Android screen of your car, it can send two things to your phone. You turn each one on or off in CarDashAKT Settings.</p>
+    <ul>
+      <li><strong>Trips:</strong> time, distance, fuel, speed, and the route of each drive are saved in the same hidden application-data folder of <strong>your own</strong> Google Drive. The developer cannot see them. Routes older than six months are deleted.</li>
+      <li><strong>Live location:</strong> the current place, speed, and engine readings of the car are sent to a Google Firebase database that belongs to the developer. Only the newest state is kept; each one replaces the one before. Access rules let only your own Google account open it in the app. As the owner of the database, the developer is technically able to see this newest state. Turning off "Live location" deletes it.</li>
+      <li>To link the phone, Google also shares your name, email address, and account ID with Firebase sign-in.</li>
+    </ul>
     <h2>Photos you scan</h2>
     <p>When you use "Scan odometer" or "Scan bill", the photo is read on your device. It is not uploaded, saved, or shared by Vehicle Log.</p>
 
     <h2>Services used by the app</h2>
     <ul>
       <li><strong>GitHub Pages</strong> hosts the app's files.</li>
-      <li><strong>Google</strong> provides sign-in and Google Drive.</li>
+      <li><strong>Google</strong> provides sign-in, Google Drive, and Firebase for the optional live location.</li>
+      <li><strong>OpenStreetMap</strong> provides the map pictures on the Car page. It can tell from them which area you look at.</li>
       <li><strong>Public code libraries</strong> (for example jsDelivr for the on-device text reader, and SheetJS for Excel export) may be downloaded when you first use those features.</li>
     </ul>
     <p>These providers may receive technical information such as your IP address when your browser requests their files, under their own privacy policies.</p>

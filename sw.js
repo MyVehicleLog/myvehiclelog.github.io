@@ -1,11 +1,11 @@
-const CACHE = 'vehiclelog-v2026.12.30';
+const CACHE = 'vehiclelog-v2026.12.31';
 const OFFLINE_PAGE = './';
 const NETWORK_WAIT_MS = 3500;   // longest we wait for the network when a saved copy exists
 // Core files kept ready for offline use. The page itself is required; the rest are best-effort,
 // so a missing file (for example the optional Excel library) can never stop the app from installing.
 const EXTRA_PRECACHE = [
   './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png',
-  './apple-touch-icon.png', './logo.png', './sscr.png', './privacy.html', './xlsx.full.min.js',
+  './apple-touch-icon.png', './logo.png', './sscr.png', './privacy.html', './xlsx.full.min.js', './leaflet/leaflet.js', './leaflet/leaflet.css',
   './fonts/outfit-latin-600-normal.woff2', './fonts/inter-latin-400-normal.woff2',
   './fonts/inter-latin-500-normal.woff2', './fonts/great-vibes-latin-400-normal.woff2'
 ];
@@ -16,6 +16,8 @@ const isGoogleApi = url =>
   url.hostname === 'accounts.google.com' ||
   url.hostname === 'googleapis.com' ||
   url.hostname.endsWith('.googleapis.com') ||
+  // The live state of the car, and the map pictures (the browser keeps those by itself).
+  url.hostname.endsWith('.firebasedatabase.app') || url.hostname === 'tile.openstreetmap.org' ||
   // The photo reader (Tesseract.js) and its large data files are handled by the browser itself.
   url.hostname === 'cdn.jsdelivr.net';
 

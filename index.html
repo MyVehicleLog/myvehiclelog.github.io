@@ -195,8 +195,14 @@ details.hist summary{cursor:pointer;font-size:13.5px;color:var(--ink-2);min-heig
 .mrow.foot{font-weight:700;border-top:2px solid var(--line)}
 
 /* Bottom Nav & FAB */
+.car-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.car-head h2{margin:0}.car-head b{display:block}.car-sub{font-size:13px;color:var(--ink-2)}
+.car-dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--ink-2);margin-right:8px}.car-dot.go{background:var(--ok)}
+.car-head .btn{text-decoration:none;flex:none}.car-stats{margin-top:12px}.car-stats .stat{padding:8px 4px}.car-stats .stat b{font-size:17px}
+.car-map{margin-top:12px;height:320px;overflow:hidden;position:relative;z-index:0}.car-mapbox{height:100%;background:var(--surface-2)}
+.car-day{font:600 14px/1.2 var(--font-body);color:var(--ink-2);margin:16px 0 8px}
+.row.car-trip{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--ink)}.car-trip b,.car-trip .small{display:block}.car-trip .num{text-align:right;flex:none}.car-trip[aria-current]{background:var(--surface-2)}
 .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--sheet);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
-.tabs>div{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.tabs>div{max-width:600px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;border:0;background:transparent;color:var(--ink-2);font-size:11.5px;font-weight:500}
 .tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabs button[aria-current="page"]{color:var(--focus);font-weight:700}
@@ -481,8 +487,9 @@ dialog.crop-ov::backdrop{background:#05080c}
   <button data-act="tab" data-tab="fuel"><svg viewBox="0 0 24 24"><path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15"/><path d="M4 20h11"/><path d="M14 9h2.5a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M7.5 8h4"/></svg>Fuel</button>
   <button data-act="tab" data-tab="money"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M14.6 9.3c-.6-.8-1.5-1.3-2.7-1.3-1.5 0-2.6.8-2.6 2 0 2.9 5.4 1.3 5.4 4.2 0 1.2-1.1 2-2.7 2-1.2 0-2.2-.5-2.8-1.4"/><path d="M12 6.4V8m0 8v1.6"/></svg>Money</button>
   <button data-act="tab" data-tab="service"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L4 16.7 7.3 20l5.3-5.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Service</button>
+  <button data-act="tab" data-tab="car" id="tab-car" style="display:none"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Car</button>
   <button data-act="tab" data-tab="data"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
-</div><div class="app-footer"><span>Created By: Kadir-ekhasti</span><span>Version: v2026.12.30</span></div></nav>
+</div><div class="app-footer"><span>Created By: Kadir-ekhasti</span><span>Version: v2026.12.31</span></div></nav>
 
 <dialog id="sheet" aria-label="Modal"></dialog>
 <div id="print-report"></div>
@@ -1469,6 +1476,50 @@ function syncCover(on) {
 function syncRerender() { if (!sheet.open && (tab === 'data' || !getActiveCar())) render(); }
 function syncMsg(m) { Sync.msg = m; syncRerender(); }
 
+/* ----- inside the car app: Google account and internet come from Android, not from the browser ----- */
+const needsReconnect = () => CAR ? Sync.msg.indexOf('Reconnect') === 0 : !tokenValid();
+const carCalls = {}; let carCallNo = 0;
+function carCall(start) { return new Promise((res, rej) => { const id = ++carCallNo; carCalls[id] = { res, rej }; start(id); }); }
+window.carAnswer = (id, err, status, text) => { const c = carCalls[id]; delete carCalls[id]; if (!c) return; if (err) c.rej(new Error(err)); else c.res({ status, text }); };
+function carToken(interactive, choose) {
+  return carCall(id => CAR.token(id, !!interactive, !!choose)).then(a => { Sync.token = a.text; Sync.exp = Date.now() + 30 * 60000; return Sync.token; });
+}
+async function carFetch(url, opts, tok, again) {
+  const o = opts || {}, a = await carCall(id => CAR.http(id, o.method || 'GET', url, tok, (o.headers && o.headers['Content-Type']) || '', o.body || ''));
+  if (a.status === 401) {
+    CAR.badToken(tok); Sync.token = null;
+    if (again) throw new Error('reconnect');
+    return carFetch(url, opts, await carToken(false, false), true);
+  }
+  if (a.status < 200 || a.status > 299) throw new Error('drive_' + a.status);
+  return { json: () => Promise.resolve(JSON.parse(a.text)) };
+}
+
+/* ----- both sides changed: put them together ----- */
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function syncBase() { try { return JSON.parse(localStorage.getItem('carlog.sync.base') || 'null'); } catch (e) { return null; } }
+function setSyncBase(cars) { try { localStorage.setItem('carlog.sync.base', JSON.stringify(cars)); } catch (e) { try { localStorage.removeItem('carlog.sync.base'); } catch (x) {} } }
+/* base = what both had after the last sync. A record that one side deleted stays deleted, and the side that edited a record wins. */
+function merge3(base, local, remote) {
+  const L = JSON.parse(JSON.stringify(local)), R = JSON.parse(JSON.stringify(remote)), B = base || [], K = ['fills', 'payments', 'service'];
+  const by = (l, k, v) => (l || []).find(x => x[k] === v);
+  const gone = (x, k, other, b) => { const o = by(b, k, x[k]); return !!o && !by(other, k, x[k]) && same(o, x); };
+  const l2 = L.filter(c => !gone(c, 'id', R, B)), r2 = R.filter(c => !gone(c, 'id', L, B));
+  l2.forEach(c => {
+    const rc = by(r2, 'id', c.id), bc = by(B, 'id', c.id); if (!rc || !bc) return;
+    Object.keys(rc).forEach(k => { if (!K.includes(k) && same(c[k], bc[k])) c[k] = rc[k]; });
+    K.forEach(k => {
+      const a = c[k] || [], b = rc[k] || [], o = bc[k] || [];
+      const a2 = a.filter(x => !gone(x, 'i', b, o)).map(x => { const y = by(b, 'i', x.i), z = by(o, 'i', x.i); return y && z && same(x, z) ? y : x; });
+      rc[k] = b.filter(x => !gone(x, 'i', a, o)).filter(x => { const y = by(a2, 'i', x.i), z = by(o, 'i', x.i); return !(y && z && same(x, z)); });
+      c[k] = a2;
+    });
+  });
+  mergeCars(l2, r2);
+  l2.forEach(c => { c.fills = sortFills(c.fills || []); });
+  return l2;
+}
+
 function loadGIS() {
   if (Sync.gis) return Sync.gis;
   Sync.gis = new Promise((res, rej) => {
@@ -1483,7 +1534,8 @@ function loadGIS() {
 }
 
 function getToken(interactive, firstTime) {
-  if (tokenValid()) return Promise.resolve(Sync.token);
+  if (tokenValid() && !firstTime) return Promise.resolve(Sync.token);
+  if (CAR) return carToken(interactive, firstTime);
   if (!interactive) return Promise.reject(new Error('reconnect'));
   return loadGIS().then(() => new Promise((res, rej) => {
     const tc = google.accounts.oauth2.initTokenClient({
@@ -1500,6 +1552,7 @@ function getToken(interactive, firstTime) {
 }
 
 async function gfetch(url, opts, tok) {
+  if (CAR) return carFetch(url, opts, tok);
   const r = await fetch(url, Object.assign({}, opts, { headers: Object.assign({ Authorization: 'Bearer ' + tok }, (opts && opts.headers) || {}) }));
   if (r.status === 401) { Sync.token = null; throw new Error('reconnect'); }
   if (!r.ok) throw new Error('drive_' + r.status);
@@ -1549,7 +1602,7 @@ function applyRemotePayload(p) {
 async function syncNow(interactive) {
   if (!syncClientId() || Sync.busy) return;
   Sync.busy = true; syncMsg('Syncing…');
-  if (interactive === true && !tokenValid()) syncCover(true);
+  if (!CAR && interactive === true && !tokenValid()) syncCover(true);
   try {
     const tok = await getToken(interactive === true, false);
     const st = syncState();
@@ -1562,11 +1615,11 @@ async function syncNow(interactive) {
     const pullDown = async (remote) => {
       applyRemotePayload(remote); done = { hash: syncHash(), remoteMT: f.modifiedTime };
     };
-    const ask = (remote) => confirm(
-      'This device and Google Drive have different data.\n\n' +
-      'This device: ' + countsOf(syncPayload()) + '\nGoogle Drive: ' + countsOf(remote) + '\n\n' +
-      'OK = Use the Google Drive data (this device\'s data will be replaced)\n' +
-      'Cancel = Upload this device\'s data to Google Drive (the Drive data will be replaced)');
+    const mergeUp = async (remote) => {          // both sides have their own changes: nothing is lost, then both get the result
+      const cars = merge3(st.hash ? syncBase() : null, S.cars, remote.cars);
+      applyRemotePayload({ cars, cfg: st.hash ? null : remote.cfg });
+      await pushUp();
+    };
 
     if (!f) {
       if (S.cars.length) await pushUp(); else done = { hash: lh, remoteMT: '' };
@@ -1575,11 +1628,11 @@ async function syncNow(interactive) {
       if (!remote || !Array.isArray(remote.cars)) throw new Error('bad_remote');
       if (!S.cars.length) await pullDown(remote);
       else if (hashStr(JSON.stringify({ v: 1, cars: remote.cars, cfg: remote.cfg })) === lh) done = { hash: lh, remoteMT: f.modifiedTime };
-      else if (ask(remote)) await pullDown(remote); else await pushUp();
+      else await mergeUp(remote);
     } else if (remoteChanged && localChanged) {
       const remote = await driveRead(f.id, tok);
       if (!remote || !Array.isArray(remote.cars)) throw new Error('bad_remote');
-      if (ask(remote)) await pullDown(remote); else await pushUp();
+      await mergeUp(remote);
     } else if (remoteChanged) {
       const remote = await driveRead(f.id, tok);
       if (!remote || !Array.isArray(remote.cars)) throw new Error('bad_remote');
@@ -1593,19 +1646,22 @@ async function syncNow(interactive) {
     } else done = { hash: st.hash, remoteMT: st.remoteMT };
 
     setSyncState({ hash: done.hash, remoteMT: done.remoteMT, lastSync: Date.now() });
+    setSyncBase(S.cars);
+    try { const had = carSeen(); await carPull(tok); if (carSeen() !== had && !sheet.open) render(); } catch (e) {}      // trips never stop the main sync
     syncMsg('');
   } catch (e) {
     const m = String(e && e.message || e);
     if (m === 'reconnect') syncMsg('Reconnect needed. Tap "Sync now".');
     else if (m === 'offline' || m === 'Failed to fetch') syncMsg('No internet. It will sync later.');
     else if (/popup|access_denied|closed/i.test(m)) syncMsg('Google sign-in was not completed.');
+    else if (m === 'not_registered') syncMsg('Google does not know this app yet. Wait some minutes after registering it, then try again.');
     else if (m === 'drive_403') syncMsg('Google Drive API is not enabled or permission was not granted (check setup).');
     else syncMsg('Sync fail: ' + m);
   } finally { Sync.busy = false; syncCover(false); syncRerender(); }
 }
 
 function syncSoon() {
-  if (!ready || Sync.applying || !syncEnabled() || !tokenValid()) return;
+  if (!ready || Sync.applying || !syncEnabled() || (!CAR && !tokenValid())) return;
   if (syncHash() === syncState().hash) return;
   clearTimeout(Sync.timer); Sync.timer = setTimeout(() => syncNow(false), 2500);
 }
@@ -1620,10 +1676,245 @@ async function syncSignIn() {
     toast('Google Drive sync is on.');
   } catch (e) {
     const m = String(e && e.message || e);
-    syncMsg(m === 'offline' ? 'No internet.' : /popup|access_denied|closed/i.test(m) ? 'Google sign-in was not completed.' : m === 'drive_403' ? 'Google Drive API is not enabled (check setup).' : 'Sign-in failed: ' + m);
+    syncMsg(m === 'not_registered' ? 'Google does not know this app yet. Wait some minutes after registering it, then try again.' : m === 'offline' ? 'No internet.' : /popup|access_denied|closed/i.test(m) ? 'Google sign-in was not completed.' : m === 'drive_403' ? 'Google Drive API is not enabled (check setup).' : 'Sign-in failed: ' + m);
   }
   render();
 }
+
+/* ---------- CAR PAGE: the live state and the trips that the CarDashAKT car screen sends ----------
+   Live state: Firebase Realtime Database, one record for each Google account, replaced every time. Trips and routes: the user's own Google Drive. */
+const FB_KEY = 'AIzaSyCm8vFCZP52VurtzrP0kjvGeW1kW4PLO6I', FB_DB = 'https://carlog-511010-default-rtdb.europe-west1.firebasedatabase.app';
+const FB_IDT = 'https://identitytoolkit.googleapis.com', FB_SEC = 'https://securetoken.googleapis.com';
+const TRIP_LIST = 'cardash-trips.json';
+const Live = { d: null, at: 0, es: null, timer: null, id: null, exp: 0, msg: '', busy: false, map: null, el: null, pin: null, line: null, sel: null, range: 'month', follow: true, show: 30, routes: {}, opening: false };
+let carTrips = null;
+function carSt() { try { return JSON.parse(localStorage.getItem('carlog.car') || '{}') || {}; } catch (e) { return {}; } }
+function setCarSt(o) { try { localStorage.setItem('carlog.car', JSON.stringify(Object.assign(carSt(), o))); } catch (e) {} }
+const carSeen = () => !CAR && syncEnabled() && !!carSt().seen;
+function trips() {
+  if (!carTrips) { try { carTrips = JSON.parse(localStorage.getItem('carlog.car.trips') || '[]') || []; } catch (e) { carTrips = []; } }
+  return carTrips;
+}
+function carForget() { liveStop(); ['carlog.car', 'carlog.car.trips'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} }); Object.assign(Live, { d: null, id: null, exp: 0, msg: '', sel: null, routes: {} }); carTrips = []; }
+
+async function driveNamed(name, tok) {
+  const r = await gfetch('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=' + encodeURIComponent("name='" + name + "'") + '&orderBy=modifiedTime%20desc&pageSize=1&fields=files(id,modifiedTime)', {}, tok);
+  const j = await r.json(); return (j.files && j.files[0]) || null;
+}
+/* Called after every sync, so the Car button shows up by itself once the car screen is linked. */
+async function carPull(tok) {
+  if (CAR) return;
+  const f = await driveNamed(TRIP_LIST, tok);
+  if (!f) return;
+  const st = carSt();
+  if (st.mt !== f.modifiedTime || !st.seen) {
+    const j = await driveRead(f.id, tok);
+    if (!j || !Array.isArray(j.trips)) return;
+    carTrips = j.trips.filter(t => t && t.s > 0).sort((a, b) => b.s - a.s);
+    try { localStorage.setItem('carlog.car.trips', JSON.stringify(carTrips)); } catch (e) {}
+    setCarSt({ seen: 1, mt: f.modifiedTime });
+  }
+  setCarSt({ got: Date.now() });
+}
+
+/* ----- Firebase, by its plain web calls: no extra library ----- */
+async function fbCall(url, type, body) {
+  let r; try { r = await fetch(url, { method: 'POST', headers: { 'Content-Type': type }, body }); } catch (e) { throw new Error('offline'); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(r.status === 400 || r.status === 401 || r.status === 403 ? 'link' : 'fb_' + r.status);
+  return j;
+}
+async function fbToken() {
+  if (Live.id && Date.now() < Live.exp) return Live.id;
+  const rt = carSt().rt; if (!rt) throw new Error('link');
+  let j;
+  try { j = await fbCall(FB_SEC + '/v1/token?key=' + FB_KEY, 'application/x-www-form-urlencoded', 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(rt)); }
+  catch (e) { if (e.message === 'link') setCarSt({ rt: '' }); throw e; }
+  setCarSt({ rt: j.refresh_token, uid: j.user_id });
+  Live.exp = Date.now() + (j.expires_in - 300) * 1000;
+  return Live.id = j.id_token;
+}
+/* One press: Google asks which account, and the same answer opens the live state and Drive. */
+async function carConnect() {
+  if (Live.busy) return;
+  Live.busy = true; Live.msg = ''; render();
+  try {
+    await loadGIS();
+    const em = syncState().email;
+    const a = await new Promise((res, rej) => google.accounts.oauth2.initTokenClient({
+      client_id: syncClientId(), scope: SYNC_SCOPE + ' openid email profile', callback: r => r.error ? rej(new Error(r.error)) : res(r), error_callback: e => rej(new Error((e && e.type) || 'popup_closed'))
+    }).requestAccessToken({ prompt: '', hint: em || undefined }));
+    const mail = await driveEmail(a.access_token);
+    if (em && mail && mail.toLowerCase() !== em.toLowerCase()) throw new Error('other');
+    Sync.token = a.access_token; Sync.exp = Date.now() + (a.expires_in || 3600) * 1000;
+    const j = await fbCall(FB_IDT + '/v1/accounts:signInWithIdp?key=' + FB_KEY, 'application/json', JSON.stringify({ postBody: 'access_token=' + encodeURIComponent(a.access_token) + '&providerId=google.com', requestUri: location.origin, returnSecureToken: true }));
+    setCarSt({ rt: j.refreshToken, uid: j.localId });
+    Live.id = j.idToken; Live.exp = Date.now() + (j.expiresIn - 300) * 1000;
+    await carPull(a.access_token);
+    liveStart();
+  } catch (e) { Live.msg = carErr(e); }
+  Live.busy = false; render();
+}
+function carErr(e) {
+  const m = String(e && e.message || e);
+  return m === 'offline' || m === 'Failed to fetch' ? 'No internet.' : m === 'other' ? 'Please choose the same Google account as your sync: ' + syncState().email : m === 'link' ? 'Google did not accept the sign-in. Try again.' : /popup|access_denied|closed/i.test(m) ? 'Google sign-in was not completed.' : 'It did not work: ' + m;
+}
+async function tripsRefresh() {
+  if (Live.busy) return;
+  Live.busy = true; Live.msg = ''; render();
+  try { await carPull(await getToken(true, false)); toast('Trips are up to date'); } catch (e) { Live.msg = carErr(e); }
+  Live.busy = false; render();
+}
+
+/* ----- live: open only while the page is on screen ----- */
+function liveStop() { if (Live.es) Live.es.close(); Live.es = null; clearTimeout(Live.timer); Live.opening = false; }
+async function liveStart() {
+  if (CAR || Live.es || Live.opening || tab !== 'car' || document.hidden || !carSt().rt) return;
+  Live.opening = true; clearTimeout(Live.timer);
+  try {
+    const id = await fbToken();
+    if (tab !== 'car' || document.hidden) { Live.opening = false; return; }
+    const es = new EventSource(FB_DB + '/live/' + carSt().uid + '.json?auth=' + id);
+    Live.es = es; Live.opening = false;
+    const take = patch => e => {
+      const m = JSON.parse(e.data); if (!m) return;
+      if (m.path === '/') Live.d = patch ? Object.assign({}, Live.d, m.data) : m.data;
+      else if (Live.d) Live.d[m.path.slice(1).split('/')[0]] = m.data;
+      Live.at = Date.now(); Live.net = true; liveDraw(true);
+    };
+    es.addEventListener('put', take(false)); es.addEventListener('patch', take(true));
+    const again = ms => () => { liveStop(); Live.net = false; liveDraw(); Live.timer = setTimeout(liveStart, ms); };
+    es.addEventListener('auth_revoked', () => { Live.id = null; again(500)(); });
+    es.addEventListener('cancel', () => { Live.id = null; again(5000)(); });
+    es.onerror = again(5000);
+    Live.timer = setTimeout(again(100), Math.max(60000, Live.exp - Date.now()));     // a new key before the old one ends
+  } catch (e) {
+    Live.opening = false;
+    if (e.message === 'link') render(); else { Live.net = false; liveDraw(); Live.timer = setTimeout(liveStart, 10000); }
+  }
+}
+
+const clockTxt = ms => new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+const dayTxt = ms => { const d = ymd(new Date(ms)); return d === today() ? 'Today' : d === ymd(new Date(Date.now() - 864e5)) ? 'Yesterday' : fmtDate(d); };
+const durTxt = s => { const m = Math.round(s / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; };
+const dist1 = km => { const v = toDist(km || 0); return (v < 100 ? v.toFixed(1) : fmt0(v)) + ' ' + distUnit(); };
+const spd = v => fmt0(toDist(v || 0)) + ' ' + distUnit() + '/h';
+function liveState() {
+  const d = Live.d;
+  if (!d || !d.t) return null;
+  const old = Date.now() - d.t > (d.on ? 45000 : 150000);
+  if (old) return { cls: '', on: false, txt: 'Off', sub: 'Last seen ' + dayTxt(d.t).toLowerCase() + ', ' + clockTxt(d.t) };
+  if (d.kmh >= 3) return { cls: 'go', on: true, txt: 'Driving', sub: 'Live now' };
+  return d.on ? { cls: 'go', on: true, txt: 'Engine on, standing', sub: 'Live now' } : { cls: '', on: true, txt: 'Parked', sub: 'Car screen is on' };
+}
+/* Fills in the numbers without drawing the page again, so the map stays as it is. */
+function liveDraw(moved) {
+  const box = document.getElementById('car-live'); if (!box) return;
+  const d = Live.d || {}, s = liveState(), v = (x, f) => x == null ? '&ndash;' : f(x), on = !!(s && s.on);
+  box.querySelector('.car-dot').className = 'car-dot ' + (s ? s.cls : '');
+  box.querySelector('.car-st').textContent = s ? s.txt : Live.net ? 'No live location yet' : 'Connecting…';
+  box.querySelector('.car-sub').textContent = s ? (Live.net === false ? 'No connection, trying again' : s.sub) : Live.net ? 'Turn on "Live location" in CarDashAKT Settings' : '';
+  const put = (k, h) => { const e = box.querySelector('[data-v="' + k + '"]'); if (e && e.innerHTML !== h) e.innerHTML = h; };
+  put('kmh', on ? v(d.kmh, spd) : '&ndash;'); put('rpm', on ? v(d.rpm, x => fmt0(x)) : '&ndash;');
+  put('cool', on ? v(d.cool, x => Math.round(x) + ' °C') : '&ndash;'); put('volt', on ? v(d.volt, x => x.toFixed(1) + ' V') : '&ndash;');
+  put('odo', v(d.odo, kmTxt)); put('go', v(d.go, kmTxt));
+  const t = document.getElementById('car-now');
+  t.hidden = !(on && d.trip); if (!t.hidden) t.innerHTML = 'This trip: <b>' + dist1(d.trip.km) + '</b>, since ' + clockTxt(d.trip.s) + (d.trip.l > .05 ? ', ' + ecoTxt(d.trip.km / d.trip.l) : '');
+  const g = document.getElementById('car-gm');
+  g.style.display = d.lat == null ? 'none' : ''; if (d.lat != null) g.href = 'https://www.google.com/maps/search/?api=1&query=' + d.lat + ',' + d.lon;
+  mapDraw(moved);
+}
+
+/* ----- map: Leaflet with OpenStreetMap, loaded the first time this page opens ----- */
+let leaf = null;
+function loadLeaflet() {
+  if (leaf) return leaf;
+  leaf = new Promise((res, rej) => {
+    if (window.L) return res();
+    const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = './leaflet/leaflet.css'; document.head.appendChild(c);
+    const s = document.createElement('script'); s.src = './leaflet/leaflet.js'; s.onload = () => res(); s.onerror = () => { leaf = null; rej(new Error('offline')); }; document.head.appendChild(s);
+  });
+  return leaf;
+}
+function mapMount() {
+  const slot = document.getElementById('car-map'); if (!slot) return;
+  if (Live.el) { slot.appendChild(Live.el); if (Live.map) Live.map.invalidateSize(); mapDraw(); return; }
+  loadLeaflet().then(() => {
+    const at = document.getElementById('car-map'); if (!at || Live.el) return;
+    Live.el = document.createElement('div'); Live.el.className = 'car-mapbox'; at.appendChild(Live.el);
+    Live.map = L.map(Live.el, { zoomControl: true }).setView([25.35, 55.75], 9);
+    Live.map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(Live.map);
+    Live.map.on('dragstart', () => { Live.follow = false; });
+    mapDraw();
+  }).catch(() => { const at = document.getElementById('car-map'); if (at) at.innerHTML = '<p class="muted small" style="padding:16px">The map needs internet.</p>'; });
+}
+function mapDraw(moved) {
+  if (!Live.map) return;
+  const d = Live.d, t = Live.sel, r = t && Live.routes[t.id];
+  if (Live.line && Live.line.key !== (t && t.id)) { Live.line.g.remove(); Live.line = null; }
+  if (t) {
+    if (Live.pin) { Live.pin.remove(); Live.pin = null; }
+    if (r && !Live.line) {
+      const p = r.map(x => [x[0] / 1e5, x[1] / 1e5]), dot = (at, c, n) => L.circleMarker(at, { radius: 8, color: '#fff', weight: 3, fillColor: c, fillOpacity: 1 }).bindTooltip(n);
+      const g = L.featureGroup([L.polyline(p, { color: '#fff', weight: 9, opacity: .8 }), L.polyline(p, { color: '#1f63d8', weight: 5 }), dot(p[0], '#2B7A4B', 'Start'), dot(p[p.length - 1], '#c62828', 'End')]).addTo(Live.map);
+      Live.line = { key: t.id, g }; Live.map.fitBounds(g.getBounds(), { padding: [24, 24], maxZoom: 16 });
+    }
+    return;
+  }
+  if (!d || d.lat == null) return;
+  const at = [d.lat, d.lon], first = !Live.pin;
+  if (first) Live.pin = L.circleMarker(at, { radius: 10, color: '#fff', weight: 4, fillColor: '#1f63d8', fillOpacity: 1 }).addTo(Live.map); else Live.pin.setLatLng(at);
+  if (first) Live.map.setView(at, 16); else if (moved && Live.follow) Live.map.panTo(at);
+}
+async function tripOpen(id) {
+  const t = trips().find(x => x.id === id); if (!t) return;
+  Live.sel = t; Live.msg = ''; render(); window.scrollTo(0, 0);
+  if (Live.routes[id] || !t.a || t.old) return;
+  try {
+    const tok = await getToken(true, false), f = await driveNamed('trip-' + id + '.json', tok), j = f && await driveRead(f.id, tok);
+    if (j && j.p && j.p.length > 1) Live.routes[id] = j.p; else Live.msg = 'The route of this trip is not there.';
+  } catch (e) { Live.msg = carErr(e); }
+  if (Live.sel === t) render();
+}
+function tripLive() { Live.sel = null; Live.follow = true; Live.msg = ''; if (Live.line) { Live.line.g.remove(); Live.line = null; } render(); }
+
+const fuelRate = () => { const car = getActiveCar(), f = car && !isEV(car) && sortFills(car.fills || []).filter(x => x.r > 0); return f && f.length ? f[f.length - 1].r : 0; };
+const tripEco = t => t.l > .05 && t.km > 1 ? ecoTxt(t.km / t.l) : '';
+function viewCar() {
+  const all = trips(), t = Live.sel, rate = fuelRate(), linked = !!carSt().rt;
+  let h = '<h1 class="page-title" style="margin-bottom:12px">Car</h1>';
+  if (Live.msg) h += `<p class="small" style="margin:0 0 10px;color:var(--late)" role="status">${esc(Live.msg)}</p>`;
+  if (t) {
+    h += `<div class="panel pad"><div class="car-head"><div><b>${dayTxt(t.s)}</b><span class="car-sub">${clockTxt(t.s)} to ${clockTxt(t.e)}</span></div><button class="btn small ghost" data-act="trip-live">Back to live</button></div>
+      <div class="stats car-stats"><div class="stat"><b>${dist1(t.km)}</b><span>Distance</span></div><div class="stat"><b>${durTxt((t.e - t.s) / 1000)}</b><span>Time</span></div><div class="stat"><b>${t.mv > 60 ? spd(t.km / (t.mv / 3600)) : '&ndash;'}</b><span>Average speed</span></div>
+      <div class="stat"><b>${spd(t.top)}</b><span>Highest speed</span></div><div class="stat"><b>${t.l > .05 ? toVol(t.l).toFixed(1) + ' ' + volName() : '&ndash;'}</b><span>Fuel${tripEco(t) ? ', ' + tripEco(t) : ''}</span></div><div class="stat"><b>${rate && t.l > .05 ? esc(currSym()) + ' ' + fmt2(t.l * rate) : '&ndash;'}</b><span>Fuel cost</span></div></div>
+      ${t.old ? '<p class="small muted" style="margin:10px 0 0">Routes are kept for six months. The figures stay.</p>' : !t.a ? '<p class="small muted" style="margin:10px 0 0">There was no GPS on this trip, so there is no route.</p>' : !Live.routes[t.id] && !Live.msg ? '<p class="small muted" style="margin:10px 0 0">Getting the route…</p>' : ''}</div>`;
+  } else if (linked) {
+    const c = (k, n) => `<div class="stat"><b data-v="${k}">&ndash;</b><span>${n}</span></div>`;
+    h += `<div class="panel pad" id="car-live"><div class="car-head"><div><b><i class="car-dot"></i><span class="car-st"></span></b><span class="car-sub"></span></div><a class="btn small ghost" id="car-gm" target="_blank" rel="noopener" style="display:none">Open in Google Maps</a></div>
+      <div class="stats car-stats">${c('kmh', 'Speed')}${c('rpm', 'RPM')}${c('cool', 'Coolant')}${c('volt', 'Battery')}${c('odo', 'Odometer')}${c('go', 'Left in tank')}</div><p class="small muted" id="car-now" style="margin:10px 0 0" hidden></p></div>`;
+  } else {
+    h += `<div class="panel empty"><p style="margin:0 0 4px"><b>See your car live</b></p><p class="muted small">Speed, coolant, battery and the place of the car. Use the same Google account as on the car screen.</p><button class="btn" data-act="car-connect" ${Live.busy ? 'disabled' : ''}>${Live.busy ? 'Connecting…' : 'Connect live'}</button></div>`;
+  }
+  if (t || linked) h += '<div class="panel car-map" id="car-map"></div>';
+  const now = new Date(), from = { week: new Date(now.getFullYear(), now.getMonth(), now.getDate() - (now.getDay() + 6) % 7), month: new Date(now.getFullYear(), now.getMonth(), 1), all: 0 }[Live.range];
+  const l = all.filter(x => x.s >= +from), sum = k => l.reduce((a, x) => a + (x[k] || 0), 0), km = sum('km'), li = sum('l');
+  h += `<section class="sec"><div class="car-head"><h2>Trips</h2><button class="btn small ghost" data-act="trips-refresh" ${Live.busy ? 'disabled' : ''}>${Live.busy ? 'Working…' : 'Refresh'}</button></div>
+    <div class="seg" role="group" aria-label="Period" style="margin:10px 0">${[['week', 'This week'], ['month', 'This month'], ['all', 'All']].map(x => `<button type="button" data-act="trip-range" data-r="${x[0]}" aria-pressed="${Live.range === x[0]}">${x[1]}</button>`).join('')}</div>
+    <div class="panel pad stats car-stats"><div class="stat"><b>${dist1(km)}</b><span>${l.length === 1 ? '1 trip' : fmt0(l.length) + ' trips'}</span></div><div class="stat"><b>${li > .05 ? toVol(li).toFixed(1) + ' ' + volName() : '&ndash;'}</b><span>Fuel${li > .05 && km > 1 ? ', ' + ecoTxt(km / li) : ''}</span></div><div class="stat"><b>${rate && li > .05 ? esc(currSym()) + ' ' + fmt2(li * rate) : '&ndash;'}</b><span>Fuel cost</span></div></div>`;
+  let day = '';
+  l.slice(0, Live.show).forEach(x => {
+    const dd = dayTxt(x.s);
+    if (dd !== day) { h += (day ? '</div>' : '') + `<h3 class="car-day">${dd}</h3><div class="panel">`; day = dd; }
+    h += `<button class="row car-trip" data-act="trip-open" data-id="${esc(x.id)}"${t && t.id === x.id ? ' aria-current="true"' : ''}><span><b>${clockTxt(x.s)} to ${clockTxt(x.e)}</b><span class="muted small">${durTxt((x.e - x.s) / 1000)}, highest ${spd(x.top)}</span></span><span class="num"><b>${dist1(x.km)}</b><span class="muted small">${tripEco(x)}</span></span></button>`;
+  });
+  if (day) h += '</div>'; else h += '<div class="panel empty" style="margin-top:12px">No trips in this period yet. A trip shows here some minutes after the drive ends.</div>';
+  if (l.length > Live.show) h += '<div class="actions"><button class="btn ghost" data-act="trip-more">Show more</button></div>';
+  return h + '</section>';
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) liveStop(); else liveStart(); });
+setInterval(() => { if (tab === 'car' && !document.hidden && Live.d) liveDraw(); }, 10000);
 
 function syncCardHTML() {
   const cid = syncClientId(), st = syncState();
@@ -2216,18 +2507,16 @@ function backupSection() {
   const lastDrive = st.enabled && st.lastSync ? fmtStamp(st.lastSync) : 'Never';
   const bs = 'width:100%;max-width:260px;margin-top:0';
   let third = '', after = '';
-  if (CAR) {
-    after = '<p class="small muted" style="text-align:center">Google sync inside the car app comes in the next update. Until then use Create Backup and Restore Backup.</p>';
-  } else if (!cid) {
+  if (!cid) {
     after = `<div style="width:100%;text-align:left;margin-top:6px">${syncCardHTML()}</div>`;
   } else if (st.enabled) {
     third = `<button class="btn" data-act="sync-now" style="${bs}">${Sync.busy ? 'Syncing…' : 'Sync now'}</button>`;
-    after = `<p class="small muted" style="text-align:center;margin-top:2px">Signed in as <b>${esc(st.email || 'Google account')}</b>${tokenValid() ? '' : ' &bull; Reconnect needed'}</p>
+    after = `<p class="small muted" style="text-align:center;margin-top:2px">Signed in as <b>${esc(st.email || 'Google account')}</b>${needsReconnect() ? ' &bull; Reconnect needed' : ''}</p>
       <button class="btn small ghost" data-act="sync-signout" style="margin-top:0">Sign out</button>`;
   } else {
     third = `<button class="btn" data-act="sync-signin" style="${bs}"><svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.35 12.27c0-.72-.06-1.42-.18-2.09H12v3.95h5.24a4.48 4.48 0 0 1-1.94 2.94v2.45h3.14c1.84-1.69 2.91-4.18 2.91-7.25z"/><path fill="#34A853" d="M12 21.75c2.63 0 4.84-.87 6.45-2.35l-3.14-2.45c-.87.58-1.98.92-3.31.92-2.54 0-4.69-1.72-5.46-4.03H3.29v2.53A9.75 9.75 0 0 0 12 21.75z"/><path fill="#FBBC05" d="M6.54 13.84A5.86 5.86 0 0 1 6.23 12c0-.64.11-1.26.31-1.84V7.63H3.29A9.75 9.75 0 0 0 2.25 12c0 1.57.38 3.05 1.04 4.37l3.25-2.53z"/><path fill="#EA4335" d="M12 6.13c1.43 0 2.72.49 3.73 1.45l2.8-2.8C16.84 3.14 14.63 2.25 12 2.25a9.75 9.75 0 0 0-8.71 5.38l3.25 2.53C7.31 7.85 9.46 6.13 12 6.13z"/></svg>Sign in with Google</button>`;
   }
-  if (!CAR && cid && Sync.msg) after += `<p class="small" style="text-align:center;margin-top:2px;color:var(--late)">${esc(Sync.msg)}</p>`;
+  if (cid && Sync.msg) after += `<p class="small" style="text-align:center;margin-top:2px;color:var(--late)">${esc(Sync.msg)}</p>`;
   return `
     <section class="sec" id="data-hub-sec">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
@@ -2616,7 +2905,7 @@ function viewNoCar() {
   let third = '';
   if (!cid) third = `<div style="width:100%;text-align:left">${syncCardHTML()}</div>`;
   else if (st.enabled) third = `<button class="btn" data-act="sync-now" style="${bs}">${Sync.busy ? 'Syncing…' : 'Sync now'}</button>`;
-  else if (!CAR) third = `<button class="btn" data-act="sync-signin" style="${bs}"><svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.35 12.27c0-.72-.06-1.42-.18-2.09H12v3.95h5.24a4.48 4.48 0 0 1-1.94 2.94v2.45h3.14c1.84-1.69 2.91-4.18 2.91-7.25z"/><path fill="#34A853" d="M12 21.75c2.63 0 4.84-.87 6.45-2.35l-3.14-2.45c-.87.58-1.98.92-3.31.92-2.54 0-4.69-1.72-5.46-4.03H3.29v2.53A9.75 9.75 0 0 0 12 21.75z"/><path fill="#FBBC05" d="M6.54 13.84A5.86 5.86 0 0 1 6.23 12c0-.64.11-1.26.31-1.84V7.63H3.29A9.75 9.75 0 0 0 2.25 12c0 1.57.38 3.05 1.04 4.37l3.25-2.53z"/><path fill="#EA4335" d="M12 6.13c1.43 0 2.72.49 3.73 1.45l2.8-2.8C16.84 3.14 14.63 2.25 12 2.25a9.75 9.75 0 0 0-8.71 5.38l3.25 2.53C7.31 7.85 9.46 6.13 12 6.13z"/></svg>Sign in with Google</button>`;
+  else third = `<button class="btn" data-act="sync-signin" style="${bs}"><svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.35 12.27c0-.72-.06-1.42-.18-2.09H12v3.95h5.24a4.48 4.48 0 0 1-1.94 2.94v2.45h3.14c1.84-1.69 2.91-4.18 2.91-7.25z"/><path fill="#34A853" d="M12 21.75c2.63 0 4.84-.87 6.45-2.35l-3.14-2.45c-.87.58-1.98.92-3.31.92-2.54 0-4.69-1.72-5.46-4.03H3.29v2.53A9.75 9.75 0 0 0 12 21.75z"/><path fill="#FBBC05" d="M6.54 13.84A5.86 5.86 0 0 1 6.23 12c0-.64.11-1.26.31-1.84V7.63H3.29A9.75 9.75 0 0 0 2.25 12c0 1.57.38 3.05 1.04 4.37l3.25-2.53z"/><path fill="#EA4335" d="M12 6.13c1.43 0 2.72.49 3.73 1.45l2.8-2.8C16.84 3.14 14.63 2.25 12 2.25a9.75 9.75 0 0 0-8.71 5.38l3.25 2.53C7.31 7.85 9.46 6.13 12 6.13z"/></svg>Sign in with Google</button>`;
   return `
     <section class="panel empty" style="margin-top:10px;padding:34px 16px">
       <div style="width:110px;height:110px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;">${CAR_LOGO}</div>
@@ -2649,15 +2938,19 @@ function render() {
     return;
   }
 
+  $('#tab-car').style.display = carSeen() ? '' : 'none';
+  if (tab === 'car' && !carSeen()) tab = 'home';
+  if (tab !== 'car') liveStop();
   compute();
   $('#active-car-name').textContent = C.car.name;
   $('#active-car-icon').innerHTML = vtIcon(C.car.vt || 'car');
   $('#active-car-plate').textContent = C.car.plate ? ('· ' + C.car.plate) : '';
-  v.innerHTML = tab === 'home' ? viewHome() : tab === 'fuel' ? viewFuel() : tab === 'money' ? viewMoney() : tab === 'service' ? viewService() : viewData();
+  v.innerHTML = tab === 'home' ? viewHome() : tab === 'fuel' ? viewFuel() : tab === 'money' ? viewMoney() : tab === 'service' ? viewService() : tab === 'car' ? viewCar() : viewData();
   document.querySelectorAll('.tabs button').forEach(b => {
     if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
   });
+  if (tab === 'car') { liveDraw(); mapMount(); liveStart(); }
   $('#fab').hidden = !(tab === 'fuel' && C.D.length > 0);
   animateOdo = false;
 }
@@ -3605,6 +3898,12 @@ function saveSvcAdd() {
 
 /* ---------- EVENT DELEGATION ---------- */
 const H = {
+  'car-connect': () => carConnect(),
+  'trips-refresh': () => tripsRefresh(),
+  'trip-open': el => tripOpen(el.dataset.id),
+  'trip-live': () => tripLive(),
+  'trip-more': () => { Live.show += 50; render(); },
+  'trip-range': el => { Live.range = el.dataset.r; Live.show = 30; render(); },
   tab: el => { tab = el.dataset.tab; render(); window.scrollTo(0, 0); },
   filter: el => { filter = el.dataset.f; render(); },
   'toggle-pay': () => { showAllPay = !showAllPay; render(); },
@@ -3855,7 +4154,8 @@ const H = {
   'sync-now': () => { syncNow(true); },
   'sync-signout': el => confirmTap(el, 'Tap again to sign out', () => {
     clearTimeout(Sync.timer); Sync.token = null; Sync.exp = 0; Sync.msg = '';
-    try { localStorage.removeItem('carlog.sync'); } catch (e) {}
+    try { localStorage.removeItem('carlog.sync'); localStorage.removeItem('carlog.sync.base'); } catch (e) {}
+    carForget();
     render(); toast('Signed out. Data on this device and in Google Drive is unchanged.');
   }),
   'open-reset-modal': () => openResetModal(),
@@ -3883,7 +4183,7 @@ const H = {
       S.cfg.activeCompany = 'C';
       S.meta.lastBackup = null;
       clearTimeout(Sync.timer); Sync.token = null; Sync.exp = 0; Sync.msg = '';
-      try { localStorage.removeItem('carlog.sync'); } catch (e) {}
+      try { localStorage.removeItem('carlog.sync'); localStorage.removeItem('carlog.sync.base'); } catch (e) {}
       persistAll();
       closeSheet();
       render();
@@ -3920,9 +4220,12 @@ document.getElementById('sync-cover').addEventListener('click', () => syncCover(
 document.getElementById('brand').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } });
 
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && syncEnabled() && tokenValid()) syncNow(false);
+  if (document.visibilityState === 'visible' && syncEnabled() && (CAR || tokenValid())) syncNow(false);
 });
-if (syncEnabled()) {
+if (CAR) {
+  setTimeout(() => { if (syncEnabled()) syncNow(false); }, 1500);
+  setInterval(() => { if (syncEnabled() && !document.hidden) syncNow(false); }, 5 * 60000);
+} else if (syncEnabled()) {
   document.addEventListener('click', () => { if (syncEnabled() && !tokenValid()) syncNow(true); }, { once: true, capture: true });
 }
 
@@ -3939,11 +4242,16 @@ document.addEventListener('input', e => {
 });
 
 /* ---------- WHAT'S NEW (written for every update; shown once after an update) ---------- */
-const VERSION = 'v2026.12.30';          // build id: the footer shows only the date part
+const VERSION = 'v2026.12.31';          // build id: the footer shows only the date part
 const WN_HAD_DATA = !!localStorage.getItem('carlog.v2.cars');
 const WN_KEY = 'carlog.seen';
 const RELEASES = [
-  { v: VERSION, date: '30 Dec 2026', items: [
+  { v: VERSION, date: '31 Dec 2026', items: [
+    ['New', 'Car page: with the CarDashAKT car screen you can see where the car is, its speed, coolant, battery and odometer, live on your phone'],
+    ['New', 'Trips: every drive with distance, time, fuel, cost and its route on a map'],
+    ['New', 'If this device and Google Drive both have changes, they are now put together. You no longer have to choose one'],
+  ] },
+  { v: 'v2026.12.30', date: '30 Dec 2026', items: [
     ['New', '"Full tank" tick on the fill-up form'],
     ['New', 'Restore Backup can now merge: records from the file are added, nothing on the device is removed']
   ] },
