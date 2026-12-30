@@ -322,6 +322,7 @@ dialog.crop-ov::backdrop{background:#05080c}
 @font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(./fonts/inter-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(./fonts/inter-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Great Vibes';font-style:normal;font-weight:400;font-display:swap;src:url(./fonts/great-vibes-latin-400-normal.woff2) format('woff2')}
+.in-car #splash{display:none!important}.in-car .wrap,.in-car .tabs,.in-car .toast,.in-car dialog#sheet{zoom:1.25}.in-car dialog#sheet,.in-car .sheet-body{max-height:72vh}.in-car .wrap{padding-bottom:110px}.no-gap [style*="gap"]>*+*{margin-left:8px}.no-gap [style*="column"][style*="gap"]>*+*{margin-left:0;margin-top:10px!important}.car-home{display:none}.in-car .car-home{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#1f5fa6;color:#fff;font:600 17px/1 inherit}
 #splash{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;overflow:hidden;color:#fff;
   font-family:'Outfit',system-ui,sans-serif;opacity:1;transition:opacity .6s ease;
   background:radial-gradient(circle at 50% 30%,#1d2e6b 0%,#120d2b 50%,#05020a 100%);
@@ -376,6 +377,8 @@ dialog.crop-ov::backdrop{background:#05080c}
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 </head>
 <body>
+<script>if (window.CarLog) document.documentElement.classList.add('in-car');
+(function () { var a = document.createElement('div'); a.style.cssText = 'display:flex;flex-direction:column;row-gap:1px;position:absolute'; a.appendChild(document.createElement('i')); a.appendChild(document.createElement('i')); document.body.appendChild(a); if (a.scrollHeight !== 1) document.documentElement.classList.add('no-gap'); a.parentNode.removeChild(a); })();</script>
 <div id="splash" aria-hidden="true">
   <div class="sp-bar"><div></div><div></div><div></div></div>
   <div class="sp-main">
@@ -456,6 +459,7 @@ dialog.crop-ov::backdrop{background:#05080c}
 
 <div class="wrap">
   <header class="top-bar">
+    <button class="car-home" data-act="car-home">Dashboard</button>
     <h1 class="page-title" id="page-hdr" data-act="tab" data-tab="home" style="cursor:pointer" role="button" aria-label="Go to Home">Vehicle Log</h1>
     <button class="car-pill" data-act="open-car-modal" aria-label="Go to Vehicle Selection in Settings">
       <span class="vt-ic" id="active-car-icon"></span>
@@ -478,7 +482,7 @@ dialog.crop-ov::backdrop{background:#05080c}
   <button data-act="tab" data-tab="money"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M14.6 9.3c-.6-.8-1.5-1.3-2.7-1.3-1.5 0-2.6.8-2.6 2 0 2.9 5.4 1.3 5.4 4.2 0 1.2-1.1 2-2.7 2-1.2 0-2.2-.5-2.8-1.4"/><path d="M12 6.4V8m0 8v1.6"/></svg>Money</button>
   <button data-act="tab" data-tab="service"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L4 16.7 7.3 20l5.3-5.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Service</button>
   <button data-act="tab" data-tab="data"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
-</div><div class="app-footer"><span>Created By: Kadir-ekhasti</span><span>Version: v2026.12.02</span></div></nav>
+</div><div class="app-footer"><span>Created By: Kadir-ekhasti</span><span>Version: v2026.12.30</span></div></nav>
 
 <dialog id="sheet" aria-label="Modal"></dialog>
 <div id="print-report"></div>
@@ -714,6 +718,17 @@ function colName(c) {
   return s;
 }
 
+/* ---------- INSIDE THE CARDASHAKT APP ---------- */
+const CAR = window.CarLog || null;                       // set only when the car app shows this page
+function carKeep() {                                     // the app keeps a safe copy, as car power can go at any time
+  if (!CAR) return;
+  CAR.keep(JSON.stringify({ cars: S.cars, activeCarId: S.activeCarId, cfg: S.cfg, meta: S.meta }));
+  setTimeout(() => {                                     // after render(), when the averages are worked out
+    const car = getActiveCar(); if (!car || isEV(car)) return;
+    CAR.fills(JSON.stringify({ avg: C && C.avg10 != null ? C.avg10 : 0, fills: sortFills(car.fills || []).filter(f => f.k != null && f.r > 0).slice(-10).map(f => ({ i: f.i, d: f.d, k: f.k, l: f.a / f.r, full: f.ft !== false })) }));
+  }, 50);
+}
+
 /* ---------- ACTIVE CAR & STORAGE ---------- */
 function getActiveCar() {
   if (!Array.isArray(S.cars) || !S.cars.length) return null;
@@ -744,6 +759,7 @@ function persistAll() {
   Store.save('activeCarId', S.activeCarId);
   Store.save('cfg', S.cfg);
   Store.save('meta', S.meta);
+  carKeep();
   syncSoon();
 }
 
@@ -787,6 +803,11 @@ function setTheme(theme) {
 
 function initApp() {
   clearLegacySampleIfPresent();
+  if (CAR) try {
+    const k = JSON.parse(CAR.kept() || 'null');
+    if (k && Array.isArray(k.cars)) ['cars', 'activeCarId', 'cfg', 'meta'].forEach(n => { if (k[n] !== undefined) Store.save(n, k[n]); });
+    else if (!Store.get('cfg')) S.cfg.theme = 'dark';
+  } catch (e) {}
 
   const cars = Store.get('cars');
   const activeCarId = Store.get('activeCarId');
@@ -1105,6 +1126,7 @@ function exportToExcel() {
   XLSX.utils.book_append_sheet(wb, svcWS, "Service Log");
 
   const fileName = `${car.name.replace(/\s+/g, '_')}_Average_Vehicle_${ymd(new Date())}.xlsx`;
+  if (CAR) { CAR.save(fileName, XLSX.write(wb, { type: 'base64', bookType: 'xlsx' }), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); return; }
   XLSX.writeFile(wb, fileName);
   toast(`Excel exported successfully! (${fileName})`);
 }
@@ -1277,6 +1299,7 @@ function downloadJsonBackup() {
   S.meta.lastBackup = ymd(new Date()) + ' ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   persistAll();
   const jsonStr = JSON.stringify({ cars: S.cars, activeCarId: S.activeCarId, meta: S.meta, cfg: S.cfg }, null, 2);
+  if (CAR) { CAR.save(`VehicleLog_Backup_${ymd(new Date())}.json`, btoa(unescape(encodeURIComponent(jsonStr))), 'application/json'); render(); return; }
   const blob = new Blob([jsonStr], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -1321,6 +1344,50 @@ function checkBackup(data) {
   return 'Invalid backup file format.';
 }
 
+/* Adds the records of a backup to the data here. Nothing here is removed or changed. */
+const sameRec = { fills: x => x.d + '|' + x.k + '|' + x.a, payments: x => x.d + '|' + x.a + '|' + (x.n || '') };
+function mergeCars(mine, theirs) {
+  let added = 0;
+  theirs.forEach(t => {
+    const nm = c => String(c.name || '').trim().toLowerCase() + '|' + String(c.plate || '').replace(/\W/g, '').toLowerCase();
+    const m = mine.find(c => c.id === t.id) || mine.find(c => nm(c) === nm(t));
+    if (!m) { mine.push(t); added += (t.fills || []).length + (t.payments || []).length + (t.service || []).length; return; }
+    ['fills', 'payments'].forEach(k => {
+      m[k] = m[k] || [];
+      const ids = {}, keys = {}; m[k].forEach(x => { ids[x.i] = 1; keys[sameRec[k](x)] = 1; });
+      (t[k] || []).forEach(x => { if (ids[x.i] || keys[sameRec[k](x)]) return; m[k].push(x); added++; });
+    });
+    m.fills = sortFills(m.fills);
+    m.service = m.service || [];
+    (t.service || []).forEach(x => {
+      const y = m.service.find(z => z.i === x.i) || m.service.find(z => z.n.toLowerCase() === x.n.toLowerCase() && (z.t || '') === (x.t || ''));
+      if (!y) { m.service.push(x); added++; return; }
+      const key = e => (e.d || '') + '|' + (e.k == null ? '' : e.k), have = {}; y.h.forEach(e => { have[key(e)] = 1; });
+      x.h.forEach(e => { if (!have[key(e)]) { y.h.push(e); added++; } });
+      y.h.sort((svcIsEntry(y) || svcIsDate(y)) ? entryByDate : ((a, b) => a.k - b.k));
+    });
+    if ((t.odometer || 0) > (m.odometer || 0)) m.odometer = t.odometer;
+  });
+  return added;
+}
+let restoreData = null;
+function askRestore(data) {
+  restoreData = data;
+  openSheet('restore', '', 'Restore Backup', `
+    <p class="small muted" style="margin:0 0 6px">This device: ${esc(countsOf({ cars: S.cars }))}</p>
+    <p class="small muted" style="margin:0 0 14px">Backup file: ${esc(countsOf(data))}</p>
+    <button class="btn" style="width:100%" data-act="restore-merge">Merge: add what is missing here</button>
+    <p class="small muted" style="margin:6px 0 14px">Nothing on this device is removed.</p>
+    <button class="btn danger" style="width:100%" data-act="restore-replace">Replace everything with the file</button>`);
+}
+function mergeRestore() {
+  const data = restoreData; if (!data) return; restoreData = null;
+  const n = mergeCars(S.cars, data.cars);
+  ((data.cfg && data.cfg.payers) || []).forEach(p => { if (p && p.id && !S.cfg.payers.some(q => q.id === p.id)) S.cfg.payers.push(p); });
+  persistAll(); closeSheet(); render();
+  toast(n ? n + ' records added from the backup.' : 'Everything in the backup is already here.');
+}
+
 function restoreFromJson(e) {
   const file = e.target.files && e.target.files[0];
   if (!file) return;
@@ -1331,27 +1398,8 @@ function restoreFromJson(e) {
       const bad = checkBackup(data);
       if (bad) { toast(bad); }
       else if (data && (data.cars || data.fills)) {
-        if (confirm('Do you want to restore and replace all vehicle data from this backup file?')) {
-          if (data.cars) {
-            S.cars = data.cars;
-            if (data.activeCarId) S.activeCarId = data.activeCarId;
-          } else if (Array.isArray(data.fills) && getActiveCar()) {
-            const car = getActiveCar();
-            car.fills = sortFills(data.fills);
-            if (data.payments) car.payments = data.payments;
-            if (data.services) car.service = data.services;
-          }
-          if (data.meta) S.meta = data.meta;
-          if (data.cfg && Array.isArray(data.cfg.payers)) S.cfg.payers = data.cfg.payers;
-          if (data.cfg && data.cfg.companyName) S.cfg.companyName = data.cfg.companyName;
-          if (data.cfg && data.cfg.activeCompany) S.cfg.activeCompany = data.cfg.activeCompany;
-          ['currency', 'curSym', 'dist', 'vol', 'eco', 'grp'].forEach(k => { if (data.cfg && data.cfg[k] !== undefined) S.cfg[k] = data.cfg[k]; });
-          rebuildNF();
-          persistAll();
-          closeSheet();
-          render();
-          toast('All data restored successfully from JSON backup!');
-        }
+        if (data.cars && S.cars.length) askRestore(data);
+        else if (confirm('Do you want to restore and replace all vehicle data from this backup file?')) replaceAllData(data);
       } else {
         toast('Invalid backup file format.');
       }
@@ -1361,6 +1409,28 @@ function restoreFromJson(e) {
     e.target.value = '';
   };
   reader.readAsText(file);
+}
+
+function replaceAllData(data) {
+  if (data.cars) {
+    S.cars = data.cars;
+    if (data.activeCarId) S.activeCarId = data.activeCarId;
+  } else if (Array.isArray(data.fills) && getActiveCar()) {
+    const car = getActiveCar();
+    car.fills = sortFills(data.fills);
+    if (data.payments) car.payments = data.payments;
+    if (data.services) car.service = data.services;
+  }
+  if (data.meta) S.meta = data.meta;
+  if (data.cfg && Array.isArray(data.cfg.payers)) S.cfg.payers = data.cfg.payers;
+  if (data.cfg && data.cfg.companyName) S.cfg.companyName = data.cfg.companyName;
+  if (data.cfg && data.cfg.activeCompany) S.cfg.activeCompany = data.cfg.activeCompany;
+  ['currency', 'curSym', 'dist', 'vol', 'eco', 'grp'].forEach(k => { if (data.cfg && data.cfg[k] !== undefined) S.cfg[k] = data.cfg[k]; });
+  rebuildNF();
+  persistAll();
+  closeSheet();
+  render();
+  toast('All data restored successfully from JSON backup!');
 }
 
 /* ---------- 3b. GOOGLE DRIVE SYNC (login + backup + multi-device) ----------
@@ -2146,7 +2216,9 @@ function backupSection() {
   const lastDrive = st.enabled && st.lastSync ? fmtStamp(st.lastSync) : 'Never';
   const bs = 'width:100%;max-width:260px;margin-top:0';
   let third = '', after = '';
-  if (!cid) {
+  if (CAR) {
+    after = '<p class="small muted" style="text-align:center">Google sync inside the car app comes in the next update. Until then use Create Backup and Restore Backup.</p>';
+  } else if (!cid) {
     after = `<div style="width:100%;text-align:left;margin-top:6px">${syncCardHTML()}</div>`;
   } else if (st.enabled) {
     third = `<button class="btn" data-act="sync-now" style="${bs}">${Sync.busy ? 'Syncing…' : 'Sync now'}</button>`;
@@ -2155,7 +2227,7 @@ function backupSection() {
   } else {
     third = `<button class="btn" data-act="sync-signin" style="${bs}"><svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.35 12.27c0-.72-.06-1.42-.18-2.09H12v3.95h5.24a4.48 4.48 0 0 1-1.94 2.94v2.45h3.14c1.84-1.69 2.91-4.18 2.91-7.25z"/><path fill="#34A853" d="M12 21.75c2.63 0 4.84-.87 6.45-2.35l-3.14-2.45c-.87.58-1.98.92-3.31.92-2.54 0-4.69-1.72-5.46-4.03H3.29v2.53A9.75 9.75 0 0 0 12 21.75z"/><path fill="#FBBC05" d="M6.54 13.84A5.86 5.86 0 0 1 6.23 12c0-.64.11-1.26.31-1.84V7.63H3.29A9.75 9.75 0 0 0 2.25 12c0 1.57.38 3.05 1.04 4.37l3.25-2.53z"/><path fill="#EA4335" d="M12 6.13c1.43 0 2.72.49 3.73 1.45l2.8-2.8C16.84 3.14 14.63 2.25 12 2.25a9.75 9.75 0 0 0-8.71 5.38l3.25 2.53C7.31 7.85 9.46 6.13 12 6.13z"/></svg>Sign in with Google</button>`;
   }
-  if (cid && Sync.msg) after += `<p class="small" style="text-align:center;margin-top:2px;color:var(--late)">${esc(Sync.msg)}</p>`;
+  if (!CAR && cid && Sync.msg) after += `<p class="small" style="text-align:center;margin-top:2px;color:var(--late)">${esc(Sync.msg)}</p>`;
   return `
     <section class="sec" id="data-hub-sec">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
@@ -2541,10 +2613,10 @@ const CAR_LOGO = `<img src="./logo.png" alt="Vehicle Log Logo" style="width: 96p
 function viewNoCar() {
   const st = syncState(), cid = syncClientId();
   const bs = 'width:100%;max-width:260px;margin-top:0';
-  let third;
+  let third = '';
   if (!cid) third = `<div style="width:100%;text-align:left">${syncCardHTML()}</div>`;
   else if (st.enabled) third = `<button class="btn" data-act="sync-now" style="${bs}">${Sync.busy ? 'Syncing…' : 'Sync now'}</button>`;
-  else third = `<button class="btn" data-act="sync-signin" style="${bs}"><svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.35 12.27c0-.72-.06-1.42-.18-2.09H12v3.95h5.24a4.48 4.48 0 0 1-1.94 2.94v2.45h3.14c1.84-1.69 2.91-4.18 2.91-7.25z"/><path fill="#34A853" d="M12 21.75c2.63 0 4.84-.87 6.45-2.35l-3.14-2.45c-.87.58-1.98.92-3.31.92-2.54 0-4.69-1.72-5.46-4.03H3.29v2.53A9.75 9.75 0 0 0 12 21.75z"/><path fill="#FBBC05" d="M6.54 13.84A5.86 5.86 0 0 1 6.23 12c0-.64.11-1.26.31-1.84V7.63H3.29A9.75 9.75 0 0 0 2.25 12c0 1.57.38 3.05 1.04 4.37l3.25-2.53z"/><path fill="#EA4335" d="M12 6.13c1.43 0 2.72.49 3.73 1.45l2.8-2.8C16.84 3.14 14.63 2.25 12 2.25a9.75 9.75 0 0 0-8.71 5.38l3.25 2.53C7.31 7.85 9.46 6.13 12 6.13z"/></svg>Sign in with Google</button>`;
+  else if (!CAR) third = `<button class="btn" data-act="sync-signin" style="${bs}"><svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.35 12.27c0-.72-.06-1.42-.18-2.09H12v3.95h5.24a4.48 4.48 0 0 1-1.94 2.94v2.45h3.14c1.84-1.69 2.91-4.18 2.91-7.25z"/><path fill="#34A853" d="M12 21.75c2.63 0 4.84-.87 6.45-2.35l-3.14-2.45c-.87.58-1.98.92-3.31.92-2.54 0-4.69-1.72-5.46-4.03H3.29v2.53A9.75 9.75 0 0 0 12 21.75z"/><path fill="#FBBC05" d="M6.54 13.84A5.86 5.86 0 0 1 6.23 12c0-.64.11-1.26.31-1.84V7.63H3.29A9.75 9.75 0 0 0 2.25 12c0 1.57.38 3.05 1.04 4.37l3.25-2.53z"/><path fill="#EA4335" d="M12 6.13c1.43 0 2.72.49 3.73 1.45l2.8-2.8C16.84 3.14 14.63 2.25 12 2.25a9.75 9.75 0 0 0-8.71 5.38l3.25 2.53C7.31 7.85 9.46 6.13 12 6.13z"/></svg>Sign in with Google</button>`;
   return `
     <section class="panel empty" style="margin-top:10px;padding:34px 16px">
       <div style="width:110px;height:110px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;">${CAR_LOGO}</div>
@@ -2596,6 +2668,7 @@ function readFill() {
   return {
     d: $('#f-date', sheet).value,
     rental: $('#f-rental', sheet).checked,
+    full: $('#f-full', sheet).checked,
     k: fromDist(parseNum($('#f-km', sheet).value)),
     a: parseNum($('#f-amt', sheet).value),
     r: fromRate(parseNum($('#f-rate', sheet).value)),
@@ -2676,6 +2749,7 @@ function fillSheet(id) {
       <div class="field"><label for="f-rate">Rate/${volLabel}</label><input id="f-rate" type="text" inputmode="decimal" value="${v.r == null ? '' : esc(rateIn(v.r))}"></div>
     </div>
     <div style="margin:-6px 0 14px">${scanRow('bill', 'Scan bill')}</div>
+    <label class="check" ${ev ? 'hidden' : ''}><input type="checkbox" id="f-full" ${ex && ex.ft === false ? '' : 'checked'}> Full tank</label>
     <fieldset class="field"><legend>Paid by</legend>
       <div class="seg2" id="f-by-group">${payerRadios(v.b)}</div>
       <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px">
@@ -2695,6 +2769,11 @@ function fillSheet(id) {
       ${ex ? '<button class="btn danger" data-act="del-fill">Delete</button>' : ''}
     </div>
   `);
+  const guess = CAR && !ex ? Math.round(CAR.odo()) : 0;
+  if (guess > 0 && (!lastRow || guess >= lastRow.k)) {
+    $('#f-km', sheet).value = distIn(guess);
+    $('#f-km-wrap', sheet).insertAdjacentHTML('beforeend', '<p class="small muted" style="margin-top:6px">Filled in by the car. Check it with the meter.</p>');
+  }
   fillPreview();
 }
 
@@ -2703,6 +2782,7 @@ function saveFill() {
   if (res.err) { const el = $('#f-preview', sheet); el.className = 'preview err'; el.textContent = res.err; return; }
   const car = getActiveCar();
   const row = { i: id || ('f' + uid()), d: f.d, k: f.rental ? null : Math.round(f.k * 1000) / 1000, a: r2(f.a), r: f.r, b: f.b };
+  if (!f.full) row.ft = false;
   car.fills = sortFills(id ? car.fills.map(x => x.i === id ? row : x) : car.fills.concat([row]));
   persistAll(); closeSheet(); render(); toast(id ? 'Fill-up updated successfully' : 'Fill-up saved successfully');
 }
@@ -3063,6 +3143,7 @@ const CAM_ICON = '<svg viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"
 const IMG_ICON = '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M5 18l5-5 4 4 2-2 3 3"/></svg>';
 
 function scanRow(kind, label) {
+  if (CAR) return '';                                    // the car screen has no camera for this
   return `<div class="scanrow"><span class="small muted">${label}</span>
     <button type="button" class="btn small ghost" data-act="scan-cam" data-kind="${kind}">${CAM_ICON} Camera</button>
     <button type="button" class="btn small ghost" data-act="scan-gal" data-kind="${kind}">${IMG_ICON} Gallery</button>
@@ -3713,7 +3794,10 @@ const H = {
   },
   'add-fill': () => fillSheet(null),
   'edit-fill': el => fillSheet(el.dataset.id),
+  'car-home': () => CAR && CAR.home(),
   'save-fill': () => saveFill(),
+  'restore-merge': () => mergeRestore(),
+  'restore-replace': () => { const d = restoreData; restoreData = null; if (d) replaceAllData(d); },
   'del-fill': el => confirmTap(el, 'Tap again to delete', () => {
     const id = sheet.dataset.id;
     const car = getActiveCar();
@@ -3760,7 +3844,7 @@ const H = {
   'upload-json': () => $('#json-restore-input').click(),
   'open-pdf-range-modal': () => openPdfRangeModal(),
   'confirm-pdf-range': () => confirmPdfRange(),
-  'trigger-print': () => window.print(),
+  'trigger-print': () => CAR ? CAR.print() : window.print(),
   'sync-save-cid': () => {
     const v = ($('#sync-cid') || {}).value; const id = (v || '').trim();
     if (!/^[\w-]+(\.[\w-]+)*\.apps\.googleusercontent\.com$/.test(id)) { toast('That does not look like a valid Google Client ID.'); return; }
@@ -3855,11 +3939,15 @@ document.addEventListener('input', e => {
 });
 
 /* ---------- WHAT'S NEW (written for every update; shown once after an update) ---------- */
-const VERSION = 'v2026.12.02';          // build id: the footer shows only the date part
+const VERSION = 'v2026.12.30';          // build id: the footer shows only the date part
 const WN_HAD_DATA = !!localStorage.getItem('carlog.v2.cars');
 const WN_KEY = 'carlog.seen';
 const RELEASES = [
-  { v: VERSION, date: '2 Dec 2026', items: [
+  { v: VERSION, date: '30 Dec 2026', items: [
+    ['New', '"Full tank" tick on the fill-up form'],
+    ['New', 'Restore Backup can now merge: records from the file are added, nothing on the device is removed']
+  ] },
+  { v: 'v2026.12.02', date: '2 Dec 2026', items: [
     ['New', 'The logo and signature now fly from the splash screen to the top of the Home page'],
   ] },
   { v: 'v2026.11.28', date: '28 Nov 2026', items: [
@@ -3912,7 +4000,7 @@ if (!document.getElementById('splash')) setTimeout(maybeShowWhatsNew, 350);
 </script>
 
 <script>
-if ('serviceWorker' in navigator) {
+if (!window.CarLog && 'serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('./sw.js', {scope: './'}).catch(function (err) {
       console.warn('Vehicle Log service worker registration failed:', err);
