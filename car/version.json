@@ -1,0 +1,12 @@
+{
+  "code": 15,
+  "name": "v2027.01.04",
+  "size": 1111660,
+  "sha256": "14df94f173911d78268dc73f576aed7bf292ccec4a76b99479a5f092141a2154",
+  "notes": [
+    "Check for update: new versions now come straight to the car screen",
+    "Clear codes and Past codes in Car data",
+    "Mute button on the music card",
+    "The odometer corrects itself with the distance count of the car"
+  ]
+}
