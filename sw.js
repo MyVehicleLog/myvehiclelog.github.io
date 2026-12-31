@@ -1,4 +1,4 @@
-const CACHE = 'vehiclelog-v2027.01.02';
+const CACHE = 'vehiclelog-v2027.01.03';
 const OFFLINE_PAGE = './';
 const NETWORK_WAIT_MS = 3500;   // longest we wait for the network when a saved copy exists
 // Core files kept ready for offline use. The page itself is required; the rest are best-effort,

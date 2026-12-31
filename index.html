@@ -199,7 +199,7 @@ details.hist summary{cursor:pointer;font-size:13.5px;color:var(--ink-2);min-heig
 .car-dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--ink-2);margin-right:8px}.car-dot.go{background:var(--ok)}
 .car-head .btn{text-decoration:none;flex:none}.car-stats{margin-top:12px}.car-stats .stat{padding:8px 4px}.car-stats .stat b{font-size:17px}
 .car-map{margin-top:12px;height:320px;overflow:hidden;position:relative;z-index:0}.car-mapbox{height:100%;background:var(--surface-2)}
-#rm-b{display:block}.rm-two,.rm-three{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rm-three{grid-template-columns:1fr 1.300fr 1fr}.rm-two .btn,.rm-three .btn{padding:0 8px;min-width:0}.rm-said{margin:8px 0 0;min-height:1.3em;font-weight:600}.rm-said.bad{color:var(--late)}.rm-last{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.rm-last .btn{max-width:100%;overflow:hidden}
+#rm-b{display:block}.dtc{margin:4px 0 12px;padding-left:20px}.dtc li{margin:4px 0;overflow-wrap:anywhere}#cd-scan p{margin:0 0 8px}#cd-past details{margin-top:12px}#cd-past summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}.rm-two,.rm-three{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rm-three{grid-template-columns:1fr 1.300fr 1fr}.rm-two .btn,.rm-three .btn{padding:0 8px;min-width:0}.rm-said{margin:8px 0 0;min-height:1.3em;font-weight:600}.rm-said.bad{color:var(--late)}.rm-last{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.rm-last .btn{max-width:100%;overflow:hidden}
 .row.cd-row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}.cd-row>b{text-align:right;overflow-wrap:anywhere}.cd-no{letter-spacing:.03em;-webkit-user-select:all;user-select:all}
 .car-day{font:600 14px/1.2 var(--font-body);color:var(--ink-2);margin:16px 0 8px}
 .row.car-trip{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--ink)}.car-trip b,.car-trip .small{display:block}.car-trip .num{text-align:right;flex:none}.car-trip[aria-current]{background:var(--surface-2)}
@@ -491,7 +491,7 @@ dialog.crop-ov::backdrop{background:#05080c}
   <button data-act="tab" data-tab="service"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L4 16.7 7.3 20l5.3-5.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Service</button>
   <button data-act="tab" data-tab="car" id="tab-car" style="display:none"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Car</button>
   <button data-act="tab" data-tab="data"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
-</div><div class="app-footer"><span>Created By: Kadir-ekhasti</span><span>Version: v2027.01.02</span></div></nav>
+</div><div class="app-footer"><span>Created By: Kadir-ekhasti</span><span>Version: v2027.01.03</span></div></nav>
 
 <dialog id="sheet" aria-label="Modal"></dialog>
 <div id="print-report"></div>
@@ -1843,12 +1843,13 @@ function liveDraw(moved) {
   put('odo', v(d.odo, kmTxt)); put('go', v(d.go, kmTxt));
   put('load', on ? v(d.load, x => Math.round(x) + '%') : '&ndash;'); put('thr', on ? v(d.thr, x => Math.round(x) + '%') : '&ndash;');
   put('left', v(d.left, x => toVol(x).toFixed(0) + ' ' + volName())); put('avg', v(d.avg, x => x > 0 ? ecoTxt(x) : '&ndash;'));
-  put('mil', v(d.mil, x => x ? '<span style="color:var(--late)">On</span>' : 'Off')); put('codes', d.codes && d.codes.length ? esc(d.codes.join(', ')) : d.mil == null ? '&ndash;' : d.milN ? fmt0(d.milN) : 'None');
+  put('mil', v(d.mil, x => x ? '<span style="color:var(--late)">On</span>' : 'Off')); scanDraw(d);
   const car = getActiveCar(), vin = document.getElementById('cd-vin'), warn = document.getElementById('cd-warn');
   if (vin) { vin.hidden = !(d.vin && car && car.ch !== d.vin); if (!vin.hidden && !vin.firstChild) vin.innerHTML = 'The car itself gives this chassis number: <b>' + esc(d.vin) + '</b> <button class="btn small ghost" data-act="car-vin">Use it</button>'; }
   if (warn) { const w = [d.cool >= 105 && 'Coolant is too hot', d.rpm > 1000 && d.volt < 12.8 && 'Battery is not charging', d.mil && 'Check engine light is on'].filter(Boolean), x = on && w.length ? '<p class="panel pad" role="alert" style="margin:12px 0 0;color:var(--late);font-weight:600">' + w.join('. ') + '.</p>' : ''; if (warn.innerHTML !== x) warn.innerHTML = x; }
   const mt = document.getElementById('rm-t');
-  if (mt) { const m = (on && d.mus) || {}; mt.textContent = m.title || m.app || (on ? 'Nothing is playing' : s ? 'The car screen is off' : 'Connecting…'); document.getElementById('rm-b').textContent = m.title ? [m.by, m.app].filter(Boolean).join(', ') : on ? (d.remote === false ? 'Turn on "Phone remote" in CarDashAKT Settings' : 'Nothing is playing') : ''; const p = document.getElementById('rm-pp'), a = m.on ? 'pause' : 'play'; if (p.dataset.a !== a) { p.dataset.a = a; p.setAttribute('aria-label', m.on ? 'Pause' : 'Play'); p.querySelector('path').setAttribute('d', RI[a]); } }
+  if (mt) { const m = (on && d.mus) || {}; mt.textContent = m.title || m.app || (on ? 'Nothing is playing' : s ? 'The car screen is off' : 'Connecting…'); document.getElementById('rm-b').textContent = m.title ? [m.by, m.app].filter(Boolean).join(', ') : on ? (d.remote === false ? 'Turn on "Phone remote" in CarDashAKT Settings' : 'Nothing is playing') : ''; const p = document.getElementById('rm-pp'), a = m.on ? 'pause' : 'play'; if (p.dataset.a !== a) { p.dataset.a = a; p.setAttribute('aria-label', m.on ? 'Pause' : 'Play'); p.querySelector('path').setAttribute('d', RI[a]); }
+    const q = document.getElementById('rm-mu'), u = m.mute ? 'unmute' : 'mute'; if (q && q.dataset.a !== u) { q.dataset.a = u; q.textContent = m.mute ? 'Sound on' : 'Mute'; } }
   wishDraw();
   const t = document.getElementById('car-now');
   if (t) t.hidden = !(on && d.trip); if (t && !t.hidden) t.innerHTML = 'This trip: <b>' + dist1(d.trip.km) + '</b>, since ' + clockTxt(d.trip.s) + (d.trip.l > .05 ? ', ' + ecoTxt(d.trip.km / d.trip.l) : '');
@@ -1946,7 +1947,7 @@ function remoteHTML() {
     <button type="button" class="btn" style="width:100%" data-act="car-msg">Send message</button><p class="small rm-said" id="rm-msg" role="status"></p></div></section>
   <section class="sec"><h2>Music</h2><div class="panel pad"><p style="margin:0 0 12px"><b id="rm-t">&ndash;</b><span class="car-sub" id="rm-b"></span></p>
     <div class="rm-three">${rBtn('prev', 'Previous song', 'prev')}<button type="button" class="btn" id="rm-pp" data-act="car-do" data-a="play" aria-label="Play"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="${RI.play}"/></svg></button>${rBtn('next', 'Next song', 'next')}</div>
-    <div class="rm-two" style="margin-top:8px">${rBtn('down', 'Volume &minus;')}${rBtn('up', 'Volume +')}</div><p class="small rm-said" id="rm-act" role="status"></p></div></section>
+    <div class="rm-three" style="margin-top:8px">${rBtn('down', 'Volume &minus;')}<button type="button" class="btn ghost" id="rm-mu" data-act="car-do" data-a="mute">Mute</button>${rBtn('up', 'Volume +')}</div><p class="small rm-said" id="rm-act" role="status"></p></div></section>
   <section class="sec"><h2>Car screen</h2><div class="panel pad"><div class="rm-two">${rBtn('home', 'Dashboard')}${rBtn('music', 'Music app')}${rBtn('maps', 'Maps')}${rBtn('waze', 'Waze')}${rBtn('full', 'Tank is full')}${rBtn('reset', 'Reset trip')}</div></div></section>`;
 }
 /* Sends one wish and follows it until the car answers. */
@@ -1959,26 +1960,44 @@ async function carSend(slot, o) {
     if (r.status === 401) { Live.id = null; throw new Error('link'); }
     if (!r.ok) throw new Error('fb_' + r.status);
     if (W[slot].id === id && W[slot].s === 'send') W[slot].s = 'sent';
-    setTimeout(wishDraw, 10000);
+    setTimeout(wishDraw, 10000); if (o.a === 'codes') setTimeout(wishDraw, 36000);
   } catch (e) { if (W[slot].id === id) Object.assign(W[slot], { s: 'bad', r: carErr(e) }); }
   wishDraw();
   return W[slot].id === id && W[slot].s !== 'bad';
 }
 const RM_OFF = 'Turn on "Phone remote" on the car screen: CarDashAKT Settings, Phone.';
+const DTC = {P0010:'Camshaft timing valve circuit',P0011:'Camshaft timing too advanced (intake)',P0012:'Camshaft timing too retarded (intake). Often old oil or the VVT-i oil valve',P0013:'Exhaust camshaft timing valve circuit',P0014:'Exhaust camshaft timing too advanced',P0015:'Exhaust camshaft timing too retarded',P0016:'Crankshaft and camshaft timing do not match',P0017:'Crankshaft and exhaust camshaft timing do not match',P0031:'Air fuel sensor 1 heater, signal low',P0032:'Air fuel sensor 1 heater, signal high',P0037:'Oxygen sensor 2 heater, signal low',P0038:'Oxygen sensor 2 heater, signal high',P0068:'Air flow and throttle position do not match',P0087:'Fuel pressure too low',P0088:'Fuel pressure too high',P0100:'Air flow sensor circuit',P0101:'Air flow sensor range',P0102:'Air flow sensor signal low',P0103:'Air flow sensor signal high',P0106:'Intake pressure sensor range',P0107:'Intake pressure sensor low',P0108:'Intake pressure sensor high',P0110:'Intake air temperature sensor circuit',P0111:'Intake air temperature sensor range',P0112:'Intake air temperature sensor low',P0113:'Intake air temperature sensor high',P0115:'Coolant temperature sensor circuit',P0116:'Coolant temperature sensor range',P0117:'Coolant temperature sensor low',P0118:'Coolant temperature sensor high',P0120:'Throttle position sensor circuit',P0121:'Throttle position sensor range',P0122:'Throttle position sensor low',P0123:'Throttle position sensor high',P0125:'Engine too cool for fuel control',P0128:'Thermostat: coolant stays too cool',P0130:'Oxygen sensor 1 circuit',P0133:'Oxygen sensor 1 slow',P0135:'Oxygen sensor 1 heater',P0136:'Oxygen sensor 2 circuit',P0137:'Oxygen sensor 2 voltage low',P0138:'Oxygen sensor 2 voltage high',P0139:'Oxygen sensor 2 slow',P0140:'Oxygen sensor 2 does not react',P0141:'Oxygen sensor 2 heater',P0171:'Mixture too lean (air leak or low fuel)',P0172:'Mixture too rich',P0174:'Mixture too lean, bank 2',P0201:'Injector 1 circuit',P0202:'Injector 2 circuit',P0203:'Injector 3 circuit',P0204:'Injector 4 circuit',P0220:'Throttle position sensor B circuit',P0222:'Throttle position sensor B low',P0223:'Throttle position sensor B high',P0230:'Fuel pump circuit',P0300:'Random misfire',P0301:'Misfire, cylinder 1',P0302:'Misfire, cylinder 2',P0303:'Misfire, cylinder 3',P0304:'Misfire, cylinder 4',P0325:'Knock sensor circuit',P0327:'Knock sensor signal low',P0328:'Knock sensor signal high',P0335:'Crankshaft position sensor circuit',P0339:'Crankshaft position sensor drops out',P0340:'Camshaft position sensor circuit',P0341:'Camshaft position sensor range',P0351:'Ignition coil 1',P0352:'Ignition coil 2',P0353:'Ignition coil 3',P0354:'Ignition coil 4',P0401:'EGR flow too low',P0402:'EGR flow too high',P0420:'Catalytic converter weak',P0430:'Catalytic converter weak, bank 2',P0440:'Fuel vapour system fault',P0441:'Fuel vapour purge flow',P0442:'Small fuel vapour leak',P0443:'Fuel vapour purge valve circuit',P0446:'Fuel vapour vent circuit',P0451:'Fuel vapour pressure sensor range',P0452:'Fuel vapour pressure sensor low',P0453:'Fuel vapour pressure sensor high',P0455:'Large fuel vapour leak. Check the fuel cap',P0456:'Very small fuel vapour leak. Check the fuel cap',P0457:'Fuel vapour leak. Check the fuel cap',P0480:'Cooling fan 1 circuit',P0481:'Cooling fan 2 circuit',P0500:'Vehicle speed sensor',P0501:'Vehicle speed sensor range',P0504:'Brake switch',P0505:'Idle speed control',P0506:'Idle speed too low',P0507:'Idle speed too high',P0560:'System voltage',P0562:'System voltage low',P0563:'System voltage high',P0571:'Brake switch circuit',P0601:'Engine computer memory',P0604:'Engine computer memory',P0605:'Engine computer memory',P0606:'Engine computer fault',P0607:'Engine computer performance',P0617:'Starter circuit high',P0657:'Power supply of the engine actuators',P0700:'Gearbox fault. The gearbox computer has its own code',P0705:'Gear position switch',P0710:'Gearbox oil temperature sensor',P0711:'Gearbox oil temperature sensor range',P0715:'Gearbox input speed sensor',P0717:'Gearbox input speed sensor, no signal',P0720:'Gearbox output speed sensor',P0722:'Gearbox output speed sensor, no signal',P0741:'Torque converter clutch',P0746:'Gearbox pressure valve A',P0776:'Gearbox pressure valve B',P0793:'Gearbox middle speed sensor',P0841:'Gearbox oil pressure sensor range',P0850:'Park or neutral switch',P1604:'Engine was hard to start (Toyota)',P1605:'Idle was rough (Toyota)',P2102:'Throttle motor circuit low',P2103:'Throttle motor circuit high',P2111:'Throttle motor stuck open',P2112:'Throttle motor stuck closed',P2118:'Throttle motor current',P2119:'Throttle does not close or open as asked',P2121:'Accelerator pedal sensor range',P2122:'Accelerator pedal sensor low',P2123:'Accelerator pedal sensor high',P2127:'Accelerator pedal sensor B low',P2128:'Accelerator pedal sensor B high',P2135:'Throttle position sensors do not agree',P2138:'Accelerator pedal sensors do not agree',P2187:'Mixture too lean at idle',P2188:'Mixture too rich at idle',P2195:'Air fuel sensor stuck lean',P2196:'Air fuel sensor stuck rich',P2237:'Air fuel sensor circuit',P2238:'Air fuel sensor circuit low',P2239:'Air fuel sensor circuit high',P2251:'Air fuel sensor ground circuit',P2A00:'Air fuel sensor slow',U0100:'No contact with engine computer',U0101:'No contact with gearbox computer',U0121:'No contact with ABS',U0126:'No contact with steering angle sensor',U0129:'No contact with brake computer',U0131:'No contact with power steering',U0140:'No contact with body computer',U0155:'No contact with instrument panel'};
+const dtcRow = c => `<li><b>${esc(c)}</b> ${DTC[c] || 'No description here, search the code for your car'}</li>`;
+/* The last scan of the car. st, pe, pm: codes with a space between, '-' = the car did not answer for that kind. */
+function scanDraw(d) {
+  const e = document.getElementById('cd-scan'), p = document.getElementById('cd-past'); if (!e) return;
+  const c = d.scan, kind = (n, x) => x === '-' ? `<p class="small muted">${n}: the car did not answer</p>` : x ? `<p><b>${n}</b></p><ul class="dtc">${x.split(' ').map(dtcRow).join('')}</ul>` : '';
+  let h = '';
+  if (!c) h = '<p class="muted">No scan yet. The ignition of the car has to be on.</p>';
+  else {
+    const none = !c.st && !c.pe && !c.pm;
+    h = `<p class="small muted">Scanned ${dayTxt(c.t).toLowerCase()}, ${clockTxt(c.t)}</p>` + (none ? '<p><b>No fault codes</b></p>' : kind('Stored', c.st) + kind('Pending', c.pe) + kind('Permanent', c.pm));
+    if (c.ff && c.ff.l) h += `<p class="small muted">When ${esc(c.ff.c)} came: ${esc(c.ff.l.join(', '))}</p>`;
+    if ((c.st && c.st !== '-') || (c.pe && c.pe !== '-')) h += '<p class="small muted">To clear the codes, open Car data on the car screen.</p>';
+  }
+  if (e.dataset.h !== h) { e.dataset.h = h; e.innerHTML = h; }
+  const l = d.past || [], g = l.length ? '<details><summary>Past codes</summary>' + l.map(x => `<p class="small muted">Cleared ${fmtDate(ymd(new Date(x.t)))}${x.k ? ', ' + kmTxt(x.k) : ''}</p><ul class="dtc">${String(x.c).split(' ').map(dtcRow).join('')}</ul>`).join('') + '</details>' : '';
+  if (p.dataset.h !== g) { p.dataset.h = g; p.innerHTML = g; }
+}
 function wishDraw() {
   const ack = (Live.d && Live.d.ack) || {}, on = (liveState() || {}).on, off = on && Live.d.remote === false;
   ['nav', 'msg', 'act'].forEach(k => {
-    const e = document.getElementById('rm-' + k), w = Live.wish[k]; if (!e) return;
+    const w = Live.wish[k], scan = w && w.a === 'codes', e = document.getElementById('rm-' + k) || (scan && document.getElementById('cd-act')); if (!e || (scan && e.id !== 'cd-act')) return;
     if (w && ack[k] && ack[k].id === w.id && w.s !== 'done') { w.s = 'done'; w.r = ack[k].r; }
     let t = '', bad = false;
     if (w && w.s === 'done') {
-      if (w.r === 'ok') t = k === 'nav' ? 'Navigation started on the car screen.' : k === 'msg' ? 'Shown on the car screen.' : 'Done.';
+      if (w.r === 'ok') t = k === 'nav' ? 'Navigation started on the car screen.' : k === 'msg' ? 'Shown on the car screen.' : scan ? 'Scan finished.' : 'Done.';
       else if (w.r === 'waiting') t = 'It is on the car screen. The driver presses Start.';
       else { bad = true; t = w.r === 'late' ? 'The car got this too late, so it did nothing.' : String(w.r); }
     } else if (w && w.s === 'bad') { t = w.r; bad = true; }
     else if (w) {
-      const slow = Date.now() - w.at > 9000;
-      t = w.s === 'send' ? 'Sending…' : k === 'act' ? (slow ? (off ? RM_OFF : on ? 'The car did not answer.' : 'The car screen is off.') : 'Sent…') : !on ? 'The car screen is off. It gets this when it starts, within 24 hours.' : slow && off ? RM_OFF : slow ? 'Not delivered yet. The car gets it when it connects, within 24 hours.' : 'Sent…';
+      const slow = Date.now() - w.at > (scan ? 35000 : 9000);
+      t = w.s === 'send' ? 'Sending…' : k === 'act' ? (slow ? (off ? RM_OFF : on ? 'The car did not answer.' : 'The car screen is off.') : scan ? 'Scanning, this can take 20 seconds…' : 'Sent…') : !on ? 'The car screen is off. It gets this when it starts, within 24 hours.' : slow && off ? RM_OFF : slow ? 'Not delivered yet. The car gets it when it connects, within 24 hours.' : 'Sent…';
       bad = k === 'act' && slow;
     }
     if (e.textContent !== t) e.textContent = t; e.classList.toggle('bad', bad);
@@ -2003,7 +2022,8 @@ function dataHTML(linked) {
   const due = car && !isEV(car) ? (car.service || []).map(x => { const c = svcCalc(x); return c && Object.assign(c, { n: x.n }); }).filter(Boolean).sort((a, b) => a.next - b.next)[0] : null, odo = Math.max(d.odo || 0, (C && C.odo) || 0);
   const id = (n, v) => `<div class="row cd-row"><span>${n}</span>${v ? `<b class="cd-no">${esc(v)}</b>` : `<button class="btn small ghost" data-act="edit-car" data-id="${esc(car.id)}">Add</button>`}</div>`;
   let h = '';
-  if (linked) h += `<div id="cd-warn"></div><section class="sec"><h2>Engine</h2><div class="panel">${r('Coolant', 'cool')}${r('Battery', 'volt')}${r('RPM', 'rpm')}${r('Engine load', 'load')}${r('Throttle', 'thr')}${r('Check engine light', 'mil')}${r('Fault codes', 'codes')}</div></section>
+  if (linked) h += `<div id="cd-warn"></div><section class="sec"><h2>Engine</h2><div class="panel">${r('Coolant', 'cool')}${r('Battery', 'volt')}${r('RPM', 'rpm')}${r('Engine load', 'load')}${r('Throttle', 'thr')}${r('Check engine light', 'mil')}</div></section>
+    <section class="sec"><h2>Fault codes</h2><div class="panel pad"><div id="cd-scan"></div><button type="button" class="btn" style="width:100%" data-act="car-do" data-a="codes">Scan now</button><p class="small rm-said" id="cd-act" role="status"></p><div id="cd-past"></div></div></section>
     <section class="sec"><h2>Fuel and distance</h2><div class="panel">${r('Odometer', 'odo')}${r('Fuel in the tank', 'left')}${r('Distance left', 'go')}${r('Usual average', 'avg')}</div></section>`;
   if (car) h += `<section class="sec"><h2>Vehicle</h2><div class="panel"><div class="row cd-row"><span>Vehicle</span><b>${esc(car.name)}</b></div>${id('Number plate', car.plate)}${id('Chassis number', car.ch)}${id('Engine number', car.en)}
     ${due ? `<div class="row cd-row"><span>Next service: ${esc(due.n || '')}</span><b${odo >= due.next ? ' style="color:var(--late)"' : ''}>${odo >= due.next ? 'Overdue by ' + dist1(odo - due.next) : 'In ' + dist1(due.next - odo)}</b></div>` : ''}</div>
@@ -4384,11 +4404,16 @@ document.addEventListener('input', e => {
 });
 
 /* ---------- WHAT'S NEW (written for every update; shown once after an update) ---------- */
-const VERSION = 'v2027.01.02';          // build id: the footer shows only the date part
+const VERSION = 'v2027.01.03';          // build id: the footer shows only the date part
 const WN_HAD_DATA = !!localStorage.getItem('carlog.v2.cars');
 const WN_KEY = 'carlog.seen';
 const RELEASES = [
-  { v: VERSION, date: '2 Jan 2027', items: [
+  { v: VERSION, date: '3 Jan 2027', items: [
+    ['New', 'Car data: scan the fault codes of the car from your phone, with what each code means'],
+    ['New', 'Past codes: what was cleared, when and at how many km'],
+    ['New', 'Mute button for the car screen on the Remote page'],
+  ] },
+  { v: 'v2027.01.02', date: '2 Jan 2027', items: [
     ['Fixed', 'A record saved while Google Drive was syncing could get lost. Now it always goes to your other devices'],
     ['Fixed', 'An open form no longer closes when new data comes from another device'],
     ['Fixed', 'On the Remote page your typing stays in the box, and it says why the car does not answer'],
