@@ -1,4 +1,4 @@
-const CACHE = 'vehiclelog-v2026.12.31';
+const CACHE = 'vehiclelog-v2027.01.01';
 const OFFLINE_PAGE = './';
 const NETWORK_WAIT_MS = 3500;   // longest we wait for the network when a saved copy exists
 // Core files kept ready for offline use. The page itself is required; the rest are best-effort,
@@ -44,6 +44,11 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
   if (isGoogleApi(new URL(request.url))) return;
+  // A place shared to the app is in the address: show the page, but do not keep that address.
+  if (request.mode === 'navigate' && new URL(request.url).search) {
+    event.respondWith(fetch(request).catch(() => caches.match(OFFLINE_PAGE)));
+    return;
+  }
 
   // Network first so updates arrive quickly. On a weak connection we do not wait for ever:
   // after a few seconds the saved copy is shown, while the network request carries on and refreshes the saved copy.

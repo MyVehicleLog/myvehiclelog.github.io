@@ -199,6 +199,8 @@ details.hist summary{cursor:pointer;font-size:13.5px;color:var(--ink-2);min-heig
 .car-dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--ink-2);margin-right:8px}.car-dot.go{background:var(--ok)}
 .car-head .btn{text-decoration:none;flex:none}.car-stats{margin-top:12px}.car-stats .stat{padding:8px 4px}.car-stats .stat b{font-size:17px}
 .car-map{margin-top:12px;height:320px;overflow:hidden;position:relative;z-index:0}.car-mapbox{height:100%;background:var(--surface-2)}
+#rm-b{display:block}.rm-two,.rm-three{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rm-three{grid-template-columns:1fr 1.300fr 1fr}.rm-two .btn,.rm-three .btn{padding:0 8px;min-width:0}.rm-said{margin:8px 0 0;min-height:1.3em;font-weight:600}.rm-said.bad{color:var(--late)}.rm-last{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.rm-last .btn{max-width:100%;overflow:hidden}
+.row.cd-row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}.cd-row>b{text-align:right;overflow-wrap:anywhere}.cd-no{letter-spacing:.03em;-webkit-user-select:all;user-select:all}
 .car-day{font:600 14px/1.2 var(--font-body);color:var(--ink-2);margin:16px 0 8px}
 .row.car-trip{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--ink)}.car-trip b,.car-trip .small{display:block}.car-trip .num{text-align:right;flex:none}.car-trip[aria-current]{background:var(--surface-2)}
 .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--sheet);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
@@ -489,7 +491,7 @@ dialog.crop-ov::backdrop{background:#05080c}
   <button data-act="tab" data-tab="service"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L4 16.7 7.3 20l5.3-5.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Service</button>
   <button data-act="tab" data-tab="car" id="tab-car" style="display:none"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Car</button>
   <button data-act="tab" data-tab="data"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
-</div><div class="app-footer"><span>Created By: Kadir-ekhasti</span><span>Version: v2026.12.31</span></div></nav>
+</div><div class="app-footer"><span>Created By: Kadir-ekhasti</span><span>Version: v2027.01.01</span></div></nav>
 
 <dialog id="sheet" aria-label="Modal"></dialog>
 <div id="print-report"></div>
@@ -1686,7 +1688,7 @@ async function syncSignIn() {
 const FB_KEY = 'AIzaSyCm8vFCZP52VurtzrP0kjvGeW1kW4PLO6I', FB_DB = 'https://carlog-511010-default-rtdb.europe-west1.firebasedatabase.app';
 const FB_IDT = 'https://identitytoolkit.googleapis.com', FB_SEC = 'https://securetoken.googleapis.com';
 const TRIP_LIST = 'cardash-trips.json';
-const Live = { d: null, at: 0, es: null, timer: null, id: null, exp: 0, msg: '', busy: false, map: null, el: null, pin: null, line: null, sel: null, range: 'month', follow: true, show: 30, routes: {}, opening: false };
+const Live = { d: null, at: 0, es: null, timer: null, id: null, exp: 0, msg: '', busy: false, map: null, el: null, pin: null, line: null, sel: null, range: 'month', follow: true, show: 30, routes: {}, opening: false, part: 'live', wish: {}, draft: { q: '', m: '' } };
 let carTrips = null;
 function carSt() { try { return JSON.parse(localStorage.getItem('carlog.car') || '{}') || {}; } catch (e) { return {}; } }
 function setCarSt(o) { try { localStorage.setItem('carlog.car', JSON.stringify(Object.assign(carSt(), o))); } catch (e) {} }
@@ -1766,6 +1768,13 @@ async function tripsRefresh() {
   Live.busy = false; render();
 }
 
+/* Puts a value where the database says it changed; a name can be a path, and null takes it away. */
+function liveSet(path, v) {
+  const p = path.split('/').filter(Boolean); if (!p.length) { Live.d = v; return; }
+  if (!Live.d || typeof Live.d !== 'object') Live.d = {};
+  let o = Live.d; p.slice(0, -1).forEach(k => { o = o[k] && typeof o[k] === 'object' ? o[k] : (o[k] = {}); });
+  if (v == null) delete o[p[p.length - 1]]; else o[p[p.length - 1]] = v;
+}
 /* ----- live: open only while the page is on screen ----- */
 function liveStop() { if (Live.es) Live.es.close(); Live.es = null; clearTimeout(Live.timer); Live.opening = false; }
 async function liveStart() {
@@ -1778,8 +1787,7 @@ async function liveStart() {
     Live.es = es; Live.opening = false;
     const take = patch => e => {
       const m = JSON.parse(e.data); if (!m) return;
-      if (m.path === '/') Live.d = patch ? Object.assign({}, Live.d, m.data) : m.data;
-      else if (Live.d) Live.d[m.path.slice(1).split('/')[0]] = m.data;
+      if (!patch) liveSet(m.path, m.data); else Object.keys(m.data || {}).forEach(k => liveSet(m.path + '/' + k, m.data[k]));
       Live.at = Date.now(); Live.net = true; liveDraw(true);
     };
     es.addEventListener('put', take(false)); es.addEventListener('patch', take(true));
@@ -1802,9 +1810,10 @@ const spd = v => fmt0(toDist(v || 0)) + ' ' + distUnit() + '/h';
 function liveState() {
   const d = Live.d;
   if (!d || !d.t) return null;
+  const L0 = d.lat == null;
   const old = Date.now() - d.t > (d.on ? 45000 : 150000);
   if (old) return { cls: '', on: false, txt: 'Off', sub: 'Last seen ' + dayTxt(d.t).toLowerCase() + ', ' + clockTxt(d.t) };
-  if (d.kmh >= 3) return { cls: 'go', on: true, txt: 'Driving', sub: 'Live now' };
+  if (d.kmh >= 3) return { cls: 'go', on: true, txt: 'Driving', sub: L0 ? 'Live location is turned off in the car' : 'Live now' };
   return d.on ? { cls: 'go', on: true, txt: 'Engine on, standing', sub: 'Live now' } : { cls: '', on: true, txt: 'Parked', sub: 'Car screen is on' };
 }
 /* Fills in the numbers without drawing the page again, so the map stays as it is. */
@@ -1813,13 +1822,22 @@ function liveDraw(moved) {
   const d = Live.d || {}, s = liveState(), v = (x, f) => x == null ? '&ndash;' : f(x), on = !!(s && s.on);
   box.querySelector('.car-dot').className = 'car-dot ' + (s ? s.cls : '');
   box.querySelector('.car-st').textContent = s ? s.txt : Live.net ? 'No live location yet' : 'Connecting…';
-  box.querySelector('.car-sub').textContent = s ? (Live.net === false ? 'No connection, trying again' : s.sub) : Live.net ? 'Turn on "Live location" in CarDashAKT Settings' : '';
-  const put = (k, h) => { const e = box.querySelector('[data-v="' + k + '"]'); if (e && e.innerHTML !== h) e.innerHTML = h; };
+  box.querySelector('.car-sub').textContent = s ? (Live.net === false ? 'No connection, trying again' : s.sub) : Live.net ? 'In CarDashAKT Settings, Phone, turn on "Live location"' : '';
+  const put = (k, h) => { const e = box.parentNode.querySelector('[data-v="' + k + '"]'); if (e && e.innerHTML !== h) e.innerHTML = h; };
   put('kmh', on ? v(d.kmh, spd) : '&ndash;'); put('rpm', on ? v(d.rpm, x => fmt0(x)) : '&ndash;');
   put('cool', on ? v(d.cool, x => Math.round(x) + ' °C') : '&ndash;'); put('volt', on ? v(d.volt, x => x.toFixed(1) + ' V') : '&ndash;');
   put('odo', v(d.odo, kmTxt)); put('go', v(d.go, kmTxt));
+  put('load', on ? v(d.load, x => Math.round(x) + '%') : '&ndash;'); put('thr', on ? v(d.thr, x => Math.round(x) + '%') : '&ndash;');
+  put('left', v(d.left, x => toVol(x).toFixed(0) + ' ' + volName())); put('avg', v(d.avg, x => x > 0 ? ecoTxt(x) : '&ndash;'));
+  put('mil', v(d.mil, x => x ? '<span style="color:var(--late)">On</span>' : 'Off')); put('codes', d.codes && d.codes.length ? esc(d.codes.join(', ')) : d.mil == null ? '&ndash;' : d.milN ? fmt0(d.milN) : 'None');
+  const car = getActiveCar(), vin = document.getElementById('cd-vin'), warn = document.getElementById('cd-warn');
+  if (vin) { vin.hidden = !(d.vin && car && car.ch !== d.vin); if (!vin.hidden && !vin.firstChild) vin.innerHTML = 'The car itself gives this chassis number: <b>' + esc(d.vin) + '</b> <button class="btn small ghost" data-act="car-vin">Use it</button>'; }
+  if (warn) { const w = [d.cool >= 105 && 'Coolant is too hot', d.rpm > 1000 && d.volt < 12.8 && 'Battery is not charging', d.mil && 'Check engine light is on'].filter(Boolean), x = on && w.length ? '<p class="panel pad" role="alert" style="margin:12px 0 0;color:var(--late);font-weight:600">' + w.join('. ') + '.</p>' : ''; if (warn.innerHTML !== x) warn.innerHTML = x; }
+  const mt = document.getElementById('rm-t');
+  if (mt) { const m = d.mus || {}; mt.textContent = m.title || (m.app ? m.app : 'Nothing is playing'); document.getElementById('rm-b').textContent = m.title ? [m.by, m.app].filter(Boolean).join(', ') : on ? (d.remote === false ? 'Turn on "Phone remote" in CarDashAKT Settings' : 'Nothing is playing') : ''; const p = document.getElementById('rm-pp'), a = m.on ? 'pause' : 'play'; if (p.dataset.a !== a) { p.dataset.a = a; p.setAttribute('aria-label', m.on ? 'Pause' : 'Play'); p.querySelector('path').setAttribute('d', RI[a]); } }
+  wishDraw();
   const t = document.getElementById('car-now');
-  t.hidden = !(on && d.trip); if (!t.hidden) t.innerHTML = 'This trip: <b>' + dist1(d.trip.km) + '</b>, since ' + clockTxt(d.trip.s) + (d.trip.l > .05 ? ', ' + ecoTxt(d.trip.km / d.trip.l) : '');
+  if (t) t.hidden = !(on && d.trip); if (t && !t.hidden) t.innerHTML = 'This trip: <b>' + dist1(d.trip.km) + '</b>, since ' + clockTxt(d.trip.s) + (d.trip.l > .05 ? ', ' + ecoTxt(d.trip.km / d.trip.l) : '');
   const g = document.getElementById('car-gm');
   g.style.display = d.lat == null ? 'none' : ''; if (d.lat != null) g.href = 'https://www.google.com/maps/search/?api=1&query=' + d.lat + ',' + d.lon;
   mapDraw(moved);
@@ -1881,26 +1899,118 @@ function tripLive() { Live.sel = null; Live.follow = true; Live.msg = ''; if (Li
 
 const fuelRate = () => { const car = getActiveCar(), f = car && !isEV(car) && sortFills(car.fills || []).filter(x => x.r > 0); return f && f.length ? f[f.length - 1].r : 0; };
 const tripEco = t => t.l > .05 && t.km > 1 ? ecoTxt(t.km / t.l) : '';
+/* ----- the page: four parts, the map stays the same one in Live and Trips ----- */
+const CAR_PARTS = [['live', 'Live'], ['remote', 'Remote'], ['data', 'Car data'], ['trips', 'Trips']];
 function viewCar() {
-  const all = trips(), t = Live.sel, rate = fuelRate(), linked = !!carSt().rt;
+  const linked = !!carSt().rt, part = Live.part;
   let h = '<h1 class="page-title" style="margin-bottom:12px">Car</h1>';
+  h += `<div class="seg" role="group" aria-label="Part of the Car page" style="margin-bottom:12px">${CAR_PARTS.map(x => `<button type="button" data-act="car-part" data-r="${x[0]}" aria-pressed="${part === x[0]}">${x[1]}</button>`).join('')}</div>`;
   if (Live.msg) h += `<p class="small" style="margin:0 0 10px;color:var(--late)" role="status">${esc(Live.msg)}</p>`;
-  if (t) {
-    h += `<div class="panel pad"><div class="car-head"><div><b>${dayTxt(t.s)}</b><span class="car-sub">${clockTxt(t.s)} to ${clockTxt(t.e)}</span></div><button class="btn small ghost" data-act="trip-live">Back to live</button></div>
+  if (part === 'trips') return h + tripsHTML();
+  if (!linked) h += `<div class="panel empty"><p style="margin:0 0 4px"><b>Link your car</b></p><p class="muted small">See your car live and control its screen from here. Use the same Google account as on the car screen.</p><button class="btn" data-act="car-connect" ${Live.busy ? 'disabled' : ''}>${Live.busy ? 'Connecting…' : 'Connect live'}</button></div>`;
+  if (linked) h += `<div class="panel pad" id="car-live"><div class="car-head"><div><b><i class="car-dot"></i><span class="car-st"></span></b><span class="car-sub"></span></div><a class="btn small ghost" id="car-gm" target="_blank" rel="noopener" style="display:none">Open in Google Maps</a></div>${part === 'live' ? liveHTML() : ''}</div>`;
+  if (linked && part === 'live') h += '<div class="panel car-map" id="car-map"></div>';
+  if (linked && part === 'remote') h += remoteHTML();
+  if (part === 'data') h += dataHTML(linked);
+  return h;
+}
+const cell = (k, n) => `<div class="stat"><b data-v="${k}">&ndash;</b><span>${n}</span></div>`;
+const liveHTML = () => `<div class="stats car-stats">${cell('kmh', 'Speed')}${cell('cool', 'Coolant')}${cell('volt', 'Battery')}${cell('go', 'Distance left')}${cell('odo', 'Odometer')}${cell('rpm', 'RPM')}</div><p class="small muted" id="car-now" style="margin:10px 0 0" hidden></p>`;
+
+/* ----- remote ----- */
+const RI = { prev: 'M6 5h2.500v14H6zM20 5v14L9.500 12z', next: 'M15.500 5H18v14h-2.500zM4 5l10.500 7L4 19z', play: 'M7 4.500v15L19.500 12z', pause: 'M6.500 5H10v14H6.500zM14 5h3.500v14H14z' };
+const rBtn = (a, label, icon) => `<button type="button" class="btn ghost" data-act="car-do" data-a="${a}"${icon ? ` aria-label="${label}"` : ''}>${icon ? `<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="${RI[icon]}"/></svg>` : label}</button>`;
+function remoteHTML() {
+  const st = carSt(), d = Live.draft, last = st.places || [];
+  return `<section class="sec"><h2>Send a place</h2><div class="panel pad">
+    <div class="field"><label for="rm-q">Address, place name or map link</label><input id="rm-q" type="text" value="${esc(d.q)}" placeholder="e.g. Dubai Mall" autocomplete="off" enterkeyhint="send"></div>
+    ${last.length ? `<div class="rm-last">${last.map((x, i) => `<button type="button" class="btn small ghost" data-act="car-place" data-i="${i}">${esc(x.length > 34 ? x.slice(0, 32) + '…' : x)}</button>`).join('')}</div>` : ''}
+    <div class="rm-two"><button type="button" class="btn" data-act="car-nav" data-r="maps">Go with Maps</button><button type="button" class="btn" data-act="car-nav" data-r="waze">Go with Waze</button></div>
+    <p class="small rm-said" id="rm-nav" role="status"></p>
+    <p class="small muted" style="margin:0">In Google Maps on your phone you can also press Share and choose Vehicle Log.</p></div></section>
+  <section class="sec"><h2>Send a message</h2><div class="panel pad"><div class="field"><label for="rm-m">Shows on the car screen</label><input id="rm-m" type="text" maxlength="300" value="${esc(d.m)}" placeholder="e.g. Please buy milk" autocomplete="off" enterkeyhint="send"></div>
+    <button type="button" class="btn" style="width:100%" data-act="car-msg">Send message</button><p class="small rm-said" id="rm-msg" role="status"></p></div></section>
+  <section class="sec"><h2>Music</h2><div class="panel pad"><p style="margin:0 0 12px"><b id="rm-t">&ndash;</b><span class="car-sub" id="rm-b"></span></p>
+    <div class="rm-three">${rBtn('prev', 'Previous song', 'prev')}<button type="button" class="btn" id="rm-pp" data-act="car-do" data-a="play" aria-label="Play"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="${RI.play}"/></svg></button>${rBtn('next', 'Next song', 'next')}</div>
+    <div class="rm-two" style="margin-top:8px">${rBtn('down', 'Volume &minus;')}${rBtn('up', 'Volume +')}</div><p class="small rm-said" id="rm-act" role="status"></p></div></section>
+  <section class="sec"><h2>Car screen</h2><div class="panel pad"><div class="rm-two">${rBtn('home', 'Dashboard')}${rBtn('music', 'Music app')}${rBtn('maps', 'Maps')}${rBtn('waze', 'Waze')}${rBtn('full', 'Tank is full')}${rBtn('reset', 'Reset trip')}</div></div></section>`;
+}
+/* Sends one wish and follows it until the car answers. */
+async function carSend(slot, o) {
+  const id = uid() + Date.now().toString(36), W = Live.wish;
+  W[slot] = { id, at: Date.now(), a: o.a, s: 'send' }; wishDraw();
+  try {
+    const tok = await fbToken();
+    const r = await fetch(FB_DB + '/live/' + carSt().uid + '/cmd/' + slot + '.json?auth=' + tok, { method: 'PUT', body: JSON.stringify(Object.assign({ id, t: { '.sv': 'timestamp' } }, o)) }).catch(() => { throw new Error('offline'); });
+    if (r.status === 401) { Live.id = null; throw new Error('link'); }
+    if (!r.ok) throw new Error('fb_' + r.status);
+    if (W[slot].id === id && W[slot].s === 'send') W[slot].s = 'sent';
+    setTimeout(wishDraw, 10000);
+  } catch (e) { if (W[slot].id === id) Object.assign(W[slot], { s: 'bad', r: carErr(e) }); }
+  wishDraw();
+  return W[slot].id === id && W[slot].s !== 'bad';
+}
+function wishDraw() {
+  const ack = (Live.d && Live.d.ack) || {}, on = (liveState() || {}).on;
+  ['nav', 'msg', 'act'].forEach(k => {
+    const e = document.getElementById('rm-' + k), w = Live.wish[k]; if (!e) return;
+    if (w && ack[k] && ack[k].id === w.id && w.s !== 'done') { w.s = 'done'; w.r = ack[k].r; }
+    let t = '', bad = false;
+    if (w && w.s === 'done') {
+      if (w.r === 'ok') t = k === 'nav' ? 'Navigation started on the car screen.' : k === 'msg' ? 'Shown on the car screen.' : 'Done.';
+      else if (w.r === 'waiting') t = 'It is on the car screen. The driver presses Start.';
+      else { bad = true; t = w.r === 'late' ? 'The car got this too late, so it did nothing.' : String(w.r); }
+    } else if (w && w.s === 'bad') { t = w.r; bad = true; }
+    else if (w) {
+      const slow = Date.now() - w.at > 9000;
+      t = w.s === 'send' ? 'Sending…' : k === 'act' ? (slow ? 'The car did not answer.' : 'Sent…') : !on ? 'The car screen is off. It gets this when it starts, within 24 hours.' : slow ? 'Not delivered yet. The car gets it when it connects, within 24 hours.' : 'Sent…';
+      bad = k === 'act' && slow;
+    }
+    if (e.textContent !== t) e.textContent = t; e.classList.toggle('bad', bad);
+  });
+}
+function carNav(app) {
+  const e = $('#rm-q'), q = e.value.trim();
+  if (!q) { toast('Type a place first.'); e.focus(); return; }
+  const name = q.replace(/https?:\/\/\S+/g, '').trim() || q;
+  setCarSt({ places: [q].concat((carSt().places || []).filter(x => x !== q)).slice(0, 4) });
+  Live.draft.q = q; carSend('nav', { q: q.slice(0, 1000), app, name: name.slice(0, 100) });
+}
+async function carMsg() {
+  const e = $('#rm-m'), text = e.value.trim();
+  if (!text) { toast('Type a message first.'); e.focus(); return; }
+  if (await carSend('msg', { text }) ) { Live.draft.m = ''; const now = $('#rm-m'); if (now && now.value.trim() === text) now.value = ''; }
+}
+
+/* ----- car data ----- */
+function dataHTML(linked) {
+  const car = getActiveCar(), d = Live.d || {}, r = (n, k) => `<div class="row cd-row"><span>${n}</span><b data-v="${k}">&ndash;</b></div>`;
+  const due = car && !isEV(car) ? (car.service || []).map(x => { const c = svcCalc(x); return c && Object.assign(c, { n: x.n }); }).filter(Boolean).sort((a, b) => a.next - b.next)[0] : null, odo = Math.max(d.odo || 0, (C && C.odo) || 0);
+  const id = (n, v) => `<div class="row cd-row"><span>${n}</span>${v ? `<b class="cd-no">${esc(v)}</b>` : `<button class="btn small ghost" data-act="edit-car" data-id="${esc(car.id)}">Add</button>`}</div>`;
+  let h = '';
+  if (linked) h += `<div id="cd-warn"></div><section class="sec"><h2>Engine</h2><div class="panel">${r('Coolant', 'cool')}${r('Battery', 'volt')}${r('RPM', 'rpm')}${r('Engine load', 'load')}${r('Throttle', 'thr')}${r('Check engine light', 'mil')}${r('Fault codes', 'codes')}</div></section>
+    <section class="sec"><h2>Fuel and distance</h2><div class="panel">${r('Odometer', 'odo')}${r('Fuel in the tank', 'left')}${r('Distance left', 'go')}${r('Usual average', 'avg')}</div></section>`;
+  if (car) h += `<section class="sec"><h2>Vehicle</h2><div class="panel"><div class="row cd-row"><span>Vehicle</span><b>${esc(car.name)}</b></div>${id('Number plate', car.plate)}${id('Chassis number', car.ch)}${id('Engine number', car.en)}
+    ${due ? `<div class="row cd-row"><span>Next service: ${esc(due.n || '')}</span><b${odo >= due.next ? ' style="color:var(--late)"' : ''}>${odo >= due.next ? 'Overdue by ' + dist1(odo - due.next) : 'In ' + dist1(due.next - odo)}</b></div>` : ''}</div>
+    <p class="small muted" id="cd-vin" style="margin:8px 0 0" hidden></p><div class="actions"><button class="btn ghost" data-act="edit-car" data-id="${esc(car.id)}">Edit vehicle details</button></div></section>`;
+  return h;
+}
+function vinUse() {
+  const car = getActiveCar(), v = Live.d && Live.d.vin; if (!car || !v) return;
+  car.ch = String(v).slice(0, 30); persistAll(); render(); toast('Chassis number saved');
+}
+
+/* ----- trips ----- */
+function tripsHTML() {
+  const all = trips(), t = Live.sel, rate = fuelRate();
+  let h = '';
+  if (t) h += `<div class="panel pad"><div class="car-head"><div><b>${dayTxt(t.s)}</b><span class="car-sub">${clockTxt(t.s)} to ${clockTxt(t.e)}</span></div><button class="btn small ghost" data-act="trip-live">Close</button></div>
       <div class="stats car-stats"><div class="stat"><b>${dist1(t.km)}</b><span>Distance</span></div><div class="stat"><b>${durTxt((t.e - t.s) / 1000)}</b><span>Time</span></div><div class="stat"><b>${t.mv > 60 ? spd(t.km / (t.mv / 3600)) : '&ndash;'}</b><span>Average speed</span></div>
       <div class="stat"><b>${spd(t.top)}</b><span>Highest speed</span></div><div class="stat"><b>${t.l > .05 ? toVol(t.l).toFixed(1) + ' ' + volName() : '&ndash;'}</b><span>Fuel${tripEco(t) ? ', ' + tripEco(t) : ''}</span></div><div class="stat"><b>${rate && t.l > .05 ? esc(currSym()) + ' ' + fmt2(t.l * rate) : '&ndash;'}</b><span>Fuel cost</span></div></div>
-      ${t.old ? '<p class="small muted" style="margin:10px 0 0">Routes are kept for six months. The figures stay.</p>' : !t.a ? '<p class="small muted" style="margin:10px 0 0">There was no GPS on this trip, so there is no route.</p>' : !Live.routes[t.id] && !Live.msg ? '<p class="small muted" style="margin:10px 0 0">Getting the route…</p>' : ''}</div>`;
-  } else if (linked) {
-    const c = (k, n) => `<div class="stat"><b data-v="${k}">&ndash;</b><span>${n}</span></div>`;
-    h += `<div class="panel pad" id="car-live"><div class="car-head"><div><b><i class="car-dot"></i><span class="car-st"></span></b><span class="car-sub"></span></div><a class="btn small ghost" id="car-gm" target="_blank" rel="noopener" style="display:none">Open in Google Maps</a></div>
-      <div class="stats car-stats">${c('kmh', 'Speed')}${c('rpm', 'RPM')}${c('cool', 'Coolant')}${c('volt', 'Battery')}${c('odo', 'Odometer')}${c('go', 'Left in tank')}</div><p class="small muted" id="car-now" style="margin:10px 0 0" hidden></p></div>`;
-  } else {
-    h += `<div class="panel empty"><p style="margin:0 0 4px"><b>See your car live</b></p><p class="muted small">Speed, coolant, battery and the place of the car. Use the same Google account as on the car screen.</p><button class="btn" data-act="car-connect" ${Live.busy ? 'disabled' : ''}>${Live.busy ? 'Connecting…' : 'Connect live'}</button></div>`;
-  }
-  if (t || linked) h += '<div class="panel car-map" id="car-map"></div>';
+      ${t.old ? '<p class="small muted" style="margin:10px 0 0">Routes are kept for six months. The figures stay.</p>' : !t.a ? '<p class="small muted" style="margin:10px 0 0">There was no GPS on this trip, so there is no route.</p>' : !Live.routes[t.id] && !Live.msg ? '<p class="small muted" style="margin:10px 0 0">Getting the route…</p>' : ''}</div><div class="panel car-map" id="car-map"></div>`;
   const now = new Date(), from = { week: new Date(now.getFullYear(), now.getMonth(), now.getDate() - (now.getDay() + 6) % 7), month: new Date(now.getFullYear(), now.getMonth(), 1), all: 0 }[Live.range];
   const l = all.filter(x => x.s >= +from), sum = k => l.reduce((a, x) => a + (x[k] || 0), 0), km = sum('km'), li = sum('l');
-  h += `<section class="sec"><div class="car-head"><h2>Trips</h2><button class="btn small ghost" data-act="trips-refresh" ${Live.busy ? 'disabled' : ''}>${Live.busy ? 'Working…' : 'Refresh'}</button></div>
+  h += `<section class="sec"${t ? '' : ' style="margin-top:0"'}><div class="car-head"><h2>Trips</h2><button class="btn small ghost" data-act="trips-refresh" ${Live.busy ? 'disabled' : ''}>${Live.busy ? 'Working…' : 'Refresh'}</button></div>
     <div class="seg" role="group" aria-label="Period" style="margin:10px 0">${[['week', 'This week'], ['month', 'This month'], ['all', 'All']].map(x => `<button type="button" data-act="trip-range" data-r="${x[0]}" aria-pressed="${Live.range === x[0]}">${x[1]}</button>`).join('')}</div>
     <div class="panel pad stats car-stats"><div class="stat"><b>${dist1(km)}</b><span>${l.length === 1 ? '1 trip' : fmt0(l.length) + ' trips'}</span></div><div class="stat"><b>${li > .05 ? toVol(li).toFixed(1) + ' ' + volName() : '&ndash;'}</b><span>Fuel${li > .05 && km > 1 ? ', ' + ecoTxt(km / li) : ''}</span></div><div class="stat"><b>${rate && li > .05 ? esc(currSym()) + ' ' + fmt2(li * rate) : '&ndash;'}</b><span>Fuel cost</span></div></div>`;
   let day = '';
@@ -2287,12 +2397,15 @@ function addCarSheet() {
     ${fuelPickerHTML('c', 'petrol', '')}
     <div class="field"><label for="c-name">Vehicle Name / Model</label><input id="c-name" type="text" placeholder="e.g. Honda Civic, Yamaha R15, Nissan Patrol" autocomplete="off"></div>
     <div class="field"><label for="c-plate">Number Plate / Reg No (optional)</label><input id="c-plate" type="text" placeholder="e.g. DXB-12345" autocomplete="off"></div>
+    <div class="field"><label for="c-ch">Chassis Number (optional)</label><input id="c-ch" type="text" maxlength="30" autocapitalize="characters" autocomplete="off" spellcheck="false"></div>
+    <div class="field"><label for="c-en">Engine Number (optional)</label><input id="c-en" type="text" maxlength="30" autocapitalize="characters" autocomplete="off" spellcheck="false"></div>
     <div class="field"><label for="c-km">Current Odometer (${distUnit()})</label><input id="c-km" type="text" inputmode="numeric" placeholder="e.g. 150000" autocomplete="off"></div>
     <div class="actions"><button class="btn" data-act="save-new-car">Add Vehicle</button></div>
   `);
   $('#c-name', sheet).focus();
 }
 
+const idNo = sel => $(sel, sheet).value.trim().toUpperCase().slice(0, 30);
 function saveNewCar() {
   const name = $('#c-name', sheet).value.trim();
   const plate = $('#c-plate', sheet).value.trim();
@@ -2305,6 +2418,8 @@ function saveNewCar() {
     id: 'car_' + uid(),
     name,
     plate,
+    ch: idNo('#c-ch'),
+    en: idNo('#c-en'),
     vt,
     vn,
     fuelType: ft,
@@ -2333,6 +2448,8 @@ function editCarSheet(id) {
     ${fuelPickerHTML('ec', c.fuelType || 'petrol', c.fuelCustom)}
     <div class="field"><label for="ec-name">Vehicle Name / Model</label><input id="ec-name" type="text" value="${esc(c.name)}"></div>
     <div class="field"><label for="ec-plate">Number Plate / Reg No</label><input id="ec-plate" type="text" value="${esc(c.plate || '')}"></div>
+    <div class="field"><label for="ec-ch">Chassis Number</label><input id="ec-ch" type="text" maxlength="30" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(c.ch || '')}"></div>
+    <div class="field"><label for="ec-en">Engine Number</label><input id="ec-en" type="text" maxlength="30" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(c.en || '')}"></div>
     <div class="field"><label for="ec-km">Current Odometer (${distUnit()})</label><input id="ec-km" type="text" inputmode="numeric" value="${c.odometer ? distIn(c.odometer) : ''}"></div>
     <div class="actions">
       <button class="btn" data-act="save-edit-car">Save Changes</button>
@@ -2353,6 +2470,8 @@ function saveEditCar() {
   if (c) {
     c.name = name;
     c.plate = plate;
+    c.ch = idNo('#ec-ch');
+    c.en = idNo('#ec-en');
     c.vt = vt;
     c.vn = vn;
     c.fuelType = ft;
@@ -3902,6 +4021,12 @@ const H = {
   'trips-refresh': () => tripsRefresh(),
   'trip-open': el => tripOpen(el.dataset.id),
   'trip-live': () => tripLive(),
+  'car-part': el => { Live.part = el.dataset.r; Live.msg = ''; if (Live.sel) { Live.sel = null; Live.follow = true; } render(); },
+  'car-nav': el => carNav(el.dataset.r),
+  'car-place': el => { const q = (carSt().places || [])[el.dataset.i]; if (q) { $('#rm-q').value = q; Live.draft.q = q; } },
+  'car-msg': () => carMsg(),
+  'car-do': el => { const a = el.dataset.a; if (a === 'full' || a === 'reset') confirmTap(el, 'Tap again to confirm', () => carSend('act', { a })); else carSend('act', { a }); },
+  'car-vin': () => vinUse(),
   'trip-more': () => { Live.show += 50; render(); },
   'trip-range': el => { Live.range = el.dataset.r; Live.show = 30; render(); },
   tab: el => { tab = el.dataset.tab; render(); window.scrollTo(0, 0); },
@@ -4242,11 +4367,17 @@ document.addEventListener('input', e => {
 });
 
 /* ---------- WHAT'S NEW (written for every update; shown once after an update) ---------- */
-const VERSION = 'v2026.12.31';          // build id: the footer shows only the date part
+const VERSION = 'v2027.01.01';          // build id: the footer shows only the date part
 const WN_HAD_DATA = !!localStorage.getItem('carlog.v2.cars');
 const WN_KEY = 'carlog.seen';
 const RELEASES = [
-  { v: VERSION, date: '31 Dec 2026', items: [
+  { v: VERSION, date: '1 Jan 2027', items: [
+    ['New', 'Remote: send a place to the car screen and Maps or Waze starts there. Send a message, control the music, and open screens'],
+    ['New', 'Share a place from Google Maps to Vehicle Log to send it to the car'],
+    ['New', 'Car data: engine, battery, fuel, fault codes and next service in one place'],
+    ['New', 'Chassis number and engine number for each vehicle'],
+  ] },
+  { v: 'v2026.12.31', date: '31 Dec 2026', items: [
     ['New', 'Car page: with the CarDashAKT car screen you can see where the car is, its speed, coolant, battery and odometer, live on your phone'],
     ['New', 'Trips: every drive with distance, time, fuel, cost and its route on a map'],
     ['New', 'If this device and Google Drive both have changes, they are now put together. You no longer have to choose one'],
@@ -4302,6 +4433,14 @@ function maybeShowWhatsNew() { if (!WN_PENDING || wnShown || sheet.open) return;
 document.addEventListener('vlog-splash-done', () => setTimeout(maybeShowWhatsNew, 350));
 
 initApp();
+/* A place shared from Google Maps, Waze or a chat: it waits in the box until a button is pressed. */
+if (!CAR && /[?&](text|url|title)=/.test(location.search)) {
+  const p = new URLSearchParams(location.search), t = (p.get('text') || '').trim(), u = (p.get('url') || '').trim(), n = (p.get('title') || '').trim();
+  history.replaceState(null, '', location.pathname);
+  Live.draft.q = [t.includes(n) ? '' : n, t, t.includes(u) ? '' : u].filter(Boolean).join(' ').replace(/\s+/g, ' ').slice(0, 1000);
+  Live.part = 'remote';
+  if (carSeen()) { tab = 'car'; render(); } else setTimeout(() => toast('Link the CarDashAKT car screen first.'), 1500);
+}
 if (!document.getElementById('splash')) setTimeout(maybeShowWhatsNew, 350);
 
 })();
