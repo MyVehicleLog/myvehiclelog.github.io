@@ -491,7 +491,7 @@ dialog.crop-ov::backdrop{background:#05080c}
   <button data-act="tab" data-tab="service"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L4 16.7 7.3 20l5.3-5.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Service</button>
   <button data-act="tab" data-tab="car" id="tab-car" style="display:none"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Car</button>
   <button data-act="tab" data-tab="data"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
-</div><div class="app-footer"><span>Created By: Kadir-ekhasti</span><span>Version: v2027.01.01</span></div></nav>
+</div><div class="app-footer"><span>Created By: Kadir-ekhasti</span><span>Version: v2027.01.02</span></div></nav>
 
 <dialog id="sheet" aria-label="Modal"></dialog>
 <div id="print-report"></div>
@@ -1376,6 +1376,7 @@ function mergeCars(mine, theirs) {
       y.h.sort((svcIsEntry(y) || svcIsDate(y)) ? entryByDate : ((a, b) => a.k - b.k));
     });
     if ((t.odometer || 0) > (m.odometer || 0)) m.odometer = t.odometer;
+    ['ch', 'en'].forEach(k => { if (!m[k] && t[k]) m[k] = t[k]; });
   });
   return added;
 }
@@ -1609,15 +1610,25 @@ async function syncNow(interactive) {
     const tok = await getToken(interactive === true, false);
     const st = syncState();
     const f = await driveFind(tok);
-    const lh = syncHash();
+    const lh = syncHash(), copy = () => JSON.parse(JSON.stringify(S.cars));
+    let base = copy();                           // what both sides have after this sync; records saved meanwhile are not in it
     const localChanged = lh !== st.hash;
     const remoteChanged = !!f && f.modifiedTime !== st.remoteMT;
     let done = null;   // { hash, remoteMT }
-    const pushUp = async () => { const w = await driveWrite(f ? f.id : null, tok); done = { hash: syncHash(), remoteMT: w.modifiedTime }; };
+    const pushUp = async () => {
+      if (f) { const g = await driveFind(tok); if (!g || g.modifiedTime !== f.modifiedTime) throw new Error('again'); }      // another device was faster: take its records first
+      base = copy(); const hash = syncHash(), w = await driveWrite(f ? f.id : null, tok);
+      done = { hash, remoteMT: w.modifiedTime };
+    };
+    // A form that is open must not close under the fingers: the data waits until it is closed.
+    const formOpen = () => { if (st.hash && sheet.open && sheet.querySelector('input,select,textarea')) throw new Error('again'); };
     const pullDown = async (remote) => {
+      formOpen(); if (st.hash && syncHash() !== lh) return mergeUp(remote);      // something was saved here while it came down
+      base = remote.cars.slice();
       applyRemotePayload(remote); done = { hash: syncHash(), remoteMT: f.modifiedTime };
     };
     const mergeUp = async (remote) => {          // both sides have their own changes: nothing is lost, then both get the result
+      formOpen();
       const cars = merge3(st.hash ? syncBase() : null, S.cars, remote.cars);
       applyRemotePayload({ cars, cfg: st.hash ? null : remote.cfg });
       await pushUp();
@@ -1648,12 +1659,14 @@ async function syncNow(interactive) {
     } else done = { hash: st.hash, remoteMT: st.remoteMT };
 
     setSyncState({ hash: done.hash, remoteMT: done.remoteMT, lastSync: Date.now() });
-    setSyncBase(S.cars);
+    setSyncBase(base);
+    if (syncHash() !== done.hash) syncAgain(1500);
     try { const had = carSeen(); await carPull(tok); if (carSeen() !== had && !sheet.open) render(); } catch (e) {}      // trips never stop the main sync
     syncMsg('');
   } catch (e) {
     const m = String(e && e.message || e);
-    if (m === 'reconnect') syncMsg('Reconnect needed. Tap "Sync now".');
+    if (m === 'again') { syncMsg(''); syncAgain(5000); }
+    else if (m === 'reconnect') syncMsg('Reconnect needed. Tap "Sync now".');
     else if (m === 'offline' || m === 'Failed to fetch') syncMsg('No internet. It will sync later.');
     else if (/popup|access_denied|closed/i.test(m)) syncMsg('Google sign-in was not completed.');
     else if (m === 'not_registered') syncMsg('Google does not know this app yet. Wait some minutes after registering it, then try again.');
@@ -1662,10 +1675,11 @@ async function syncNow(interactive) {
   } finally { Sync.busy = false; syncCover(false); syncRerender(); }
 }
 
+function syncAgain(ms) { clearTimeout(Sync.timer); Sync.timer = setTimeout(() => { if (Sync.busy) syncAgain(1500); else if (syncEnabled() && (CAR || tokenValid())) syncNow(false); }, ms); }
 function syncSoon() {
   if (!ready || Sync.applying || !syncEnabled() || (!CAR && !tokenValid())) return;
   if (syncHash() === syncState().hash) return;
-  clearTimeout(Sync.timer); Sync.timer = setTimeout(() => syncNow(false), 2500);
+  syncAgain(2500);
 }
 
 async function syncSignIn() {
@@ -1834,7 +1848,7 @@ function liveDraw(moved) {
   if (vin) { vin.hidden = !(d.vin && car && car.ch !== d.vin); if (!vin.hidden && !vin.firstChild) vin.innerHTML = 'The car itself gives this chassis number: <b>' + esc(d.vin) + '</b> <button class="btn small ghost" data-act="car-vin">Use it</button>'; }
   if (warn) { const w = [d.cool >= 105 && 'Coolant is too hot', d.rpm > 1000 && d.volt < 12.8 && 'Battery is not charging', d.mil && 'Check engine light is on'].filter(Boolean), x = on && w.length ? '<p class="panel pad" role="alert" style="margin:12px 0 0;color:var(--late);font-weight:600">' + w.join('. ') + '.</p>' : ''; if (warn.innerHTML !== x) warn.innerHTML = x; }
   const mt = document.getElementById('rm-t');
-  if (mt) { const m = d.mus || {}; mt.textContent = m.title || (m.app ? m.app : 'Nothing is playing'); document.getElementById('rm-b').textContent = m.title ? [m.by, m.app].filter(Boolean).join(', ') : on ? (d.remote === false ? 'Turn on "Phone remote" in CarDashAKT Settings' : 'Nothing is playing') : ''; const p = document.getElementById('rm-pp'), a = m.on ? 'pause' : 'play'; if (p.dataset.a !== a) { p.dataset.a = a; p.setAttribute('aria-label', m.on ? 'Pause' : 'Play'); p.querySelector('path').setAttribute('d', RI[a]); } }
+  if (mt) { const m = (on && d.mus) || {}; mt.textContent = m.title || m.app || (on ? 'Nothing is playing' : s ? 'The car screen is off' : 'Connecting…'); document.getElementById('rm-b').textContent = m.title ? [m.by, m.app].filter(Boolean).join(', ') : on ? (d.remote === false ? 'Turn on "Phone remote" in CarDashAKT Settings' : 'Nothing is playing') : ''; const p = document.getElementById('rm-pp'), a = m.on ? 'pause' : 'play'; if (p.dataset.a !== a) { p.dataset.a = a; p.setAttribute('aria-label', m.on ? 'Pause' : 'Play'); p.querySelector('path').setAttribute('d', RI[a]); } }
   wishDraw();
   const t = document.getElementById('car-now');
   if (t) t.hidden = !(on && d.trip); if (t && !t.hidden) t.innerHTML = 'This trip: <b>' + dist1(d.trip.km) + '</b>, since ' + clockTxt(d.trip.s) + (d.trip.l > .05 ? ', ' + ecoTxt(d.trip.km / d.trip.l) : '');
@@ -1950,8 +1964,9 @@ async function carSend(slot, o) {
   wishDraw();
   return W[slot].id === id && W[slot].s !== 'bad';
 }
+const RM_OFF = 'Turn on "Phone remote" on the car screen: CarDashAKT Settings, Phone.';
 function wishDraw() {
-  const ack = (Live.d && Live.d.ack) || {}, on = (liveState() || {}).on;
+  const ack = (Live.d && Live.d.ack) || {}, on = (liveState() || {}).on, off = on && Live.d.remote === false;
   ['nav', 'msg', 'act'].forEach(k => {
     const e = document.getElementById('rm-' + k), w = Live.wish[k]; if (!e) return;
     if (w && ack[k] && ack[k].id === w.id && w.s !== 'done') { w.s = 'done'; w.r = ack[k].r; }
@@ -1963,7 +1978,7 @@ function wishDraw() {
     } else if (w && w.s === 'bad') { t = w.r; bad = true; }
     else if (w) {
       const slow = Date.now() - w.at > 9000;
-      t = w.s === 'send' ? 'Sending…' : k === 'act' ? (slow ? 'The car did not answer.' : 'Sent…') : !on ? 'The car screen is off. It gets this when it starts, within 24 hours.' : slow ? 'Not delivered yet. The car gets it when it connects, within 24 hours.' : 'Sent…';
+      t = w.s === 'send' ? 'Sending…' : k === 'act' ? (slow ? (off ? RM_OFF : on ? 'The car did not answer.' : 'The car screen is off.') : 'Sent…') : !on ? 'The car screen is off. It gets this when it starts, within 24 hours.' : slow && off ? RM_OFF : slow ? 'Not delivered yet. The car gets it when it connects, within 24 hours.' : 'Sent…';
       bad = k === 'act' && slow;
     }
     if (e.textContent !== t) e.textContent = t; e.classList.toggle('bad', bad);
@@ -4360,6 +4375,8 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('input', e => {
   const t = e.target;
+  if (t && t.id === 'rm-q') Live.draft.q = t.value;
+  if (t && t.id === 'rm-m') Live.draft.m = t.value;
   if (t && t.id === 'u-sym') {
     S.cfg.curSym = t.value.slice(0, 6); persistAll();
     const p = $('#u-cur-prev'); if (p) p.textContent = currSym() + ' ' + fmt2(1250);
@@ -4367,11 +4384,16 @@ document.addEventListener('input', e => {
 });
 
 /* ---------- WHAT'S NEW (written for every update; shown once after an update) ---------- */
-const VERSION = 'v2027.01.01';          // build id: the footer shows only the date part
+const VERSION = 'v2027.01.02';          // build id: the footer shows only the date part
 const WN_HAD_DATA = !!localStorage.getItem('carlog.v2.cars');
 const WN_KEY = 'carlog.seen';
 const RELEASES = [
-  { v: VERSION, date: '1 Jan 2027', items: [
+  { v: VERSION, date: '2 Jan 2027', items: [
+    ['Fixed', 'A record saved while Google Drive was syncing could get lost. Now it always goes to your other devices'],
+    ['Fixed', 'An open form no longer closes when new data comes from another device'],
+    ['Fixed', 'On the Remote page your typing stays in the box, and it says why the car does not answer'],
+  ] },
+  { v: 'v2027.01.01', date: '1 Jan 2027', items: [
     ['New', 'Remote: send a place to the car screen and Maps or Waze starts there. Send a message, control the music, and open screens'],
     ['New', 'Share a place from Google Maps to Vehicle Log to send it to the car'],
     ['New', 'Car data: engine, battery, fuel, fault codes and next service in one place'],
