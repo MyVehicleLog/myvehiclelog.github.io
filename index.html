@@ -199,7 +199,7 @@ details.hist summary{cursor:pointer;font-size:13.5px;color:var(--ink-2);min-heig
 .car-dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--ink-2);margin-right:8px}.car-dot.go{background:var(--ok)}
 .car-head .btn{text-decoration:none;flex:none}.car-stats{margin-top:12px}.car-stats .stat{padding:8px 4px}.car-stats .stat b{font-size:17px}
 .car-map{margin-top:12px;height:320px;overflow:hidden;position:relative;z-index:0}.car-mapbox{height:100%;background:var(--surface-2)}
-#rm-b{display:block}.dtc{margin:4px 0 12px;padding-left:20px}.dtc li{margin:4px 0;overflow-wrap:anywhere}#cd-scan p{margin:0 0 8px}#cd-past details{margin-top:12px}#cd-past summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}.rm-two,.rm-three{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rm-three{grid-template-columns:1fr 1.300fr 1fr}.rm-two .btn,.rm-three .btn{padding:0 8px;min-width:0}.rm-said{margin:8px 0 0;min-height:1.3em;font-weight:600}.rm-said.bad{color:var(--late)}.rm-last{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.rm-last .btn{max-width:100%;overflow:hidden}
+#rm-b{display:block}.rm-it{padding:8px 0;border-top:1px solid var(--line, rgba(128,128,128,.25));overflow-wrap:anywhere}.rm-it>*{display:block}.dtc{margin:4px 0 12px;padding-left:20px}.dtc li{margin:4px 0;overflow-wrap:anywhere}#cd-scan p{margin:0 0 8px}#cd-past details{margin-top:12px}#cd-past summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}.rm-two,.rm-three{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rm-three{grid-template-columns:1fr 1.300fr 1fr}.rm-two .btn,.rm-three .btn{padding:0 8px;min-width:0}.rm-said{margin:8px 0 0;min-height:1.3em;font-weight:600}.rm-said.bad{color:var(--late)}.rm-last{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.rm-last .btn{max-width:100%;overflow:hidden}
 .row.cd-row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}.cd-row>b{text-align:right;overflow-wrap:anywhere}.cd-no{letter-spacing:.03em;-webkit-user-select:all;user-select:all}
 .car-day{font:600 14px/1.2 var(--font-body);color:var(--ink-2);margin:16px 0 8px}
 .row.car-trip{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--ink)}.car-trip b,.car-trip .small{display:block}.car-trip .num{text-align:right;flex:none}.car-trip[aria-current]{background:var(--surface-2)}
@@ -491,7 +491,7 @@ dialog.crop-ov::backdrop{background:#05080c}
   <button data-act="tab" data-tab="service"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L4 16.7 7.3 20l5.3-5.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Service</button>
   <button data-act="tab" data-tab="car" id="tab-car" style="display:none"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Car</button>
   <button data-act="tab" data-tab="data"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
-</div><div class="app-footer"><span>Created By: Kadir-ekhasti</span><span>Version: v2027.01.05</span></div></nav>
+</div><div class="app-footer"><span>Created By: Kadir-ekhasti</span><span>Version: v2027.01.07</span></div></nav>
 
 <dialog id="sheet" aria-label="Modal"></dialog>
 <div id="print-report"></div>
@@ -1383,7 +1383,7 @@ function mergeCars(mine, theirs) {
       y.h.sort((svcIsEntry(y) || svcIsDate(y)) ? entryByDate : ((a, b) => a.k - b.k));
     });
     if ((t.odometer || 0) > (m.odometer || 0)) m.odometer = t.odometer;
-    ['ch', 'en'].forEach(k => { if (!m[k] && t[k]) m[k] = t[k]; });
+    ['ch', 'en', 'places'].forEach(k => { if (!m[k] && t[k]) m[k] = t[k]; });
   });
   return added;
 }
@@ -1517,6 +1517,11 @@ function merge3(base, local, remote) {
   const l2 = L.filter(c => !gone(c, 'id', R, B)), r2 = R.filter(c => !gone(c, 'id', L, B));
   l2.forEach(c => {
     const rc = by(r2, 'id', c.id), bc = by(B, 'id', c.id); if (!rc || !bc) return;
+    if (c.places && rc.places && !same(c.places, bc.places) && !same(rc.places, bc.places)) {      // both sides changed their places
+      const a = c.places, b = rc.places, o = bc.places || [], nm = x => x.n.toLowerCase();
+      const a2 = a.filter(x => !gone(x, 'i', b, o)).map(x => { const y = by(b, 'i', x.i), z = by(o, 'i', x.i); return y && z && same(x, z) ? y : x; });
+      c.places = a2.concat(b.filter(x => !gone(x, 'i', a, o) && !by(a2, 'i', x.i) && !a2.some(y => nm(y) === nm(x) && y.q === x.q)));
+    }
     Object.keys(rc).forEach(k => { if (!K.includes(k) && same(c[k], bc[k])) c[k] = rc[k]; });
     K.forEach(k => {
       const a = c[k] || [], b = rc[k] || [], o = bc[k] || [];
@@ -1809,7 +1814,7 @@ async function liveStart() {
     const take = patch => e => {
       const m = JSON.parse(e.data); if (!m) return;
       if (!patch) liveSet(m.path, m.data); else Object.keys(m.data || {}).forEach(k => liveSet(m.path + '/' + k, m.data[k]));
-      Live.at = Date.now(); Live.net = true; if (odoKeep(Live.d)) compute(); liveDraw(true);
+      Live.at = Date.now(); Live.net = true; if (odoKeep(Live.d)) compute(); repKeep(Live.d && Live.d.rep); liveDraw(true);
     };
     es.addEventListener('put', take(false)); es.addEventListener('patch', take(true));
     const again = ms => () => { liveStop(); Live.net = false; liveDraw(); Live.timer = setTimeout(liveStart, ms); };
@@ -1834,14 +1839,23 @@ function odoKeep(d) {
   setCarSt({ odo: { k, t: d.t, c: d.cid || '' } });
   return o.k !== k;
 }
+/* Answers of the driver: [{ id of the message, x text, t }] */
+function repKeep(rep) {
+  if (!rep || !rep.length) return;
+  const st = carSt(), news = rep.filter(x => x && x.t > (st.repT || 0)); if (!news.length) return;
+  const first = !st.repT && !(st.sent || []).length;
+  setCarSt({ rep, repT: Math.max(...rep.map(x => x.t)) });
+  if (!first) toast('Answer from the car: ' + news[0].x);
+}
 /* Home and Service: one small question to the database, at most once a minute. */
 let odoAt = 0;
-async function odoAsk() {
-  if (CAR || document.hidden || tab === 'car' || !carSeen() || !carSt().rt || Date.now() - odoAt < 55000) return;
+async function odoAsk(now) {
+  if (CAR || document.hidden || (tab === 'car' && !now) || !carSeen() || !carSt().rt || (!now && Date.now() - odoAt < 55000)) return;
   odoAt = Date.now();
   try {
     const u = FB_DB + '/live/' + carSt().uid + '/', a = '.json?auth=' + await fbToken(), g = k => fetch(u + k + a).then(r => r.ok ? r.json() : null);
-    const [odo, t, cid] = await Promise.all([g('odo'), g('t'), g('cid')]);
+    const [odo, t, cid, rep] = await Promise.all([g('odo'), g('t'), g('cid'), g('rep')]);
+    repKeep(rep);
     if (odoKeep({ odo, t, cid })) { compute(); if ((tab === 'home' || tab === 'service') && !document.querySelector('dialog[open]')) render(); }
     else { const e = document.getElementById('odo-from'); if (e && carSt().odo) e.textContent = 'From the car, ' + agoTxt(carSt().odo.t); }
   } catch (e) {}
@@ -1879,7 +1893,7 @@ function liveDraw(moved) {
   const mt = document.getElementById('rm-t');
   if (mt) { const m = (on && d.mus) || {}; mt.textContent = m.title || m.app || (on ? 'Nothing is playing' : s ? 'The car screen is off' : 'Connecting…'); document.getElementById('rm-b').textContent = m.title ? [m.by, m.app].filter(Boolean).join(', ') : on ? (d.remote === false ? 'Turn on "Phone remote" in CarDashAKT Settings' : 'Nothing is playing') : ''; const p = document.getElementById('rm-pp'), a = m.on ? 'pause' : 'play'; if (p.dataset.a !== a) { p.dataset.a = a; p.setAttribute('aria-label', m.on ? 'Pause' : 'Play'); p.querySelector('path').setAttribute('d', RI[a]); }
     const q = document.getElementById('rm-mu'), u = m.mute ? 'unmute' : 'mute'; if (q && q.dataset.a !== u) { q.dataset.a = u; q.textContent = m.mute ? 'Sound on' : 'Mute'; } }
-  moreDraw(d);
+  moreDraw(d); saidDraw(); parkDraw();
   wishDraw();
   const t = document.getElementById('car-now');
   if (t) t.hidden = !(on && d.trip); if (t && !t.hidden) t.innerHTML = 'This trip: <b>' + dist1(d.trip.km) + '</b>, since ' + clockTxt(d.trip.s) + (d.trip.l > .05 ? ', ' + ecoTxt(d.trip.km / d.trip.l) : '');
@@ -1955,6 +1969,7 @@ function viewCar() {
   if (!linked) h += `<div class="panel empty"><p style="margin:0 0 4px"><b>Link your car</b></p><p class="muted small">See your car live and control its screen from here. Use the same Google account as on the car screen.</p><button class="btn" data-act="car-connect" ${Live.busy ? 'disabled' : ''}>${Live.busy ? 'Connecting…' : 'Connect live'}</button></div>`;
   if (linked) h += `<div class="panel pad" id="car-live"><div class="car-head"><div><b><i class="car-dot"></i><span class="car-st"></span></b><span class="car-sub"></span></div><a class="btn small ghost" id="car-gm" target="_blank" rel="noopener" style="display:none">Open in Google Maps</a></div>${part === 'live' ? liveHTML() : ''}</div>`;
   if (linked && part === 'live') h += '<div class="panel car-map" id="car-map"></div>';
+  if (part === 'live' && (linked || trips().length)) h += '<section class="sec"><h2>Find my car</h2><div class="panel pad"><div id="car-find"></div><p class="small rm-said" id="park-msg" role="status"></p></div></section>';
   if (linked && part === 'remote') h += remoteHTML();
   if (part === 'data') h += dataHTML(linked);
   return h;
@@ -1967,14 +1982,16 @@ const RI = { prev: 'M6 5h2.500v14H6zM20 5v14L9.500 12z', next: 'M15.500 5H18v14h
 const rBtn = (a, label, icon) => `<button type="button" class="btn ghost" data-act="car-do" data-a="${a}"${icon ? ` aria-label="${label}"` : ''}>${icon ? `<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="${RI[icon]}"/></svg>` : label}</button>`;
 function remoteHTML() {
   const st = carSt(), d = Live.draft, last = st.places || [];
-  return `<section class="sec"><h2>Send a place</h2><div class="panel pad">
+  return `<section class="sec"><div class="car-head"><h2>Saved places</h2><button type="button" class="btn small ghost" data-act="places-edit">${placesOf().length ? 'Edit' : 'Add'}</button></div><div class="panel pad">
+    ${placesOf().length ? `<div class="rm-two">${placesOf().map(x => `<button type="button" class="btn" data-act="place-go" data-id="${esc(x.i)}">${esc(x.n)}</button>`).join('')}</div><div id="rm-with"></div>` : '<p class="muted" style="margin:0">Save Home, Office, Site or any other place. One tap then starts the navigation in the car.</p>'}<p class="small rm-said" id="rm-nav0" role="status"></p></div></section>
+  <section class="sec"><h2>Send a place</h2><div class="panel pad">
     <div class="field"><label for="rm-q">Address, place name or map link</label><input id="rm-q" type="text" value="${esc(d.q)}" placeholder="e.g. Dubai Mall" autocomplete="off" enterkeyhint="send"></div>
     ${last.length ? `<div class="rm-last">${last.map((x, i) => `<button type="button" class="btn small ghost" data-act="car-place" data-i="${i}">${esc(x.length > 34 ? x.slice(0, 32) + '…' : x)}</button>`).join('')}</div>` : ''}
     <div class="rm-two"><button type="button" class="btn" data-act="car-nav" data-r="maps">Go with Maps</button><button type="button" class="btn" data-act="car-nav" data-r="waze">Go with Waze</button></div><div id="rm-maps"></div>
     <p class="small rm-said" id="rm-nav" role="status"></p>
     <p class="small muted" style="margin:0">In Google Maps on your phone you can also press Share and choose Vehicle Log.</p></div></section>
   <section class="sec"><h2>Send a message</h2><div class="panel pad"><div class="field"><label for="rm-m">Shows on the car screen</label><input id="rm-m" type="text" maxlength="300" value="${esc(d.m)}" placeholder="e.g. Please buy milk" autocomplete="off" enterkeyhint="send"></div>
-    <div class="rm-two"><button type="button" class="btn" data-act="car-msg">Send message</button><button type="button" class="btn ghost" data-act="car-unmsg">Close message</button></div><p class="small rm-said" id="rm-msg" role="status"></p></div></section>
+    <div class="rm-two"><button type="button" class="btn" data-act="car-msg">Send message</button><button type="button" class="btn ghost" data-act="car-unmsg">Close message</button></div><p class="small rm-said" id="rm-msg" role="status"></p><div id="rm-log"></div></div></section>
   <section class="sec"><h2>Music</h2><div class="panel pad"><p style="margin:0 0 12px"><b id="rm-t">&ndash;</b><span class="car-sub" id="rm-b"></span></p>
     <div class="rm-three">${rBtn('prev', 'Previous song', 'prev')}<button type="button" class="btn" id="rm-pp" data-act="car-do" data-a="play" aria-label="Play"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="${RI.play}"/></svg></button>${rBtn('next', 'Next song', 'next')}</div>
     <div class="rm-three" style="margin-top:8px">${rBtn('down', 'Volume &minus;')}<button type="button" class="btn ghost" id="rm-mu" data-act="car-do" data-a="mute">Mute</button>${rBtn('up', 'Volume +')}</div><div id="rm-pls"></div><p class="small rm-said" id="rm-act" role="status"></p></div></section>
@@ -1987,7 +2004,7 @@ async function carSend(slot, o) {
   // an older car app does not know these
   if ((o.close || ['back', 'player', 'upcheck', 'upget'].includes(o.a) || String(o.app).includes('.')) && Live.d && Live.d.app && Live.d.app < 16) { Live.wish[slot] = { id: '', at: 0, a: o.a, s: 'bad', r: 'Update CarDashAKT on the car screen to v2027.01.05 first.' }; wishDraw(); return false; }
   const id = uid() + Date.now().toString(36), W = Live.wish;
-  W[slot] = { id, at: Date.now(), a: o.a, app: o.app, close: o.close, s: 'send' }; wishDraw();
+  W[slot] = { id, at: Date.now(), a: o.a, app: o.app, close: o.close, place: o.place, s: 'send' }; wishDraw();
   try {
     const tok = await fbToken();
     const r = await fetch(FB_DB + '/live/' + carSt().uid + '/cmd/' + slot + '.json?auth=' + tok, { method: 'PUT', body: JSON.stringify(Object.assign({ id, t: { '.sv': 'timestamp' } }, o)) }).catch(() => { throw new Error('offline'); });
@@ -2005,10 +2022,12 @@ const RM_OFF = 'Turn on "Phone remote" on the car screen: CarDashAKT Settings, P
 function moreDraw(d) {
   const set = (id, h) => { const e = document.getElementById(id); if (e && e.dataset.h !== h && !e.contains(document.activeElement)) { e.dataset.h = h; e.innerHTML = h; } };
   const a = d.apps || {}, nav = a.nav || [], mus = a.mus || [], cur = (d.mus || {}).p, up = d.up || {};
+  const app = carSt().app || 'maps'; set('rm-with', `<div class="field" style="margin:12px 0 0"><label for="rm-app">Open with</label><select id="rm-app">${[{ p: 'maps', n: 'Google Maps' }, { p: 'waze', n: 'Waze' }].concat(nav).map(x => `<option value="${esc(x.p)}"${x.p === app ? ' selected' : ''}>${esc(x.n)}</option>`).join('')}</select></div>`);
   set('rm-maps', nav.length ? '<div class="rm-two" style="margin-top:8px">' + nav.map(x => `<button type="button" class="btn ghost" data-act="car-nav" data-r="${esc(x.p)}">Go with ${esc(x.n)}</button>`).join('') + '</div>' : '');
   set('rm-pls', mus.length ? `<div class="field" style="margin:12px 0 0"><label for="rm-pl">Music app on the car screen</label><select id="rm-pl">${mus.some(x => x.p === cur) ? '' : '<option value="">Choose</option>'}${mus.map(x => `<option value="${esc(x.p)}"${x.p === cur ? ' selected' : ''}>${esc(x.n)}</option>`).join('')}</select></div>` : '');
   set('rm-up', up.v ? `<p style="margin:0 0 12px">On the car screen: <b>${esc(up.v)}</b>${up.n ? `<br>New version: <b>${esc(up.n)}</b>` : up.s === 'latest' ? '<br>This is the latest version.' : ''}${up.s === 'loading' ? `<br>Downloading, ${+up.p || 0}%` : up.s === 'installing' ? '<br>Press Install on the car screen.' : ''}${up.m ? '<br>' + esc(up.m) : ''}</p>` : '<p class="muted" style="margin:0 0 12px">The version shows here when the car screen has CarDashAKT v2027.01.05 or newer.</p>');
   const g = document.getElementById('rm-get'); if (g) g.hidden = !up.n;
+  const bat = d.bat || [], pic = batSvg(bat); set('cd-bat', pic + (pic ? '<p class="small muted" style="margin:8px 0"><b style="color:#e08a1e">Orange</b>: before start. <b style="color:#2f9e68">Green</b>: while the engine charges it.</p>' : '') + '<p style="margin:0">' + batSay(bat) + '</p><p class="small muted" style="margin:8px 0 0">Voltage is a hint. A battery shop can test it exactly.</p>');
   const o = d.ad || {}, L = [['name', 'Name'], ['maker', 'Brand'], ['link', 'Connection'], ['address', 'Bluetooth address'], ['serial', 'Serial number'], ['firmware', 'Firmware'], ['chip', 'Chip type'], ['device', 'Device'], ['text', 'Description'], ['code', 'Own code'], ['protocol', 'Protocol with the car']];
   const rows = L.filter(x => o[x[0]]).map(x => [x[1], o[x[0]]]); if (rows.length && !o.serial) rows.push(['Serial number', 'Not given by the adapter']); if (rows.length && !o.firmware && o.chip) rows.push(['Firmware', 'Only the chip type is given']);
   set('cd-ad', rows.length ? rows.map(x => `<div class="row cd-row"><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join('') : '<div class="row cd-row"><span class="muted">Shows when the car screen has been connected to it.</span></div>');
@@ -2034,8 +2053,9 @@ function scanDraw(d) {
 function wishDraw() {
   const ack = (Live.d && Live.d.ack) || {}, on = (liveState() || {}).on, off = on && Live.d.remote === false;
   ['nav', 'msg', 'act'].forEach(k => {
-    const w = Live.wish[k], scan = w && w.a === 'codes', at = k === 'act' ? (w && SAID[w.a]) || 'rm-act' : 'rm-' + k, e = document.getElementById(at);
+    const w = Live.wish[k], scan = w && w.a === 'codes', at = k === 'act' ? (w && SAID[w.a]) || 'rm-act' : k === 'nav' && w && w.place ? 'rm-nav0' : 'rm-' + k, e = document.getElementById(at);
     if (k === 'act') ['rm-act', 'rm-act2', 'rm-act3', 'cd-act'].forEach(x => { const o = x !== at && document.getElementById(x); if (o && o.textContent) { o.textContent = ''; o.classList.remove('bad'); } });      // one answer, next to the button that was pressed
+    if (k === 'nav') { const o = document.getElementById(at === 'rm-nav' ? 'rm-nav0' : 'rm-nav'); if (o && o.textContent) { o.textContent = ''; o.classList.remove('bad'); } }
     if (!e) return;
     if (w && ack[k] && ack[k].id === w.id && w.s !== 'done') { w.s = 'done'; w.r = ack[k].r; }
     let t = '', bad = false;
@@ -2052,6 +2072,93 @@ function wishDraw() {
     if (e.textContent !== t) e.textContent = t; e.classList.toggle('bad', bad);
   });
 }
+/* ----- saved places: kept with the vehicle, so they go to the other devices and into the backup ----- */
+const placesOf = () => { const c = getActiveCar(); return (c && c.places) || (S.cars.find(x => x.places) || {}).places || []; };
+function placesSave(l) { const c = getActiveCar(); if (!c) return; c.places = l; persistAll(); render(); }
+function placeGo(id) {
+  const x = placesOf().find(y => y.i === id); if (!x) return;
+  const nav = ((Live.d && Live.d.apps) || {}).nav || [], a = carSt().app || 'maps', app = a.includes('.') && !nav.some(y => y.p === a) ? 'maps' : a;
+  carSend('nav', { q: x.q, app, name: x.n, place: 1 });
+}
+function placesSheet() {
+  const l = placesOf();
+  openSheet('places', '', 'Saved places', `${l.length ? `<div class="panel">${l.map(x => `<button type="button" class="row" data-act="place-edit" data-id="${esc(x.i)}"><span><b>${esc(x.n)}</b><span class="muted small" style="display:block;overflow-wrap:anywhere">${esc(x.q.length > 70 ? x.q.slice(0, 68) + '…' : x.q)}</span></span><span class="muted">Edit</span></button>`).join('')}</div>` : '<p class="muted">No places yet.</p>'}
+    <div class="actions"><button type="button" class="btn" data-act="place-edit">Add a place</button></div>`);
+}
+function placeSheet(id) {
+  const l = placesOf(), x = l.find(y => y.i === id) || { n: '', q: '' }, free = ['Home', 'Office', 'Site'].filter(n => !l.some(y => y.n.toLowerCase() === n.toLowerCase())), at = carAt();
+  openSheet('place', id || '', id ? 'Edit place' : 'Add a place', `
+    <div class="field"><label for="p-n">Name</label><input id="p-n" type="text" maxlength="24" value="${esc(x.n)}" placeholder="e.g. Home" autocomplete="off"></div>
+    ${!id && free.length ? `<div class="rm-last" style="margin-top:-6px">${free.map(n => `<button type="button" class="btn small ghost" data-act="place-name" data-n="${n}">${n}</button>`).join('')}</div>` : ''}
+    <div class="field"><label for="p-q">Address, map link or coordinates</label><input id="p-q" type="text" maxlength="1000" value="${esc(x.q)}" placeholder="Paste a Google Maps link here" autocomplete="off"></div>
+    <div class="rm-two"><button type="button" class="btn ghost" data-act="place-here">Where I am now</button><button type="button" class="btn ghost" data-act="place-car" ${at ? '' : 'disabled'}>Where the car is</button></div>
+    <p id="p-msg" class="preview" aria-live="polite"></p>
+    <div class="actions"><button type="button" class="btn" data-act="place-save">Save</button>${id ? '<button type="button" class="btn danger" data-act="place-del">Delete</button>' : ''}</div>`);
+}
+const pMsg = (t, bad) => { const e = $('#p-msg', sheet); if (e) { e.className = 'preview' + (bad ? ' err' : ''); e.textContent = t; } };
+function placeSave() {
+  const id = sheet.dataset.id, n = $('#p-n', sheet).value.trim(), q = $('#p-q', sheet).value.trim(), l = placesOf().slice();
+  if (!n) return pMsg('Please enter a name.', true);
+  if (!q) return pMsg('Please enter an address, a link or coordinates.', true);
+  if (l.some(x => x.i !== id && x.n.toLowerCase() === n.toLowerCase())) return pMsg('There is already a place with this name.', true);
+  const k = l.findIndex(x => x.i === id), x = { i: id || uid(), n, q };
+  if (k >= 0) l[k] = x; else if (l.length >= 30) return pMsg('30 places is the most. Delete one first.', true); else l.push(x);
+  placesSave(l); placesSheet(); toast(n + ' saved');
+}
+const here = () => new Promise((ok, no) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(p => ok(p.coords), e => no(new Error(e.code === 1 ? 'Allow location for this app in your browser first.' : 'Your phone did not find its location. Try again outside.')), { enableHighAccuracy: true, timeout: 20000, maximumAge: 10000 }) : no(new Error('This phone does not give a location.')));
+async function placeHere() { pMsg('Finding your location…'); try { const c = await here(), e = $('#p-q', sheet); if (e) { e.value = c.latitude.toFixed(5) + ', ' + c.longitude.toFixed(5); pMsg('Accurate to about ' + Math.round(c.accuracy) + ' m.'); } } catch (e) { pMsg(e.message, true); } }
+
+/* ----- messages and the answers of the driver ----- */
+function saidDraw() {
+  const e = document.getElementById('rm-log'); if (!e) return;
+  const st = carSt(), rep = st.rep || [], l = st.sent || [];
+  const h = l.length ? '<h3 class="car-day">Last messages</h3>' + l.map(m => { const a = rep.find(x => x.id === m.id); return `<div class="rm-it"><span>${esc(m.x)}</span><span class="small muted">${dayTxt(m.t)}, ${clockTxt(m.t)}</span>${a ? `<b>Answer: ${esc(a.x)} <span class="small muted">${clockTxt(a.t)}</span></b>` : ''}</div>`; }).join('') : '';
+  if (e.dataset.h !== h) { e.dataset.h = h; e.innerHTML = h; }
+}
+
+/* ----- find my car ----- */
+const metres = (a, b) => { const k = Math.PI / 180, x = (b[1] - a[1]) * k * Math.cos((a[0] + b[0]) / 2 * k), y = (b[0] - a[0]) * k; return Math.sqrt(x * x + y * y) * 6371000; };
+/* Where the car is, or was last: the live place, else the end of the last trip. */
+function carAt() {
+  const d = Live.d, t = trips()[0];
+  if (d && d.lat != null) return { at: [d.lat, d.lon], t: d.t };
+  return t && t.z ? { at: [t.z[0] / 1e5, t.z[1] / 1e5], t: t.e } : null;
+}
+function parkDraw() {
+  const e = document.getElementById('car-find'); if (!e) return;
+  const p = carAt(), s = liveState(), going = !!(s && s.on && Live.d.kmh >= 3); let n = carSt().park;
+  if (n && p && metres(n.at, p.at) > 250) { setCarSt({ park: null }); n = null; }      // the car stands somewhere else now
+  const h = !p ? '<p class="muted" style="margin:0">The place shows here after the first drive with Live location or Save trips on.</p>'
+    : `<p style="margin:0 0 12px">${going ? 'The car is driving now.' : 'Last seen here ' + (Date.now() - p.t < 60000 ? 'just now' : agoTxt(p.t)) + '.'}${n ? '<br><b>' + esc(n.x) + '</b>' : ''}</p>
+      <a class="btn" style="width:100%;text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;destination=${p.at[0]},${p.at[1]}">Walk to the car</a>
+      <div class="rm-two" style="margin-top:8px"><button type="button" class="btn ghost" data-act="park-far">How far is it?</button><button type="button" class="btn ghost" data-act="park-note">${n ? 'Change note' : 'Add a note'}</button></div>`;
+  const key = h.replace(/Last seen here [^.]*\./, ''); if (e.dataset.h === key && !/min ago|just now/.test(h)) return;
+  if (e.dataset.t === h) return; e.dataset.t = h; e.dataset.h = key; e.innerHTML = h;
+}
+async function parkFar() {
+  const m = document.getElementById('park-msg'), p = carAt(); if (!m || !p) return;
+  m.textContent = 'Finding your location…';
+  try {
+    const c = await here(), me = [c.latitude, c.longitude], far = metres(me, p.at);
+    m.textContent = (far < 1000 ? Math.round(far / 10) * 10 + ' m' : dist1(far / 1000)) + ' in a straight line.';
+    if (Live.map && window.L) { if (Live.me) Live.me.remove(); Live.me = L.circleMarker(me, { radius: 8, color: '#fff', weight: 3, fillColor: '#2f9e68', fillOpacity: 1 }).addTo(Live.map).bindTooltip('You', { permanent: true }); Live.follow = false; Live.map.fitBounds([me, p.at], { padding: [40, 40], maxZoom: 17 }); }
+  } catch (e) { m.textContent = e.message; }
+}
+function parkSheet() {
+  const n = carSt().park;
+  openSheet('park', '', 'Where exactly?', `<div class="field"><label for="pk-x">Note for yourself</label><input id="pk-x" type="text" maxlength="80" value="${n ? esc(n.x) : ''}" placeholder="e.g. Level P2, pillar B4" autocomplete="off"></div><p class="small muted">It goes away by itself when the car stands somewhere else.</p><div class="actions"><button type="button" class="btn" data-act="park-save">Save</button></div>`);
+}
+function parkSave() { const x = $('#pk-x', sheet).value.trim(), p = carAt(); setCarSt({ park: x && p ? { x, at: p.at } : null }); closeSheet(); parkDraw(); }
+
+const batSvg=days=>{const l=days.filter(x=>x[1]>0||x[2]>0);if(l.length<2)return'';const W=600,H=190,x=i=>40+i*(W-52)/(l.length-1),y=v=>160-(Math.max(11,Math.min(15,v))-11)*36,
+ln=(k,c)=>{let p='',on=false;l.forEach((d,i)=>{if(!(d[k]>0))return;p+=(on?'L':'M')+x(i).toFixed(1)+' '+y(d[k]).toFixed(1);on=true});return'<path d="'+p+'" fill="none" stroke="'+c+'" stroke-width="3" stroke-linejoin="round"/>'+l.map((d,i)=>d[k]>0?'<circle cx="'+x(i).toFixed(1)+'" cy="'+y(d[k]).toFixed(1)+'" r="'+(l.length>30?2.5:4)+'" fill="'+c+'"/>':'').join('')},
+day=d=>(d[0]%100)+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Math.floor(d[0]/100)%100-1];
+return'<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Battery voltage by day" style="display:block;width:100%;height:auto">'+[11,12,13,14,15].map(v=>'<path d="M40 '+y(v)+'H'+(W-12)+'" stroke="currentColor" opacity=".18"/><text x="30" y="'+(y(v)+5)+'" text-anchor="end" font-size="15" fill="currentColor">'+v+'</text>').join('')+ln(2,'#2f9e68')+ln(1,'#e08a1e')+'<text x="40" y="184" font-size="15" fill="currentColor">'+day(l[0])+'</text><text x="'+(W-12)+'" y="184" text-anchor="end" font-size="15" fill="currentColor">'+day(l[l.length-1])+'</text></svg>'},
+batSay=days=>{const a=days.filter(x=>x[1]>0).slice(-3),c=days.filter(x=>x[3]>=60).slice(-1)[0],t=[];const m=a.length?a.reduce((s,x)=>s+x[1],0)/a.length:0;
+if(m)t.push('Before start '+m.toFixed(1)+' V: '+(m>=12.3?'good.':m>=12?'a little low. Short trips do this, a longer drive helps.':'low. Have the battery tested.'));
+if(c)t.push('Charging '+c[2].toFixed(1)+' V: '+(c[2]>15?'too high. Have the alternator checked.':c[2]>=13?'good.':'low. Have the alternator checked.'));
+return t.length?t.join(' '):'No readings yet. They come by themselves while you use the car.'};
+
 function carNav(app) {
   const e = $('#rm-q'), q = e.value.trim();
   if (!q) { toast('Type a place first.'); e.focus(); return; }
@@ -2062,7 +2169,9 @@ function carNav(app) {
 async function carMsg() {
   const e = $('#rm-m'), text = e.value.trim();
   if (!text) { toast('Type a message first.'); e.focus(); return; }
-  if (await carSend('msg', { text }) ) { Live.draft.m = ''; const now = $('#rm-m'); if (now && now.value.trim() === text) now.value = ''; }
+  const sent = await carSend('msg', { text });
+  if (sent) { setCarSt({ sent: [{ id: Live.wish.msg.id, x: text, t: Date.now() }].concat(carSt().sent || []).slice(0, 5) }); saidDraw(); }
+  if (sent) { Live.draft.m = ''; const now = $('#rm-m'); if (now && now.value.trim() === text) now.value = ''; }
 }
 
 /* ----- car data ----- */
@@ -2074,6 +2183,7 @@ function dataHTML(linked) {
   if (linked) h += `<div id="cd-warn"></div><section class="sec"><h2>Engine</h2><div class="panel">${r('Coolant', 'cool')}${r('Battery', 'volt')}${r('RPM', 'rpm')}${r('Engine load', 'load')}${r('Throttle', 'thr')}${r('Check engine light', 'mil')}</div></section>
     <section class="sec"><h2>Fault codes</h2><div class="panel pad"><div id="cd-scan"></div><button type="button" class="btn" style="width:100%" data-act="car-do" data-a="codes">Scan now</button><p class="small rm-said" id="cd-act" role="status"></p><div id="cd-past"></div></div></section>
     <section class="sec"><h2>Fuel and distance</h2><div class="panel">${r('Odometer', 'odo')}${r('Fuel in the tank', 'left')}${r('Distance left', 'go')}${r('Usual average', 'avg')}</div></section>`;
+  if (linked) h += '<section class="sec"><h2>Battery health</h2><div class="panel pad"><div id="cd-bat"></div></div></section>';
   if (linked) h += '<section class="sec"><h2>OBD adapter</h2><div class="panel" id="cd-ad"></div></section>';
   if (car) h += `<section class="sec"><h2>Vehicle</h2><div class="panel"><div class="row cd-row"><span>Vehicle</span><b>${esc(car.name)}</b></div>${id('Number plate', car.plate)}${id('Chassis number', car.ch)}${id('Engine number', car.en)}
     ${due ? `<div class="row cd-row"><span>Next service: ${esc(due.n || '')}</span><b${odo >= due.next ? ' style="color:var(--late)"' : ''}>${odo >= due.next ? 'Overdue by ' + dist1(odo - due.next) : 'In ' + dist1(due.next - odo)}</b></div>` : ''}</div>
@@ -2086,18 +2196,27 @@ function vinUse() {
 }
 
 /* ----- trips ----- */
+/* How it was driven. Only trips with the speed of the car itself (OBD) have this. */
+function styleHTML(l) {
+  const x = l.filter(t => t.hb != null); if (!x.length) return '';
+  const sum = k => x.reduce((a, t) => a + (t[k] || 0), 0), km = sum('km'), n = sum('hb') + sum('ha'), c = (v, t) => `<div class="stat"><b>${v}</b><span>${t}</span></div>`;
+  const say = n === 0 ? 'Very smooth, no hard braking or hard starts.' : km >= 20 ? 'Hard braking or starting ' + (n / km * 100).toFixed(1) + ' times in 100 km' + (n / km * 100 < 5 ? ', that is calm driving.' : n / km * 100 < 15 ? '. Softer saves fuel and brakes.' : ', that is a lot. Softer saves fuel and brakes.') : '';
+  return `<div class="stats car-stats" style="margin-top:${l.length === 1 && l[0] === Live.sel ? 12 : 0}px">${c(fmt0(sum('hb')), 'Hard braking')}${c(fmt0(sum('ha')), 'Hard starts')}${c(durTxt(sum('ov')), 'Over the speed limit')}${c(durTxt(sum('idl')), 'Standing, engine on')}</div>${say ? `<p class="small muted" style="margin:10px 0 0">${say}</p>` : ''}${x.length < l.length ? `<p class="small muted" style="margin:6px 0 0">From ${x.length} of ${l.length} trips: older ones do not have this.</p>` : ''}`;
+}
 function tripsHTML() {
   const all = trips(), t = Live.sel, rate = fuelRate();
   let h = '';
   if (t) h += `<div class="panel pad"><div class="car-head"><div><b>${dayTxt(t.s)}</b><span class="car-sub">${clockTxt(t.s)} to ${clockTxt(t.e)}</span></div><button class="btn small ghost" data-act="trip-live">Close</button></div>
       <div class="stats car-stats"><div class="stat"><b>${dist1(t.km)}</b><span>Distance</span></div><div class="stat"><b>${durTxt((t.e - t.s) / 1000)}</b><span>Time</span></div><div class="stat"><b>${t.mv > 60 ? spd(t.km / (t.mv / 3600)) : '&ndash;'}</b><span>Average speed</span></div>
       <div class="stat"><b>${spd(t.top)}</b><span>Highest speed</span></div><div class="stat"><b>${t.l > .05 ? toVol(t.l).toFixed(1) + ' ' + volName() : '&ndash;'}</b><span>Fuel${tripEco(t) ? ', ' + tripEco(t) : ''}</span></div><div class="stat"><b>${rate && t.l > .05 ? esc(currSym()) + ' ' + fmt2(t.l * rate) : '&ndash;'}</b><span>Fuel cost</span></div></div>
+      ${styleHTML([t])}
       ${t.old ? '<p class="small muted" style="margin:10px 0 0">Routes are kept for six months. The figures stay.</p>' : !t.a ? '<p class="small muted" style="margin:10px 0 0">There was no GPS on this trip, so there is no route.</p>' : !Live.routes[t.id] && !Live.msg ? '<p class="small muted" style="margin:10px 0 0">Getting the route…</p>' : ''}</div><div class="panel car-map" id="car-map"></div>`;
   const now = new Date(), from = { week: new Date(now.getFullYear(), now.getMonth(), now.getDate() - (now.getDay() + 6) % 7), month: new Date(now.getFullYear(), now.getMonth(), 1), all: 0 }[Live.range];
   const l = all.filter(x => x.s >= +from), sum = k => l.reduce((a, x) => a + (x[k] || 0), 0), km = sum('km'), li = sum('l');
   h += `<section class="sec"${t ? '' : ' style="margin-top:0"'}><div class="car-head"><h2>Trips</h2><button class="btn small ghost" data-act="trips-refresh" ${Live.busy ? 'disabled' : ''}>${Live.busy ? 'Working…' : 'Refresh'}</button></div>
     <div class="seg" role="group" aria-label="Period" style="margin:10px 0">${[['week', 'This week'], ['month', 'This month'], ['all', 'All']].map(x => `<button type="button" data-act="trip-range" data-r="${x[0]}" aria-pressed="${Live.range === x[0]}">${x[1]}</button>`).join('')}</div>
     <div class="panel pad stats car-stats"><div class="stat"><b>${dist1(km)}</b><span>${l.length === 1 ? '1 trip' : fmt0(l.length) + ' trips'}</span></div><div class="stat"><b>${li > .05 ? toVol(li).toFixed(1) + ' ' + volName() : '&ndash;'}</b><span>Fuel${li > .05 && km > 1 ? ', ' + ecoTxt(km / li) : ''}</span></div><div class="stat"><b>${rate && li > .05 ? esc(currSym()) + ' ' + fmt2(li * rate) : '&ndash;'}</b><span>Fuel cost</span></div></div>`;
+  const rep = styleHTML(l); if (rep && !t) h += '<h3 class="car-day">Driving report</h3><div class="panel pad">' + rep + '</div>';
   let day = '';
   l.slice(0, Live.show).forEach(x => {
     const dd = dayTxt(x.s);
@@ -3229,6 +3348,16 @@ function payerRadios(selected) {
   return list.map(p => `<label><input type="radio" name="f-by" value="${esc(p.id)}" ${p.id === selected ? 'checked' : ''}><span>${esc(p.n)}</span></label>`).join('');
 }
 
+/* A new fill-up starts with the odometer of the car. It stays a normal field: what is typed is never changed. */
+function fillOdo() {
+  const e = sheet.open && sheet.dataset.kind === 'fill' && !sheet.dataset.id && $('#f-km', sheet), car = getActiveCar(); if (!e || !car) return;
+  const last = C && C.lastReal, k = Math.floor(CAR ? CAR.odo() || 0 : carOdo(car, C && C.odo)); if (!(k > 0) || (last && k < last.k)) return;
+  if (e.value.trim() !== (e.dataset.car || '')) return;
+  e.value = e.dataset.car = distIn(k);
+  let n = $('#f-km-car', sheet); if (!n) { n = document.createElement('p'); n.id = 'f-km-car'; n.className = 'small muted'; n.style.marginTop = '6px'; $('#f-km-wrap', sheet).append(n); }
+  n.textContent = (CAR ? 'Filled in by the car.' : 'From the car, ' + agoTxt(carSt().odo.t) + '.') + ' Change it if the meter shows something else.';
+  fillPreview();
+}
 function fillSheet(id) {
   const car = getActiveCar();
   const ex = id ? (car.fills || []).find(f => f.i === id) : null;
@@ -3267,11 +3396,7 @@ function fillSheet(id) {
       ${ex ? '<button class="btn danger" data-act="del-fill">Delete</button>' : ''}
     </div>
   `);
-  const guess = CAR && !ex ? Math.round(CAR.odo()) : 0;
-  if (guess > 0 && (!lastRow || guess >= lastRow.k)) {
-    $('#f-km', sheet).value = distIn(guess);
-    $('#f-km-wrap', sheet).insertAdjacentHTML('beforeend', '<p class="small muted" style="margin-top:6px">Filled in by the car. Check it with the meter.</p>');
-  }
+  if (!ex) { fillOdo(); if (!CAR) odoAsk(true).then(fillOdo); }
   fillPreview();
 }
 
@@ -4110,6 +4235,17 @@ const H = {
   'car-part': el => { Live.part = el.dataset.r; Live.msg = ''; if (Live.sel) { Live.sel = null; Live.follow = true; } render(); },
   'car-nav': el => carNav(el.dataset.r),
   'car-place': el => { const q = (carSt().places || [])[el.dataset.i]; if (q) { $('#rm-q').value = q; Live.draft.q = q; } },
+  'places-edit': () => placesOf().length ? placesSheet() : placeSheet(''),
+  'place-edit': el => placeSheet(el.dataset.id || ''),
+  'place-go': el => placeGo(el.dataset.id),
+  'place-name': el => { $('#p-n', sheet).value = el.dataset.n; $('#p-q', sheet).focus(); },
+  'place-here': () => placeHere(),
+  'place-car': () => { const p = carAt(); if (p) { $('#p-q', sheet).value = p.at.join(', '); pMsg('Taken from the car, ' + agoTxt(p.t) + '.'); } },
+  'place-save': () => placeSave(),
+  'place-del': el => confirmTap(el, 'Tap again to delete', () => { placesSave(placesOf().filter(x => x.i !== sheet.dataset.id)); placesSheet(); }),
+  'park-far': () => parkFar(),
+  'park-note': () => parkSheet(),
+  'park-save': () => parkSave(),
   'car-msg': () => carMsg(),
   'car-unmsg': () => carSend('msg', { close: true }),
   'car-do': el => { const a = el.dataset.a; if (a === 'full' || a === 'reset' || a === 'upget') confirmTap(el, 'Tap again to confirm', () => carSend('act', { a })); else carSend('act', { a }); },
@@ -4445,7 +4581,7 @@ document.addEventListener('change', e => {
   const t = e.target;
   if (t && t.id === 'u-cur') { S.cfg.currency = t.value; persistAll(); render(); }
 });
-document.addEventListener('change', e => { if (e.target.id === 'rm-pl' && e.target.value) { carSend('act', { a: 'player', p: e.target.value }); e.target.blur(); } });
+document.addEventListener('change', e => { if (e.target.id === 'rm-app') { setCarSt({ app: e.target.value }); e.target.blur(); } if (e.target.id === 'rm-pl' && e.target.value) { carSend('act', { a: 'player', p: e.target.value }); e.target.blur(); } });
 document.addEventListener('input', e => {
   const t = e.target;
   if (t && t.id === 'rm-q') Live.draft.q = t.value;
@@ -4457,11 +4593,22 @@ document.addEventListener('input', e => {
 });
 
 /* ---------- WHAT'S NEW (written for every update; shown once after an update) ---------- */
-const VERSION = 'v2027.01.05';          // build id: the footer shows only the date part
+const VERSION = 'v2027.01.07';          // build id: the footer shows only the date part
 const WN_HAD_DATA = !!localStorage.getItem('carlog.v2.cars');
 const WN_KEY = 'carlog.seen';
 const RELEASES = [
   { v: VERSION, date: '1 Jan 2027', items: [
+    ['Fixed', 'Saved places added on two devices at the same time are now both kept'],
+    ['Fixed', 'CarDashAKT: a fill-up no longer sets the odometer back by a part of a kilometre'],
+    ['Fixed', 'CarDashAKT: kilometres driven before the screen started are no longer taken from the tank twice'],
+  ] },
+  { v: 'v2027.01.06', date: '1 Jan 2027', items: [
+    ['New', 'Remote: saved places. Home, Office, Site or any other, one tap starts the navigation in the car'],
+    ['New', 'The car reads your message aloud and the driver can answer with one press'],
+    ['New', 'A new fill-up starts with the odometer of the car. You can still change it'],
+    ['New', 'Car page: Find my car, Battery health, and a driving report for your trips'],
+  ] },
+  { v: 'v2027.01.05', date: '1 Jan 2027', items: [
     ['New', 'Home shows the current odometer of the car, and services count from it'],
     ['New', 'Remote: Back button, Close message, other map apps, and the music app of the car screen'],
     ['New', 'Remote: check for a new CarDashAKT and start its installation'],

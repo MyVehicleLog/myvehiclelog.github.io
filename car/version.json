@@ -1,12 +1,12 @@
 {
-  "code": 16,
-  "name": "v2027.01.05",
-  "size": 1119914,
-  "sha256": "64652fb889e12b7d26323a7a78f30905c55b14cd7eae35b75afca6326d833753",
+  "code": 18,
+  "name": "2027.01.07",
+  "size": 1132202,
+  "sha256": "24aa95322d73aba84c02099ea126773a737c048668f80ccb816e52af422cab12",
   "notes": [
-    "Your phone can press Back, close a message, choose the music app and use other map apps",
-    "Your phone can check for an update and start it",
-    "Car data shows the details of the OBD adapter",
-    "Vehicle Log counts services from the current odometer"
+    "The phone can press Back, close a message, choose the map and music app, and update this app",
+    "Messages are read aloud and can be answered with one press",
+    "Service reminders, battery health and a driving report",
+    "Odometer, tank and saved places: small faults found in a deep check are fixed"
   ]
 }
