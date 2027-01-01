@@ -1,12 +1,12 @@
 {
-  "code": 15,
-  "name": "v2027.01.04",
-  "size": 1111660,
-  "sha256": "14df94f173911d78268dc73f576aed7bf292ccec4a76b99479a5f092141a2154",
+  "code": 16,
+  "name": "v2027.01.05",
+  "size": 1119914,
+  "sha256": "64652fb889e12b7d26323a7a78f30905c55b14cd7eae35b75afca6326d833753",
   "notes": [
-    "Check for update: new versions now come straight to the car screen",
-    "Clear codes and Past codes in Car data",
-    "Mute button on the music card",
-    "The odometer corrects itself with the distance count of the car"
+    "Your phone can press Back, close a message, choose the music app and use other map apps",
+    "Your phone can check for an update and start it",
+    "Car data shows the details of the OBD adapter",
+    "Vehicle Log counts services from the current odometer"
   ]
 }

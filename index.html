@@ -92,8 +92,8 @@ h2{font:700 18px/1.2 var(--font-display)}
 /* Odometer */
 .odo{background:var(--housing);border-radius:20px;padding:22px 16px;color:#C3D0D9}
 .odo-label{font-size:14px;margin-bottom:14px;display:flex;justify-content:space-between}
-.odo-digits{display:flex;align-items:flex-end;justify-content:center;gap:4px;flex-wrap:wrap}
-.drum{position:relative;flex:0 0 auto;width:48px;height:70px;overflow:hidden;background:#04090D;border-radius:8px;box-shadow:inset 0 0 0 1px #2B3A46}
+.odo-digits{display:flex;align-items:flex-end;justify-content:center;gap:4px}
+.drum{position:relative;flex:0 1 48px;min-width:36px;width:48px;height:70px;overflow:hidden;background:#04090D;border-radius:8px;box-shadow:inset 0 0 0 1px #2B3A46}
 .drum.gap{margin-left:10px}
 .drum::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.65),rgba(0,0,0,0) 32%,rgba(0,0,0,0) 68%,rgba(0,0,0,.65))}
 .strip{display:block;transform:translateY(calc(var(--d) * -70px))}
@@ -491,7 +491,7 @@ dialog.crop-ov::backdrop{background:#05080c}
   <button data-act="tab" data-tab="service"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L4 16.7 7.3 20l5.3-5.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Service</button>
   <button data-act="tab" data-tab="car" id="tab-car" style="display:none"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Car</button>
   <button data-act="tab" data-tab="data"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
-</div><div class="app-footer"><span>Created By: Kadir-ekhasti</span><span>Version: v2027.01.03</span></div></nav>
+</div><div class="app-footer"><span>Created By: Kadir-ekhasti</span><span>Version: v2027.01.05</span></div></nav>
 
 <dialog id="sheet" aria-label="Modal"></dialog>
 <div id="print-report"></div>
@@ -900,6 +900,12 @@ function derive(rows) {
   return out;
 }
 
+/* The odometer the car screen gave last, when it belongs to this vehicle and fits the entries. */
+function carOdo(car, odo) {
+  if (CAR) { const k = CAR.odo() || 0; return k > (odo || 0) && k < (odo || k) + 5000 ? k : 0; }
+  const o = carSeen() && carSt().odo;
+  return o && o.k && (o.c ? o.c === car.id : S.cars.length === 1) && o.k > (odo || 0) && o.k < (odo || o.k) + 5000 ? o.k : 0;
+}
 function compute() {
   const car = getActiveCar();
   const D = derive(car.fills || []);
@@ -937,6 +943,7 @@ function compute() {
     balance: act.bal,
     months,
     odo,
+    now: Math.max(odo || 0, carOdo(car, odo)) || null,      // with what the car drove since the last entry; never saved
     totalRun,
     lastReal: real.length ? real[real.length - 1] : null
   };
@@ -947,7 +954,7 @@ function svcCalc(it) {
   const h = it.h.slice().sort((a, b) => a.k - b.k);
   const last = h[h.length - 1];
   if (!last) return null;
-  const odo = (C && C.odo != null) ? C.odo : last.k;
+  const odo = (C && C.now != null) ? C.now : last.k;
   const next = last.k + last.i, left = next - odo, done = odo - last.k;
   return {
     h, last, next, left, done,
@@ -1802,7 +1809,7 @@ async function liveStart() {
     const take = patch => e => {
       const m = JSON.parse(e.data); if (!m) return;
       if (!patch) liveSet(m.path, m.data); else Object.keys(m.data || {}).forEach(k => liveSet(m.path + '/' + k, m.data[k]));
-      Live.at = Date.now(); Live.net = true; liveDraw(true);
+      Live.at = Date.now(); Live.net = true; if (odoKeep(Live.d)) compute(); liveDraw(true);
     };
     es.addEventListener('put', take(false)); es.addEventListener('patch', take(true));
     const again = ms => () => { liveStop(); Live.net = false; liveDraw(); Live.timer = setTimeout(liveStart, ms); };
@@ -1818,6 +1825,28 @@ async function liveStart() {
 
 const clockTxt = ms => new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 const dayTxt = ms => { const d = ymd(new Date(ms)); return d === today() ? 'Today' : d === ymd(new Date(Date.now() - 864e5)) ? 'Yesterday' : fmtDate(d); };
+const agoTxt = ms => { const m = Math.round((Date.now() - ms) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : dayTxt(ms).toLowerCase() + ', ' + clockTxt(ms); };
+/* Keeps the newest reading of the car for the Home page. */
+function odoKeep(d) {
+  if (!d || !d.odo || !d.t) return false;
+  const k = Math.floor(d.odo), o = carSt().odo || {};
+  if (o.k === k && o.c === d.cid && d.t - o.t < 60000) return false;
+  setCarSt({ odo: { k, t: d.t, c: d.cid || '' } });
+  return o.k !== k;
+}
+/* Home and Service: one small question to the database, at most once a minute. */
+let odoAt = 0;
+async function odoAsk() {
+  if (CAR || document.hidden || tab === 'car' || !carSeen() || !carSt().rt || Date.now() - odoAt < 55000) return;
+  odoAt = Date.now();
+  try {
+    const u = FB_DB + '/live/' + carSt().uid + '/', a = '.json?auth=' + await fbToken(), g = k => fetch(u + k + a).then(r => r.ok ? r.json() : null);
+    const [odo, t, cid] = await Promise.all([g('odo'), g('t'), g('cid')]);
+    if (odoKeep({ odo, t, cid })) { compute(); if ((tab === 'home' || tab === 'service') && !document.querySelector('dialog[open]')) render(); }
+    else { const e = document.getElementById('odo-from'); if (e && carSt().odo) e.textContent = 'From the car, ' + agoTxt(carSt().odo.t); }
+  } catch (e) {}
+}
+setInterval(odoAsk, 60000);
 const durTxt = s => { const m = Math.round(s / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; };
 const dist1 = km => { const v = toDist(km || 0); return (v < 100 ? v.toFixed(1) : fmt0(v)) + ' ' + distUnit(); };
 const spd = v => fmt0(toDist(v || 0)) + ' ' + distUnit() + '/h';
@@ -1850,6 +1879,7 @@ function liveDraw(moved) {
   const mt = document.getElementById('rm-t');
   if (mt) { const m = (on && d.mus) || {}; mt.textContent = m.title || m.app || (on ? 'Nothing is playing' : s ? 'The car screen is off' : 'Connecting…'); document.getElementById('rm-b').textContent = m.title ? [m.by, m.app].filter(Boolean).join(', ') : on ? (d.remote === false ? 'Turn on "Phone remote" in CarDashAKT Settings' : 'Nothing is playing') : ''; const p = document.getElementById('rm-pp'), a = m.on ? 'pause' : 'play'; if (p.dataset.a !== a) { p.dataset.a = a; p.setAttribute('aria-label', m.on ? 'Pause' : 'Play'); p.querySelector('path').setAttribute('d', RI[a]); }
     const q = document.getElementById('rm-mu'), u = m.mute ? 'unmute' : 'mute'; if (q && q.dataset.a !== u) { q.dataset.a = u; q.textContent = m.mute ? 'Sound on' : 'Mute'; } }
+  moreDraw(d);
   wishDraw();
   const t = document.getElementById('car-now');
   if (t) t.hidden = !(on && d.trip); if (t && !t.hidden) t.innerHTML = 'This trip: <b>' + dist1(d.trip.km) + '</b>, since ' + clockTxt(d.trip.s) + (d.trip.l > .05 ? ', ' + ecoTxt(d.trip.km / d.trip.l) : '');
@@ -1940,32 +1970,49 @@ function remoteHTML() {
   return `<section class="sec"><h2>Send a place</h2><div class="panel pad">
     <div class="field"><label for="rm-q">Address, place name or map link</label><input id="rm-q" type="text" value="${esc(d.q)}" placeholder="e.g. Dubai Mall" autocomplete="off" enterkeyhint="send"></div>
     ${last.length ? `<div class="rm-last">${last.map((x, i) => `<button type="button" class="btn small ghost" data-act="car-place" data-i="${i}">${esc(x.length > 34 ? x.slice(0, 32) + '…' : x)}</button>`).join('')}</div>` : ''}
-    <div class="rm-two"><button type="button" class="btn" data-act="car-nav" data-r="maps">Go with Maps</button><button type="button" class="btn" data-act="car-nav" data-r="waze">Go with Waze</button></div>
+    <div class="rm-two"><button type="button" class="btn" data-act="car-nav" data-r="maps">Go with Maps</button><button type="button" class="btn" data-act="car-nav" data-r="waze">Go with Waze</button></div><div id="rm-maps"></div>
     <p class="small rm-said" id="rm-nav" role="status"></p>
     <p class="small muted" style="margin:0">In Google Maps on your phone you can also press Share and choose Vehicle Log.</p></div></section>
   <section class="sec"><h2>Send a message</h2><div class="panel pad"><div class="field"><label for="rm-m">Shows on the car screen</label><input id="rm-m" type="text" maxlength="300" value="${esc(d.m)}" placeholder="e.g. Please buy milk" autocomplete="off" enterkeyhint="send"></div>
-    <button type="button" class="btn" style="width:100%" data-act="car-msg">Send message</button><p class="small rm-said" id="rm-msg" role="status"></p></div></section>
+    <div class="rm-two"><button type="button" class="btn" data-act="car-msg">Send message</button><button type="button" class="btn ghost" data-act="car-unmsg">Close message</button></div><p class="small rm-said" id="rm-msg" role="status"></p></div></section>
   <section class="sec"><h2>Music</h2><div class="panel pad"><p style="margin:0 0 12px"><b id="rm-t">&ndash;</b><span class="car-sub" id="rm-b"></span></p>
     <div class="rm-three">${rBtn('prev', 'Previous song', 'prev')}<button type="button" class="btn" id="rm-pp" data-act="car-do" data-a="play" aria-label="Play"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="${RI.play}"/></svg></button>${rBtn('next', 'Next song', 'next')}</div>
-    <div class="rm-three" style="margin-top:8px">${rBtn('down', 'Volume &minus;')}<button type="button" class="btn ghost" id="rm-mu" data-act="car-do" data-a="mute">Mute</button>${rBtn('up', 'Volume +')}</div><p class="small rm-said" id="rm-act" role="status"></p></div></section>
-  <section class="sec"><h2>Car screen</h2><div class="panel pad"><div class="rm-two">${rBtn('home', 'Dashboard')}${rBtn('music', 'Music app')}${rBtn('maps', 'Maps')}${rBtn('waze', 'Waze')}${rBtn('full', 'Tank is full')}${rBtn('reset', 'Reset trip')}</div></div></section>`;
+    <div class="rm-three" style="margin-top:8px">${rBtn('down', 'Volume &minus;')}<button type="button" class="btn ghost" id="rm-mu" data-act="car-do" data-a="mute">Mute</button>${rBtn('up', 'Volume +')}</div><div id="rm-pls"></div><p class="small rm-said" id="rm-act" role="status"></p></div></section>
+  <section class="sec"><h2>Car screen</h2><div class="panel pad"><div class="rm-two">${rBtn('back', 'Back')}${rBtn('home', 'Dashboard')}${rBtn('music', 'Music app')}${rBtn('maps', 'Maps')}${rBtn('waze', 'Waze')}${rBtn('full', 'Tank is full')}${rBtn('reset', 'Reset trip')}</div><p class="small rm-said" id="rm-act2" role="status"></p></div></section>
+  <section class="sec"><h2>CarDashAKT app</h2><div class="panel pad"><div id="rm-up"></div><button type="button" class="btn ghost" style="width:100%" data-act="car-do" data-a="upcheck">Check for update</button>
+    <button type="button" class="btn" style="width:100%;margin-top:8px" id="rm-get" data-act="car-do" data-a="upget" hidden>Download and install</button><p class="small rm-said" id="rm-act3" role="status"></p></div></section>`;
 }
 /* Sends one wish and follows it until the car answers. */
 async function carSend(slot, o) {
+  // an older car app does not know these
+  if ((o.close || ['back', 'player', 'upcheck', 'upget'].includes(o.a) || String(o.app).includes('.')) && Live.d && Live.d.app && Live.d.app < 16) { Live.wish[slot] = { id: '', at: 0, a: o.a, s: 'bad', r: 'Update CarDashAKT on the car screen to v2027.01.05 first.' }; wishDraw(); return false; }
   const id = uid() + Date.now().toString(36), W = Live.wish;
-  W[slot] = { id, at: Date.now(), a: o.a, s: 'send' }; wishDraw();
+  W[slot] = { id, at: Date.now(), a: o.a, app: o.app, close: o.close, s: 'send' }; wishDraw();
   try {
     const tok = await fbToken();
     const r = await fetch(FB_DB + '/live/' + carSt().uid + '/cmd/' + slot + '.json?auth=' + tok, { method: 'PUT', body: JSON.stringify(Object.assign({ id, t: { '.sv': 'timestamp' } }, o)) }).catch(() => { throw new Error('offline'); });
     if (r.status === 401) { Live.id = null; throw new Error('link'); }
     if (!r.ok) throw new Error('fb_' + r.status);
     if (W[slot].id === id && W[slot].s === 'send') W[slot].s = 'sent';
-    setTimeout(wishDraw, 10000); if (o.a === 'codes') setTimeout(wishDraw, 36000);
+    setTimeout(wishDraw, 10000); if (SLOW.includes(o.a)) setTimeout(wishDraw, 36000);
   } catch (e) { if (W[slot].id === id) Object.assign(W[slot], { s: 'bad', r: carErr(e) }); }
   wishDraw();
   return W[slot].id === id && W[slot].s !== 'bad';
 }
+const SLOW = ['codes', 'upcheck'], SAID = { back: 'rm-act2', home: 'rm-act2', music: 'rm-act2', maps: 'rm-act2', waze: 'rm-act2', full: 'rm-act2', reset: 'rm-act2', upcheck: 'rm-act3', upget: 'rm-act3', codes: 'cd-act' };
 const RM_OFF = 'Turn on "Phone remote" on the car screen: CarDashAKT Settings, Phone.';
+/* What depends on the car screen: its map and music apps, and the version of CarDashAKT. */
+function moreDraw(d) {
+  const set = (id, h) => { const e = document.getElementById(id); if (e && e.dataset.h !== h && !e.contains(document.activeElement)) { e.dataset.h = h; e.innerHTML = h; } };
+  const a = d.apps || {}, nav = a.nav || [], mus = a.mus || [], cur = (d.mus || {}).p, up = d.up || {};
+  set('rm-maps', nav.length ? '<div class="rm-two" style="margin-top:8px">' + nav.map(x => `<button type="button" class="btn ghost" data-act="car-nav" data-r="${esc(x.p)}">Go with ${esc(x.n)}</button>`).join('') + '</div>' : '');
+  set('rm-pls', mus.length ? `<div class="field" style="margin:12px 0 0"><label for="rm-pl">Music app on the car screen</label><select id="rm-pl">${mus.some(x => x.p === cur) ? '' : '<option value="">Choose</option>'}${mus.map(x => `<option value="${esc(x.p)}"${x.p === cur ? ' selected' : ''}>${esc(x.n)}</option>`).join('')}</select></div>` : '');
+  set('rm-up', up.v ? `<p style="margin:0 0 12px">On the car screen: <b>${esc(up.v)}</b>${up.n ? `<br>New version: <b>${esc(up.n)}</b>` : up.s === 'latest' ? '<br>This is the latest version.' : ''}${up.s === 'loading' ? `<br>Downloading, ${+up.p || 0}%` : up.s === 'installing' ? '<br>Press Install on the car screen.' : ''}${up.m ? '<br>' + esc(up.m) : ''}</p>` : '<p class="muted" style="margin:0 0 12px">The version shows here when the car screen has CarDashAKT v2027.01.05 or newer.</p>');
+  const g = document.getElementById('rm-get'); if (g) g.hidden = !up.n;
+  const o = d.ad || {}, L = [['name', 'Name'], ['maker', 'Brand'], ['link', 'Connection'], ['address', 'Bluetooth address'], ['serial', 'Serial number'], ['firmware', 'Firmware'], ['chip', 'Chip type'], ['device', 'Device'], ['text', 'Description'], ['code', 'Own code'], ['protocol', 'Protocol with the car']];
+  const rows = L.filter(x => o[x[0]]).map(x => [x[1], o[x[0]]]); if (rows.length && !o.serial) rows.push(['Serial number', 'Not given by the adapter']); if (rows.length && !o.firmware && o.chip) rows.push(['Firmware', 'Only the chip type is given']);
+  set('cd-ad', rows.length ? rows.map(x => `<div class="row cd-row"><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join('') : '<div class="row cd-row"><span class="muted">Shows when the car screen has been connected to it.</span></div>');
+}
 const DTC = {P0010:'Camshaft timing valve circuit',P0011:'Camshaft timing too advanced (intake)',P0012:'Camshaft timing too retarded (intake). Often old oil or the VVT-i oil valve',P0013:'Exhaust camshaft timing valve circuit',P0014:'Exhaust camshaft timing too advanced',P0015:'Exhaust camshaft timing too retarded',P0016:'Crankshaft and camshaft timing do not match',P0017:'Crankshaft and exhaust camshaft timing do not match',P0031:'Air fuel sensor 1 heater, signal low',P0032:'Air fuel sensor 1 heater, signal high',P0037:'Oxygen sensor 2 heater, signal low',P0038:'Oxygen sensor 2 heater, signal high',P0068:'Air flow and throttle position do not match',P0087:'Fuel pressure too low',P0088:'Fuel pressure too high',P0100:'Air flow sensor circuit',P0101:'Air flow sensor range',P0102:'Air flow sensor signal low',P0103:'Air flow sensor signal high',P0106:'Intake pressure sensor range',P0107:'Intake pressure sensor low',P0108:'Intake pressure sensor high',P0110:'Intake air temperature sensor circuit',P0111:'Intake air temperature sensor range',P0112:'Intake air temperature sensor low',P0113:'Intake air temperature sensor high',P0115:'Coolant temperature sensor circuit',P0116:'Coolant temperature sensor range',P0117:'Coolant temperature sensor low',P0118:'Coolant temperature sensor high',P0120:'Throttle position sensor circuit',P0121:'Throttle position sensor range',P0122:'Throttle position sensor low',P0123:'Throttle position sensor high',P0125:'Engine too cool for fuel control',P0128:'Thermostat: coolant stays too cool',P0130:'Oxygen sensor 1 circuit',P0133:'Oxygen sensor 1 slow',P0135:'Oxygen sensor 1 heater',P0136:'Oxygen sensor 2 circuit',P0137:'Oxygen sensor 2 voltage low',P0138:'Oxygen sensor 2 voltage high',P0139:'Oxygen sensor 2 slow',P0140:'Oxygen sensor 2 does not react',P0141:'Oxygen sensor 2 heater',P0171:'Mixture too lean (air leak or low fuel)',P0172:'Mixture too rich',P0174:'Mixture too lean, bank 2',P0201:'Injector 1 circuit',P0202:'Injector 2 circuit',P0203:'Injector 3 circuit',P0204:'Injector 4 circuit',P0220:'Throttle position sensor B circuit',P0222:'Throttle position sensor B low',P0223:'Throttle position sensor B high',P0230:'Fuel pump circuit',P0300:'Random misfire',P0301:'Misfire, cylinder 1',P0302:'Misfire, cylinder 2',P0303:'Misfire, cylinder 3',P0304:'Misfire, cylinder 4',P0325:'Knock sensor circuit',P0327:'Knock sensor signal low',P0328:'Knock sensor signal high',P0335:'Crankshaft position sensor circuit',P0339:'Crankshaft position sensor drops out',P0340:'Camshaft position sensor circuit',P0341:'Camshaft position sensor range',P0351:'Ignition coil 1',P0352:'Ignition coil 2',P0353:'Ignition coil 3',P0354:'Ignition coil 4',P0401:'EGR flow too low',P0402:'EGR flow too high',P0420:'Catalytic converter weak',P0430:'Catalytic converter weak, bank 2',P0440:'Fuel vapour system fault',P0441:'Fuel vapour purge flow',P0442:'Small fuel vapour leak',P0443:'Fuel vapour purge valve circuit',P0446:'Fuel vapour vent circuit',P0451:'Fuel vapour pressure sensor range',P0452:'Fuel vapour pressure sensor low',P0453:'Fuel vapour pressure sensor high',P0455:'Large fuel vapour leak. Check the fuel cap',P0456:'Very small fuel vapour leak. Check the fuel cap',P0457:'Fuel vapour leak. Check the fuel cap',P0480:'Cooling fan 1 circuit',P0481:'Cooling fan 2 circuit',P0500:'Vehicle speed sensor',P0501:'Vehicle speed sensor range',P0504:'Brake switch',P0505:'Idle speed control',P0506:'Idle speed too low',P0507:'Idle speed too high',P0560:'System voltage',P0562:'System voltage low',P0563:'System voltage high',P0571:'Brake switch circuit',P0601:'Engine computer memory',P0604:'Engine computer memory',P0605:'Engine computer memory',P0606:'Engine computer fault',P0607:'Engine computer performance',P0617:'Starter circuit high',P0657:'Power supply of the engine actuators',P0700:'Gearbox fault. The gearbox computer has its own code',P0705:'Gear position switch',P0710:'Gearbox oil temperature sensor',P0711:'Gearbox oil temperature sensor range',P0715:'Gearbox input speed sensor',P0717:'Gearbox input speed sensor, no signal',P0720:'Gearbox output speed sensor',P0722:'Gearbox output speed sensor, no signal',P0741:'Torque converter clutch',P0746:'Gearbox pressure valve A',P0776:'Gearbox pressure valve B',P0793:'Gearbox middle speed sensor',P0841:'Gearbox oil pressure sensor range',P0850:'Park or neutral switch',P1604:'Engine was hard to start (Toyota)',P1605:'Idle was rough (Toyota)',P2102:'Throttle motor circuit low',P2103:'Throttle motor circuit high',P2111:'Throttle motor stuck open',P2112:'Throttle motor stuck closed',P2118:'Throttle motor current',P2119:'Throttle does not close or open as asked',P2121:'Accelerator pedal sensor range',P2122:'Accelerator pedal sensor low',P2123:'Accelerator pedal sensor high',P2127:'Accelerator pedal sensor B low',P2128:'Accelerator pedal sensor B high',P2135:'Throttle position sensors do not agree',P2138:'Accelerator pedal sensors do not agree',P2187:'Mixture too lean at idle',P2188:'Mixture too rich at idle',P2195:'Air fuel sensor stuck lean',P2196:'Air fuel sensor stuck rich',P2237:'Air fuel sensor circuit',P2238:'Air fuel sensor circuit low',P2239:'Air fuel sensor circuit high',P2251:'Air fuel sensor ground circuit',P2A00:'Air fuel sensor slow',U0100:'No contact with engine computer',U0101:'No contact with gearbox computer',U0121:'No contact with ABS',U0126:'No contact with steering angle sensor',U0129:'No contact with brake computer',U0131:'No contact with power steering',U0140:'No contact with body computer',U0155:'No contact with instrument panel'};
 const dtcRow = c => `<li><b>${esc(c)}</b> ${DTC[c] || 'No description here, search the code for your car'}</li>`;
 /* The last scan of the car. st, pe, pm: codes with a space between, '-' = the car did not answer for that kind. */
@@ -1987,17 +2034,19 @@ function scanDraw(d) {
 function wishDraw() {
   const ack = (Live.d && Live.d.ack) || {}, on = (liveState() || {}).on, off = on && Live.d.remote === false;
   ['nav', 'msg', 'act'].forEach(k => {
-    const w = Live.wish[k], scan = w && w.a === 'codes', e = document.getElementById('rm-' + k) || (scan && document.getElementById('cd-act')); if (!e || (scan && e.id !== 'cd-act')) return;
+    const w = Live.wish[k], scan = w && w.a === 'codes', at = k === 'act' ? (w && SAID[w.a]) || 'rm-act' : 'rm-' + k, e = document.getElementById(at);
+    if (k === 'act') ['rm-act', 'rm-act2', 'rm-act3', 'cd-act'].forEach(x => { const o = x !== at && document.getElementById(x); if (o && o.textContent) { o.textContent = ''; o.classList.remove('bad'); } });      // one answer, next to the button that was pressed
+    if (!e) return;
     if (w && ack[k] && ack[k].id === w.id && w.s !== 'done') { w.s = 'done'; w.r = ack[k].r; }
     let t = '', bad = false;
     if (w && w.s === 'done') {
-      if (w.r === 'ok') t = k === 'nav' ? 'Navigation started on the car screen.' : k === 'msg' ? 'Shown on the car screen.' : scan ? 'Scan finished.' : 'Done.';
+      if (w.r === 'ok') t = k === 'nav' ? (String(w.app).includes('.') ? 'Opened on the car screen. Some apps need Start pressed there.' : 'Navigation started on the car screen.') : k === 'msg' ? (w.close ? 'Closed on the car screen.' : 'Shown on the car screen.') : scan ? 'Scan finished.' : w.a === 'upcheck' ? 'Checked.' : w.a === 'upget' ? 'Started. Watch the car screen: the last Install is pressed there.' : 'Done.';
       else if (w.r === 'waiting') t = 'It is on the car screen. The driver presses Start.';
       else { bad = true; t = w.r === 'late' ? 'The car got this too late, so it did nothing.' : String(w.r); }
     } else if (w && w.s === 'bad') { t = w.r; bad = true; }
     else if (w) {
-      const slow = Date.now() - w.at > (scan ? 35000 : 9000);
-      t = w.s === 'send' ? 'Sending…' : k === 'act' ? (slow ? (off ? RM_OFF : on ? 'The car did not answer.' : 'The car screen is off.') : scan ? 'Scanning, this can take 20 seconds…' : 'Sent…') : !on ? 'The car screen is off. It gets this when it starts, within 24 hours.' : slow && off ? RM_OFF : slow ? 'Not delivered yet. The car gets it when it connects, within 24 hours.' : 'Sent…';
+      const slow = Date.now() - w.at > (SLOW.includes(w.a) ? 35000 : w.a === 'player' ? 15000 : 9000);
+      t = w.s === 'send' ? 'Sending…' : k === 'act' ? (slow ? (off ? RM_OFF : on ? 'The car did not answer.' : 'The car screen is off.') : scan ? 'Scanning, this can take 20 seconds…' : w.a === 'upcheck' ? 'Checking…' : 'Sent…') : !on ? (w.close ? 'The car screen is off. A message that did not arrive is cancelled, and one that is shown closes when the screen starts.' : 'The car screen is off. It gets this when it starts, within 24 hours.') : slow && off ? RM_OFF : slow ? 'Not delivered yet. The car gets it when it connects, within 24 hours.' : 'Sent…';
       bad = k === 'act' && slow;
     }
     if (e.textContent !== t) e.textContent = t; e.classList.toggle('bad', bad);
@@ -2019,12 +2068,13 @@ async function carMsg() {
 /* ----- car data ----- */
 function dataHTML(linked) {
   const car = getActiveCar(), d = Live.d || {}, r = (n, k) => `<div class="row cd-row"><span>${n}</span><b data-v="${k}">&ndash;</b></div>`;
-  const due = car && !isEV(car) ? (car.service || []).map(x => { const c = svcCalc(x); return c && Object.assign(c, { n: x.n }); }).filter(Boolean).sort((a, b) => a.next - b.next)[0] : null, odo = Math.max(d.odo || 0, (C && C.odo) || 0);
+  const due = car && !isEV(car) ? (car.service || []).map(x => { const c = svcCalc(x); return c && Object.assign(c, { n: x.n }); }).filter(Boolean).sort((a, b) => a.next - b.next)[0] : null, odo = (C && C.now) || 0;
   const id = (n, v) => `<div class="row cd-row"><span>${n}</span>${v ? `<b class="cd-no">${esc(v)}</b>` : `<button class="btn small ghost" data-act="edit-car" data-id="${esc(car.id)}">Add</button>`}</div>`;
   let h = '';
   if (linked) h += `<div id="cd-warn"></div><section class="sec"><h2>Engine</h2><div class="panel">${r('Coolant', 'cool')}${r('Battery', 'volt')}${r('RPM', 'rpm')}${r('Engine load', 'load')}${r('Throttle', 'thr')}${r('Check engine light', 'mil')}</div></section>
     <section class="sec"><h2>Fault codes</h2><div class="panel pad"><div id="cd-scan"></div><button type="button" class="btn" style="width:100%" data-act="car-do" data-a="codes">Scan now</button><p class="small rm-said" id="cd-act" role="status"></p><div id="cd-past"></div></div></section>
     <section class="sec"><h2>Fuel and distance</h2><div class="panel">${r('Odometer', 'odo')}${r('Fuel in the tank', 'left')}${r('Distance left', 'go')}${r('Usual average', 'avg')}</div></section>`;
+  if (linked) h += '<section class="sec"><h2>OBD adapter</h2><div class="panel" id="cd-ad"></div></section>';
   if (car) h += `<section class="sec"><h2>Vehicle</h2><div class="panel"><div class="row cd-row"><span>Vehicle</span><b>${esc(car.name)}</b></div>${id('Number plate', car.plate)}${id('Chassis number', car.ch)}${id('Engine number', car.en)}
     ${due ? `<div class="row cd-row"><span>Next service: ${esc(due.n || '')}</span><b${odo >= due.next ? ' style="color:var(--late)"' : ''}>${odo >= due.next ? 'Overdue by ' + dist1(odo - due.next) : 'In ' + dist1(due.next - odo)}</b></div>` : ''}</div>
     <p class="small muted" id="cd-vin" style="margin:8px 0 0" hidden></p><div class="actions"><button class="btn ghost" data-act="edit-car" data-id="${esc(car.id)}">Edit vehicle details</button></div></section>`;
@@ -2058,7 +2108,7 @@ function tripsHTML() {
   if (l.length > Live.show) h += '<div class="actions"><button class="btn ghost" data-act="trip-more">Show more</button></div>';
   return h + '</section>';
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden) liveStop(); else liveStart(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) liveStop(); else { liveStart(); odoAsk(); } });
 setInterval(() => { if (tab === 'car' && !document.hidden && Live.d) liveDraw(); }, 10000);
 
 function syncCardHTML() {
@@ -2739,7 +2789,8 @@ function viewHome() {
         <span>${esc(car.name)}</span>
         <span>${esc(car.plate || '')}</span>
       </div>
-      ${odometerHTML(c.odo, animateOdo)}
+      ${odometerHTML(c.now, animateOdo)}
+      ${!CAR && c.now > (c.odo || 0) ? `<p class="odo-meta num" id="odo-from">From the car, ${agoTxt(carSt().odo.t)}</p>` : ''}
       <p class="odo-meta num">${lr ? 'Last fill ' + fmtDate(lr.d) + (lr.avg != null ? ' &middot; ' + ecoTxt(lr.avg) : '') : 'No fill-ups yet'}</p>
       <button class="btn on-dark" data-act="add-fill">${PLUS} Add fill-up</button>
     </section>
@@ -3896,7 +3947,7 @@ function svcDoneSheet(id) {
   if (svcIsEntry(it) || svcIsDate(it)) return entryDoneSheet(it);
   const c = svcCalc(it);
   openSheet('svc-done', id, it.n + ' Done', `
-    <div class="field"><label for="s-km">Odometer at service (${distUnit()})</label><input id="s-km" type="text" inputmode="numeric" value="${C.odo == null ? '' : esc(distIn(C.odo))}"></div>
+    <div class="field"><label for="s-km">Odometer at service (${distUnit()})</label><input id="s-km" type="text" inputmode="numeric" value="${C.now == null ? '' : esc(distIn(Math.floor(C.now)))}"></div>
     <div class="field"><label for="s-int">Next due after (${distUnit()} interval)</label><input id="s-int" type="text" inputmode="numeric" value="${esc(distIn(c ? c.last.i : 5000))}"></div>
     <p id="s-msg" class="preview" aria-live="polite"></p>
     <div class="actions"><button class="btn" data-act="save-svc-done">Save</button></div>
@@ -3992,7 +4043,7 @@ function svcAddSheet() {
         <select id="a-by"><option value="k">${distUnit() === 'mi' ? 'Miles (mi)' : 'Kilometres (km)'}</option><option value="d">Date (days or months)</option></select></div>
       <div class="two" id="a-km-box">
         <div class="field"><label for="a-int">Every (${distUnit()} interval)</label><input id="a-int" type="text" inputmode="numeric" placeholder="e.g. 10000"></div>
-        <div class="field"><label for="a-km">Last done at (${distUnit()})</label><input id="a-km" type="text" inputmode="numeric" value="${C && C.odo != null ? esc(distIn(C.odo)) : ''}"></div>
+        <div class="field"><label for="a-km">Last done at (${distUnit()})</label><input id="a-km" type="text" inputmode="numeric" value="${C && C.now != null ? esc(distIn(Math.floor(C.now))) : ''}"></div>
       </div>
       <div id="a-date-box" hidden>
         <div class="two">
@@ -4060,11 +4111,12 @@ const H = {
   'car-nav': el => carNav(el.dataset.r),
   'car-place': el => { const q = (carSt().places || [])[el.dataset.i]; if (q) { $('#rm-q').value = q; Live.draft.q = q; } },
   'car-msg': () => carMsg(),
-  'car-do': el => { const a = el.dataset.a; if (a === 'full' || a === 'reset') confirmTap(el, 'Tap again to confirm', () => carSend('act', { a })); else carSend('act', { a }); },
+  'car-unmsg': () => carSend('msg', { close: true }),
+  'car-do': el => { const a = el.dataset.a; if (a === 'full' || a === 'reset' || a === 'upget') confirmTap(el, 'Tap again to confirm', () => carSend('act', { a })); else carSend('act', { a }); },
   'car-vin': () => vinUse(),
   'trip-more': () => { Live.show += 50; render(); },
   'trip-range': el => { Live.range = el.dataset.r; Live.show = 30; render(); },
-  tab: el => { tab = el.dataset.tab; render(); window.scrollTo(0, 0); },
+  tab: el => { tab = el.dataset.tab; render(); window.scrollTo(0, 0); odoAsk(); },
   filter: el => { filter = el.dataset.f; render(); },
   'toggle-pay': () => { showAllPay = !showAllPay; render(); },
   'set-theme': el => setTheme(el.dataset.theme),
@@ -4393,6 +4445,7 @@ document.addEventListener('change', e => {
   const t = e.target;
   if (t && t.id === 'u-cur') { S.cfg.currency = t.value; persistAll(); render(); }
 });
+document.addEventListener('change', e => { if (e.target.id === 'rm-pl' && e.target.value) { carSend('act', { a: 'player', p: e.target.value }); e.target.blur(); } });
 document.addEventListener('input', e => {
   const t = e.target;
   if (t && t.id === 'rm-q') Live.draft.q = t.value;
@@ -4404,21 +4457,27 @@ document.addEventListener('input', e => {
 });
 
 /* ---------- WHAT'S NEW (written for every update; shown once after an update) ---------- */
-const VERSION = 'v2027.01.03';          // build id: the footer shows only the date part
+const VERSION = 'v2027.01.05';          // build id: the footer shows only the date part
 const WN_HAD_DATA = !!localStorage.getItem('carlog.v2.cars');
 const WN_KEY = 'carlog.seen';
 const RELEASES = [
-  { v: VERSION, date: '3 Jan 2027', items: [
+  { v: VERSION, date: '1 Jan 2027', items: [
+    ['New', 'Home shows the current odometer of the car, and services count from it'],
+    ['New', 'Remote: Back button, Close message, other map apps, and the music app of the car screen'],
+    ['New', 'Remote: check for a new CarDashAKT and start its installation'],
+    ['New', 'Car data: details of the OBD adapter'],
+  ] },
+  { v: 'v2027.01.03', date: '31 Dec 2026', items: [
     ['New', 'Car data: scan the fault codes of the car from your phone, with what each code means'],
     ['New', 'Past codes: what was cleared, when and at how many km'],
     ['New', 'Mute button for the car screen on the Remote page'],
   ] },
-  { v: 'v2027.01.02', date: '2 Jan 2027', items: [
+  { v: 'v2027.01.02', date: '31 Dec 2026', items: [
     ['Fixed', 'A record saved while Google Drive was syncing could get lost. Now it always goes to your other devices'],
     ['Fixed', 'An open form no longer closes when new data comes from another device'],
     ['Fixed', 'On the Remote page your typing stays in the box, and it says why the car does not answer'],
   ] },
-  { v: 'v2027.01.01', date: '1 Jan 2027', items: [
+  { v: 'v2027.01.01', date: '31 Dec 2026', items: [
     ['New', 'Remote: send a place to the car screen and Maps or Waze starts there. Send a message, control the music, and open screens'],
     ['New', 'Share a place from Google Maps to Vehicle Log to send it to the car'],
     ['New', 'Car data: engine, battery, fuel, fault codes and next service in one place'],
@@ -4480,6 +4539,7 @@ function maybeShowWhatsNew() { if (!WN_PENDING || wnShown || sheet.open) return;
 document.addEventListener('vlog-splash-done', () => setTimeout(maybeShowWhatsNew, 350));
 
 initApp();
+setTimeout(odoAsk, 1500);
 /* A place shared from Google Maps, Waze or a chat: it waits in the box until a button is pressed. */
 if (!CAR && /[?&](text|url|title)=/.test(location.search)) {
   const p = new URLSearchParams(location.search), t = (p.get('text') || '').trim(), u = (p.get('url') || '').trim(), n = (p.get('title') || '').trim();
