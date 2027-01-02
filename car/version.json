@@ -1,12 +1,12 @@
 {
-  "code": 18,
-  "name": "2027.01.07",
-  "size": 1132202,
-  "sha256": "24aa95322d73aba84c02099ea126773a737c048668f80ccb816e52af422cab12",
+  "code": 19,
+  "name": "2027.01.08",
+  "size": 1140394,
+  "sha256": "87fb3e3506be9c3aa3783cbfc55ca7e9129d0c3b9f49dac6d8fb97bff632d67c",
   "notes": [
-    "The phone can press Back, close a message, choose the map and music app, and update this app",
-    "Messages are read aloud and can be answered with one press",
-    "Service reminders, battery health and a driving report",
-    "Odometer, tank and saved places: small faults found in a deep check are fixed"
+    "Starts itself again when the screen is stuck, so the ignition does not have to go off",
+    "No longer stays in the slow safe mode",
+    "Copy report also goes to your phone: Vehicle Log, Car, Remote",
+    "Less work for the processor while music plays"
   ]
 }

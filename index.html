@@ -491,7 +491,7 @@ dialog.crop-ov::backdrop{background:#05080c}
   <button data-act="tab" data-tab="service"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L4 16.7 7.3 20l5.3-5.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Service</button>
   <button data-act="tab" data-tab="car" id="tab-car" style="display:none"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Car</button>
   <button data-act="tab" data-tab="data"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
-</div><div class="app-footer"><span>Created By: Kadir-ekhasti</span><span>Version: v2027.01.07</span></div></nav>
+</div><div class="app-footer"><span>Created By: Kadir-ekhasti</span><span>Version: v2027.01.08</span></div></nav>
 
 <dialog id="sheet" aria-label="Modal"></dialog>
 <div id="print-report"></div>
@@ -1723,7 +1723,7 @@ function trips() {
   if (!carTrips) { try { carTrips = JSON.parse(localStorage.getItem('carlog.car.trips') || '[]') || []; } catch (e) { carTrips = []; } }
   return carTrips;
 }
-function carForget() { liveStop(); ['carlog.car', 'carlog.car.trips'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} }); Object.assign(Live, { d: null, id: null, exp: 0, msg: '', sel: null, routes: {} }); carTrips = []; }
+function carForget() { liveStop(); ['carlog.car', 'carlog.car.trips', 'carlog.car.report'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} }); Object.assign(Live, { d: null, id: null, exp: 0, msg: '', sel: null, routes: {} }); carTrips = []; }
 
 async function driveNamed(name, tok) {
   const r = await gfetch('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=' + encodeURIComponent("name='" + name + "'") + '&orderBy=modifiedTime%20desc&pageSize=1&fields=files(id,modifiedTime)', {}, tok);
@@ -1814,7 +1814,7 @@ async function liveStart() {
     const take = patch => e => {
       const m = JSON.parse(e.data); if (!m) return;
       if (!patch) liveSet(m.path, m.data); else Object.keys(m.data || {}).forEach(k => liveSet(m.path + '/' + k, m.data[k]));
-      Live.at = Date.now(); Live.net = true; if (odoKeep(Live.d)) compute(); repKeep(Live.d && Live.d.rep); liveDraw(true);
+      Live.at = Date.now(); Live.net = true; if (odoKeep(Live.d)) compute(); repKeep(Live.d && Live.d.rep); reportKeep(Live.d && Live.d.report); liveDraw(true);
     };
     es.addEventListener('put', take(false)); es.addEventListener('patch', take(true));
     const again = ms => () => { liveStop(); Live.net = false; liveDraw(); Live.timer = setTimeout(liveStart, ms); };
@@ -1846,6 +1846,18 @@ function repKeep(rep) {
   const first = !st.repT && !(st.sent || []).length;
   setCarSt({ rep, repT: Math.max(...rep.map(x => x.t)) });
   if (!first) toast('Answer from the car: ' + news[0].x);
+}
+/* The report of the car screen: { t, x text }. Kept here, so it can be copied later without internet too. */
+function carReport() { try { return JSON.parse(localStorage.getItem('carlog.car.report') || 'null'); } catch (e) { return null; } }
+function reportKeep(r) {
+  const o = carReport(); if (!r || !r.x || (o && o.t === r.t)) return;
+  try { localStorage.setItem('carlog.car.report', JSON.stringify({ t: r.t, x: String(r.x) })); } catch (e) { return; }
+  if (Date.now() - r.t < 864e5) toast('A report came from the car screen');
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+  const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.appendChild(a); a.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); return ok;
 }
 /* Home and Service: one small question to the database, at most once a minute. */
 let odoAt = 0;
@@ -1997,12 +2009,13 @@ function remoteHTML() {
     <div class="rm-three" style="margin-top:8px">${rBtn('down', 'Volume &minus;')}<button type="button" class="btn ghost" id="rm-mu" data-act="car-do" data-a="mute">Mute</button>${rBtn('up', 'Volume +')}</div><div id="rm-pls"></div><p class="small rm-said" id="rm-act" role="status"></p></div></section>
   <section class="sec"><h2>Car screen</h2><div class="panel pad"><div class="rm-two">${rBtn('back', 'Back')}${rBtn('home', 'Dashboard')}${rBtn('music', 'Music app')}${rBtn('maps', 'Maps')}${rBtn('waze', 'Waze')}${rBtn('full', 'Tank is full')}${rBtn('reset', 'Reset trip')}</div><p class="small rm-said" id="rm-act2" role="status"></p></div></section>
   <section class="sec"><h2>CarDashAKT app</h2><div class="panel pad"><div id="rm-up"></div><button type="button" class="btn ghost" style="width:100%" data-act="car-do" data-a="upcheck">Check for update</button>
-    <button type="button" class="btn" style="width:100%;margin-top:8px" id="rm-get" data-act="car-do" data-a="upget" hidden>Download and install</button><p class="small rm-said" id="rm-act3" role="status"></p></div></section>`;
+    <button type="button" class="btn" style="width:100%;margin-top:8px" id="rm-get" data-act="car-do" data-a="upget" hidden>Download and install</button><p style="margin:16px 0 8px"><b>Report for checking</b></p><div id="rm-rpt"></div><div class="rm-two"><button type="button" class="btn ghost" data-act="car-do" data-a="report">Get a new report</button><button type="button" class="btn ghost" data-act="car-do" data-a="restart">Restart CarDashAKT</button></div><p class="small rm-said" id="rm-act3" role="status"></p></div></section>`;
 }
 /* Sends one wish and follows it until the car answers. */
 async function carSend(slot, o) {
   // an older car app does not know these
   if ((o.close || ['back', 'player', 'upcheck', 'upget'].includes(o.a) || String(o.app).includes('.')) && Live.d && Live.d.app && Live.d.app < 16) { Live.wish[slot] = { id: '', at: 0, a: o.a, s: 'bad', r: 'Update CarDashAKT on the car screen to v2027.01.05 first.' }; wishDraw(); return false; }
+  if (['report', 'restart'].includes(o.a) && Live.d && Live.d.app && Live.d.app < 19) { Live.wish[slot] = { id: '', at: 0, a: o.a, s: 'bad', r: 'Update CarDashAKT on the car screen to v2027.01.08 first.' }; wishDraw(); return false; }
   const id = uid() + Date.now().toString(36), W = Live.wish;
   W[slot] = { id, at: Date.now(), a: o.a, app: o.app, close: o.close, place: o.place, s: 'send' }; wishDraw();
   try {
@@ -2016,7 +2029,7 @@ async function carSend(slot, o) {
   wishDraw();
   return W[slot].id === id && W[slot].s !== 'bad';
 }
-const SLOW = ['codes', 'upcheck'], SAID = { back: 'rm-act2', home: 'rm-act2', music: 'rm-act2', maps: 'rm-act2', waze: 'rm-act2', full: 'rm-act2', reset: 'rm-act2', upcheck: 'rm-act3', upget: 'rm-act3', codes: 'cd-act' };
+const SLOW = ['codes', 'upcheck', 'report'], SAID = { back: 'rm-act2', home: 'rm-act2', music: 'rm-act2', maps: 'rm-act2', waze: 'rm-act2', full: 'rm-act2', reset: 'rm-act2', upcheck: 'rm-act3', upget: 'rm-act3', report: 'rm-act3', restart: 'rm-act3', codes: 'cd-act' };
 const RM_OFF = 'Turn on "Phone remote" on the car screen: CarDashAKT Settings, Phone.';
 /* What depends on the car screen: its map and music apps, and the version of CarDashAKT. */
 function moreDraw(d) {
@@ -2026,6 +2039,7 @@ function moreDraw(d) {
   set('rm-maps', nav.length ? '<div class="rm-two" style="margin-top:8px">' + nav.map(x => `<button type="button" class="btn ghost" data-act="car-nav" data-r="${esc(x.p)}">Go with ${esc(x.n)}</button>`).join('') + '</div>' : '');
   set('rm-pls', mus.length ? `<div class="field" style="margin:12px 0 0"><label for="rm-pl">Music app on the car screen</label><select id="rm-pl">${mus.some(x => x.p === cur) ? '' : '<option value="">Choose</option>'}${mus.map(x => `<option value="${esc(x.p)}"${x.p === cur ? ' selected' : ''}>${esc(x.n)}</option>`).join('')}</select></div>` : '');
   set('rm-up', up.v ? `<p style="margin:0 0 12px">On the car screen: <b>${esc(up.v)}</b>${up.n ? `<br>New version: <b>${esc(up.n)}</b>` : up.s === 'latest' ? '<br>This is the latest version.' : ''}${up.s === 'loading' ? `<br>Downloading, ${+up.p || 0}%` : up.s === 'installing' ? '<br>Press Install on the car screen.' : ''}${up.m ? '<br>' + esc(up.m) : ''}</p>` : '<p class="muted" style="margin:0 0 12px">The version shows here when the car screen has CarDashAKT v2027.01.05 or newer.</p>');
+  const rp = carReport(); set('rm-rpt', rp ? `<p class="small muted" style="margin:0 0 8px">From the car screen: ${dayTxt(rp.t).toLowerCase()}, ${clockTxt(rp.t)}</p><div class="rm-two" style="margin-bottom:8px"><button type="button" class="btn" data-act="report-copy">Copy report</button>${navigator.share ? '<button type="button" class="btn" data-act="report-share">Share report</button>' : ''}</div>` : '<p class="small muted" style="margin:0 0 8px">Press "Copy report" on the car screen, or "Get a new report" here. It comes to this phone.</p>');
   const g = document.getElementById('rm-get'); if (g) g.hidden = !up.n;
   const bat = d.bat || [], pic = batSvg(bat); set('cd-bat', pic + (pic ? '<p class="small muted" style="margin:8px 0"><b style="color:#e08a1e">Orange</b>: before start. <b style="color:#2f9e68">Green</b>: while the engine charges it.</p>' : '') + '<p style="margin:0">' + batSay(bat) + '</p><p class="small muted" style="margin:8px 0 0">Voltage is a hint. A battery shop can test it exactly.</p>');
   const o = d.ad || {}, L = [['name', 'Name'], ['maker', 'Brand'], ['link', 'Connection'], ['address', 'Bluetooth address'], ['serial', 'Serial number'], ['firmware', 'Firmware'], ['chip', 'Chip type'], ['device', 'Device'], ['text', 'Description'], ['code', 'Own code'], ['protocol', 'Protocol with the car']];
@@ -2060,13 +2074,13 @@ function wishDraw() {
     if (w && ack[k] && ack[k].id === w.id && w.s !== 'done') { w.s = 'done'; w.r = ack[k].r; }
     let t = '', bad = false;
     if (w && w.s === 'done') {
-      if (w.r === 'ok') t = k === 'nav' ? (String(w.app).includes('.') ? 'Opened on the car screen. Some apps need Start pressed there.' : 'Navigation started on the car screen.') : k === 'msg' ? (w.close ? 'Closed on the car screen.' : 'Shown on the car screen.') : scan ? 'Scan finished.' : w.a === 'upcheck' ? 'Checked.' : w.a === 'upget' ? 'Started. Watch the car screen: the last Install is pressed there.' : 'Done.';
+      if (w.r === 'ok') t = k === 'nav' ? (String(w.app).includes('.') ? 'Opened on the car screen. Some apps need Start pressed there.' : 'Navigation started on the car screen.') : k === 'msg' ? (w.close ? 'Closed on the car screen.' : 'Shown on the car screen.') : scan ? 'Scan finished.' : w.a === 'upcheck' ? 'Checked.' : w.a === 'report' ? 'The report is here. Press Copy report.' : w.a === 'restart' ? 'CarDashAKT starts again now.' : w.a === 'upget' ? 'Started. Watch the car screen: the last Install is pressed there.' : 'Done.';
       else if (w.r === 'waiting') t = 'It is on the car screen. The driver presses Start.';
       else { bad = true; t = w.r === 'late' ? 'The car got this too late, so it did nothing.' : String(w.r); }
     } else if (w && w.s === 'bad') { t = w.r; bad = true; }
     else if (w) {
       const slow = Date.now() - w.at > (SLOW.includes(w.a) ? 35000 : w.a === 'player' ? 15000 : 9000);
-      t = w.s === 'send' ? 'Sending…' : k === 'act' ? (slow ? (off ? RM_OFF : on ? 'The car did not answer.' : 'The car screen is off.') : scan ? 'Scanning, this can take 20 seconds…' : w.a === 'upcheck' ? 'Checking…' : 'Sent…') : !on ? (w.close ? 'The car screen is off. A message that did not arrive is cancelled, and one that is shown closes when the screen starts.' : 'The car screen is off. It gets this when it starts, within 24 hours.') : slow && off ? RM_OFF : slow ? 'Not delivered yet. The car gets it when it connects, within 24 hours.' : 'Sent…';
+      t = w.s === 'send' ? 'Sending…' : k === 'act' ? (slow ? (off ? RM_OFF : on ? 'The car did not answer.' : 'The car screen is off.') : scan ? 'Scanning, this can take 20 seconds…' : w.a === 'upcheck' ? 'Checking…' : w.a === 'report' ? 'Collecting readings, about 10 seconds…' : 'Sent…') : !on ? (w.close ? 'The car screen is off. A message that did not arrive is cancelled, and one that is shown closes when the screen starts.' : 'The car screen is off. It gets this when it starts, within 24 hours.') : slow && off ? RM_OFF : slow ? 'Not delivered yet. The car gets it when it connects, within 24 hours.' : 'Sent…';
       bad = k === 'act' && slow;
     }
     if (e.textContent !== t) e.textContent = t; e.classList.toggle('bad', bad);
@@ -4248,7 +4262,9 @@ const H = {
   'park-save': () => parkSave(),
   'car-msg': () => carMsg(),
   'car-unmsg': () => carSend('msg', { close: true }),
-  'car-do': el => { const a = el.dataset.a; if (a === 'full' || a === 'reset' || a === 'upget') confirmTap(el, 'Tap again to confirm', () => carSend('act', { a })); else carSend('act', { a }); },
+  'report-copy': async () => { const r = carReport(); if (r) toast(await copyText(r.x) ? 'Copied. Now paste it in the chat with Claude.' : 'This phone did not allow copying. Use Share report.'); },
+  'report-share': () => { const r = carReport(); if (r) navigator.share({ title: 'CarDashAKT report', text: r.x }).catch(() => {}); },
+  'car-do': el => { const a = el.dataset.a; if (a === 'full' || a === 'reset' || a === 'upget' || a === 'restart') confirmTap(el, 'Tap again to confirm', () => carSend('act', { a })); else carSend('act', { a }); },
   'car-vin': () => vinUse(),
   'trip-more': () => { Live.show += 50; render(); },
   'trip-range': el => { Live.range = el.dataset.r; Live.show = 30; render(); },
@@ -4593,11 +4609,17 @@ document.addEventListener('input', e => {
 });
 
 /* ---------- WHAT'S NEW (written for every update; shown once after an update) ---------- */
-const VERSION = 'v2027.01.07';          // build id: the footer shows only the date part
+const VERSION = 'v2027.01.08';          // build id: the footer shows only the date part
 const WN_HAD_DATA = !!localStorage.getItem('carlog.v2.cars');
 const WN_KEY = 'carlog.seen';
 const RELEASES = [
-  { v: VERSION, date: '1 Jan 2027', items: [
+  { v: VERSION, date: '2 Jan 2027', items: [
+    ['New', 'The report of the car screen comes to your phone: Car, Remote, CarDashAKT app. Copy or share it from there'],
+    ['New', 'Get a new report, or start CarDashAKT again, from your phone'],
+    ['Improved', 'CarDashAKT starts itself again when it is stuck, so the ignition does not have to go off'],
+    ['Fixed', 'CarDashAKT could stay in the slow safe mode for good'],
+  ] },
+  { v: 'v2027.01.07', date: '1 Jan 2027', items: [
     ['Fixed', 'Saved places added on two devices at the same time are now both kept'],
     ['Fixed', 'CarDashAKT: a fill-up no longer sets the odometer back by a part of a kilometre'],
     ['Fixed', 'CarDashAKT: kilometres driven before the screen started are no longer taken from the tank twice'],
